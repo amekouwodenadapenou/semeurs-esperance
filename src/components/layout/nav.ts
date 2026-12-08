@@ -1,0 +1,8 @@
+export const mainNav = [
+  { to: '/', key: 'home' },
+  { to: '/a-propos', key: 'about' },
+  { to: '/nos-valeurs', key: 'values' },
+  { to: '/nos-actions', key: 'actions' },
+  { to: '/actualites', key: 'news' },
+  { to: '/contact', key: 'contact' },
+] as const

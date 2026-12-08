@@ -1,0 +1,61 @@
+{
+  "org": {
+    "name": "Semeurs d'Espérance",
+    "nameUpper": "SEMEURS D'ESPÉRANCE",
+    "motto": "Foi – Action – Vivre ensemble",
+    "tagline": "Association à but non lucratif de droit togolais",
+    "address": {
+      "line1": "Quartier Agbalépédogan, non loin de la HAAC",
+      "line2": "Commune Golfe 4, préfecture du Golfe",
+      "city": "Lomé, Togo"
+    }
+  },
+  "placeholder": "[À compléter]",
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "values": "Nos valeurs",
+    "actions": "Nos actions",
+    "news": "Actualités",
+    "contact": "Contact",
+    "donate": "Faire un don",
+    "join": "Devenir bénévole",
+    "joinLong": "Devenir bénévole / membre",
+    "menu": "Menu",
+    "close": "Fermer",
+    "skip": "Aller au contenu"
+  },
+  "cta": {
+    "eyebrow": "Agir avec nous",
+    "title": "Chaque graine semée aujourd'hui devient une salle de classe, un forage, un avenir.",
+    "text": "Notre association est jeune : vos dons et vos partenariats financent directement nos premiers projets d'éducation et d'eau potable.",
+    "donate": "Faire un don",
+    "partner": "Devenir partenaire"
+  },
+  "footer": {
+    "about": "Semer l'espérance par des actions concrètes, en rendant l'éducation et l'eau potable accessibles aux jeunes et aux communautés défavorisées.",
+    "explore": "Découvrir",
+    "engage": "S'engager",
+    "contact": "Nous trouver",
+    "phone": "Téléphone / WhatsApp",
+    "email": "E-mail",
+    "social": "Réseaux sociaux",
+    "legal": "Mentions légales",
+    "privacy": "Politique de confidentialité",
+    "admin": "Espace administrateur",
+    "rights": "Tous droits réservés.",
+    "registration": "Récépissé de déclaration n°"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas ou a été déplacée.",
+    "back": "Retour à l'accueil"
+  },
+  "soon": {
+    "title": "Page en préparation",
+    "text": "Cette page sera construite à la prochaine étape, après validation de la page d'accueil."
+  },
+  "seo": {
+    "defaultDescription": "Semeurs d'Espérance, association togolaise basée à Lomé, rend l'éducation et l'eau potable accessibles aux jeunes et aux communautés défavorisées. Foi – Action – Vivre ensemble."
+  }
+}

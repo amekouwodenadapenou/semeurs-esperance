@@ -1,0 +1,84 @@
+{
+  "seo": {
+    "title": "Semeurs d'Espérance — Éducation et eau potable au Togo",
+    "description": "Association togolaise fondée à Lomé en 2025 : construction de salles de classe, forages d'eau potable et sensibilisation pour les jeunes et les communautés défavorisées. Faites un don, devenez bénévole ou partenaire."
+  },
+  "hero": {
+    "badge": "Association togolaise · Lomé · depuis 2025",
+    "title": "Semer l'espérance,",
+    "titleAccent": "récolter l'avenir.",
+    "mission": "Nous semons l'espérance par des actions concrètes, en rendant l'éducation et l'eau potable accessibles aux jeunes et aux communautés défavorisées.",
+    "donate": "Faire un don",
+    "join": "Rejoindre l'aventure",
+    "illustrationAlt": "Illustration : une main sème des graines dorées sous un soleil levant, au-dessus d'une école et d'un point d'eau."
+  },
+  "intro": {
+    "eyebrow": "Notre raison d'être",
+    "quote": "« C'est par mes œuvres que je te montrerai ma foi. »",
+    "ref": "Saint Jacques, Jc 2,18",
+    "text": "Semeurs d'Espérance est née d'une conviction : la foi se vit en actes. Nos fondateurs ont voulu une communauté d'action, d'inspiration chrétienne et ouverte à tous, au-delà des différences confessionnelles, pour répondre aux besoins essentiels des familles et des villages oubliés.",
+    "link": "Découvrir notre histoire"
+  },
+  "actions": {
+    "eyebrow": "Nos actions",
+    "title": "Trois chantiers pour changer des vies",
+    "text": "Nos actions s'inscrivent dans les Objectifs de développement durable n°4 (éducation de qualité) et n°6 (eau propre et assainissement).",
+    "more": "En savoir plus",
+    "education": {
+      "tag": "ODD 4",
+      "title": "Éducation",
+      "text": "Construire des salles de classe, fournir le matériel scolaire, aider aux frais de scolarité et accompagner les élèves par le soutien scolaire."
+    },
+    "water": {
+      "tag": "ODD 6",
+      "title": "Eau potable",
+      "text": "Réaliser des forages dans les zones qui en manquent, pour que chaque famille ait accès à une eau saine, près de chez elle."
+    },
+    "advocacy": {
+      "tag": "Plaidoyer",
+      "title": "Sensibilisation",
+      "text": "Défendre l'éducation et les droits des enfants démunis, en partenariat avec les écoles et les communautés."
+    }
+  },
+  "values": {
+    "eyebrow": "Nos valeurs",
+    "title": "Foi, espérance, charité",
+    "text": "Trois vertus qui nous mettent en mouvement, portées par la détermination, la solidarité, l'égalité des chances, l'engagement et le respect de la dignité de chaque personne.",
+    "faith": { "title": "Foi", "text": "Elle nous pousse à agir : une foi qui se prouve par des œuvres concrètes." },
+    "hope": { "title": "Espérance", "text": "Nous croyons qu'aucune situation n'est figée, et que chaque enfant a droit à un avenir." },
+    "charity": { "title": "Charité", "text": "Servir l'autre avec respect, sans distinction, en reconnaissant sa pleine dignité." },
+    "motto": "Notre devise",
+    "link": "Découvrir nos valeurs"
+  },
+  "engage": {
+    "eyebrow": "Passer à l'action",
+    "title": "Votre engagement fait germer nos projets",
+    "donate": {
+      "title": "Donner",
+      "text": "Votre don finance des salles de classe, des fournitures, des frais de scolarité et des forages. Un reçu vous est remis pour chaque don, et nos comptes sont présentés chaque année en Assemblée générale.",
+      "cta": "Faire un don"
+    },
+    "volunteer": {
+      "title": "Devenir bénévole ou membre",
+      "text": "Donnez de votre temps, de vos compétences ou rejoignez l'association comme membre actif ou bienfaiteur.",
+      "cta": "Je m'engage"
+    },
+    "partner": {
+      "title": "Devenir partenaire",
+      "text": "Entreprises, fondations, écoles, paroisses, collectivités : construisons ensemble des projets durables.",
+      "cta": "Nous contacter"
+    }
+  },
+  "partners": {
+    "title": "Ils nous font confiance",
+    "empty": "Nos premiers partenaires apparaîtront ici. Et si c'était vous ?"
+  },
+  "news": {
+    "eyebrow": "Actualités",
+    "title": "Les dernières nouvelles",
+    "all": "Toutes les actualités",
+    "read": "Lire",
+    "event": "Événement",
+    "article": "Article"
+  }
+}

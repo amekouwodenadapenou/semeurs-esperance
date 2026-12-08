@@ -1,0 +1,23 @@
+import { PLACEHOLDER } from '~/i18n'
+
+/**
+ * Affiche un texte d'attente « [À compléter] » bien visible.
+ * Toute information manquante passe par ce composant (ou par la fonction
+ * withPlaceholders) afin d'être repérée et remplie depuis l'administration.
+ */
+export function Placeholder({ label, className = '' }: { label?: string; className?: string }) {
+  return (
+    <span
+      className={`inline-flex items-center rounded-md border border-dashed border-flame-500/60 bg-flame-50 px-1.5 py-0.5 text-[0.85em] font-medium text-flame-700 ${className}`}
+      title="Information à compléter depuis l'administration"
+    >
+      {label ? `${label} ${PLACEHOLDER}` : PLACEHOLDER}
+    </span>
+  )
+}
+
+/** Met en évidence chaque occurrence de « [À compléter] » dans un texte. */
+export function withPlaceholders(text: string) {
+  const parts = text.split(PLACEHOLDER)
+  return parts.flatMap((p, i) => (i === 0 ? [p] : [<Placeholder key={i} />, p]))
+}
