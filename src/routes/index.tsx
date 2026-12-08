@@ -45,19 +45,21 @@ function Hero() {
   const h = t.home.hero
   const motto = t.common.org.motto.split(' – ')
   return (
-    <section className="relative overflow-hidden">
-      <div className="container-page grid items-center gap-10 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-24 lg:pt-20">
+    <section className="hero relative overflow-hidden" aria-labelledby="hero-titre">
+      <div className="container-page hero-grid">
+        <div className="hero-art">
+          <HeroIllustration title={h.illustrationAlt} />
+        </div>
         <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-medium text-fg-muted">
+          <p className="hero-badge inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-medium text-fg-muted">
             <span className="size-2 rounded-full bg-forest-500" aria-hidden="true" />
             {h.badge}
           </p>
-          <h1 className="mt-6 text-[2.75rem] font-semibold sm:text-6xl lg:text-[4.6rem]">
-            {h.title}
-            <br />
-            <span className="italic text-primary">{h.titleAccent}</span>
+          <h1 id="hero-titre" className="hero-title hero-gap font-semibold">
+            {h.title}{' '}
+            <span className="block italic text-primary">{h.titleAccent}</span>
           </h1>
-          <ul aria-label={t.home.values.motto} className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-xl text-fg sm:text-2xl">
+          <ul aria-label={t.home.values.motto} className="hero-motto hero-gap flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-fg">
             {motto.map((word, i) => (
               <li key={word} className="flex items-center gap-3">
                 {i > 0 && <span className="size-1.5 rounded-full bg-gold-500" aria-hidden="true" />}
@@ -65,14 +67,20 @@ function Hero() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-xl text-lg text-fg-muted sm:text-xl">{h.mission}</p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink to="/faire-un-don" variant="donate" size="lg"><HeartIcon /> {h.donate}</ButtonLink>
-            <ButtonLink to="/devenir-membre" variant="outline" size="lg">{h.join} <ArrowIcon /></ButtonLink>
+          <p className="hero-lead hero-gap max-w-xl text-fg-muted">{h.mission}</p>
+          <div className="hero-gap grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+            <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="!h-12 !px-3 min-[360px]:!px-4 sm:!h-13 sm:!px-7"><HeartIcon /> {h.donate}</ButtonLink>
+            <ButtonLink to="/devenir-membre" variant="outline" size="lg" className="!h-12 !px-3 min-[360px]:!px-4 sm:!h-13 sm:!px-7">{h.join}</ButtonLink>
           </div>
-        </div>
-        <div className="relative mx-auto w-full max-w-[560px]">
-          <HeroIllustration title={h.illustrationAlt} className="h-auto w-full" />
+          <p className="hero-partner mt-3 text-sm">
+            <Link to="/contact" hash="partenariat" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
+              {h.partner} <ArrowIcon className="size-3.5" />
+            </Link>
+          </p>
+          <p className="hero-trust mt-2 items-center gap-2 text-xs text-fg-muted sm:text-sm">
+            <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-forest-500" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            {h.trust}
+          </p>
         </div>
       </div>
     </section>

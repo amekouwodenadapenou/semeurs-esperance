@@ -5,14 +5,14 @@ export function Logo({ tone = 'dark', compact = false }: { tone?: 'dark' | 'ligh
   const t = useT()
   return (
     <span className="inline-flex items-center gap-2 sm:gap-3">
-      <span className={`grid shrink-0 place-items-center ${tone === 'light' ? 'size-14 rounded-2xl bg-cream p-1.5' : 'size-10 sm:size-12'}`}>
+      <span className={`grid shrink-0 place-items-center ${tone === 'light' ? 'size-14 rounded-2xl bg-cream p-1.5' : 'size-9 min-[360px]:size-10 sm:size-12'}`}>
         <picture>
           <source srcSet="/brand/logo-mark-240.webp" type="image/webp" />
           <img src="/brand/logo-mark-240.png" alt="" width={240} height={190} className="h-auto w-full" />
         </picture>
       </span>
       {!compact && (
-        <span className={`font-display text-[1.02rem] sm:text-[1.2rem] font-semibold leading-[1.05] tracking-tight ${tone === 'light' ? 'text-cream' : 'text-fg'}`}>
+        <span className={`font-display text-[0.92rem] min-[360px]:text-[1.02rem] sm:text-[1.2rem] font-semibold leading-[1.05] tracking-tight ${tone === 'light' ? 'text-cream' : 'text-fg'}`}>
           Semeurs
           <br />
           d'Espérance

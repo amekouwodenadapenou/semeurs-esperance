@@ -44,6 +44,7 @@
   --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
 
   /* --- Formes --- */
+  --header-h: calc(4.5rem + 1px);
   --radius-card: 1.5rem;
   --radius-pill: 999px;
   --shadow-card: 0 1px 2px rgb(30 41 43 / 0.04), 0 8px 24px -12px rgb(30 41 43 / 0.12);
@@ -106,3 +107,57 @@
     @apply rounded-[var(--radius-card)] bg-surface border border-line shadow-[var(--shadow-card)];
   }
 }
+
+/* ==========================================================================
+   Visuel d'accueil : tient toujours sur un seul écran (ordinateur, tablette,
+   téléphone). Les tailles suivent la hauteur visible (svh) autant que la largeur.
+   ========================================================================== */
+@layer components {
+  .hero {
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    align-items: center;
+    padding-block: clamp(0.75rem, 3svh, 2.5rem);
+  }
+  .hero-grid {
+    display: grid;
+    width: 100%;
+    align-items: center;
+    gap: clamp(0.75rem, 2.5svh, 2rem);
+  }
+  .hero-art { display: flex; justify-content: center; }
+  .hero-badge { font-size: clamp(0.7rem, 3.3vw, 0.875rem); white-space: nowrap; }
+  .hero-trust { display: flex; }
+  .hero-art svg { height: clamp(7rem, 28svh, 22rem); width: auto; max-width: 100%; }
+  .hero-title { font-size: clamp(1.85rem, min(8.4vw, 5.4svh), 4.4rem); line-height: 1.04; }
+  .hero-motto { font-size: clamp(1rem, min(4.6vw, 2.6svh), 1.5rem); }
+  .hero-lead { font-size: clamp(0.98rem, min(4.2vw, 2.2svh), 1.25rem); line-height: 1.55; }
+  .hero-gap { margin-top: clamp(0.6rem, 2.2svh, 1.75rem); }
+
+  @media (min-width: 1024px) {
+    .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 3rem; }
+    .hero-art { order: 2; }
+    .hero-art svg { height: min(68svh, 34rem); }
+    .hero-title { font-size: clamp(2.6rem, min(4.6vw, 7.4svh), 4.6rem); }
+  }
+  /* Téléphones : tout est resserré pour tenir sous l'en-tête */
+  @media (max-width: 639px) {
+    .hero-art svg { height: clamp(5.5rem, 19svh, 11rem); }
+    .hero-title { font-size: clamp(1.6rem, min(7.6vw, 4.6svh), 2.4rem); }
+    .hero-motto { font-size: clamp(0.95rem, min(4.2vw, 2.4svh), 1.15rem); }
+    .hero-lead { font-size: clamp(0.9rem, min(3.9vw, 2.1svh), 1rem); line-height: 1.5; }
+    .hero-gap { margin-top: clamp(0.5rem, 1.6svh, 1rem); }
+    .hero-trust { display: none; }
+  }
+  /* Écrans peu hauts (petits téléphones, téléphones à l'horizontale) */
+  @media (max-height: 680px) and (max-width: 1023px) {
+    .hero-trust { display: none; }
+  }
+  @media (max-height: 620px) and (max-width: 639px) {
+    .hero-partner { display: none; }
+  }
+  @media (max-height: 560px) {
+    .hero-art, .hero-lead, .hero-partner { display: none; }
+  }
+}
+

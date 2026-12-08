@@ -41,12 +41,12 @@ export function Header() {
           <div className="hidden md:block">
             <ButtonLink to="/devenir-membre" variant="outline">{t.common.nav.join}</ButtonLink>
           </div>
-          <ButtonLink to="/faire-un-don" variant="donate" className="!h-10 !px-3.5 !text-sm sm:!h-11 sm:!px-5 sm:!text-[0.95rem]">
+          <ButtonLink to="/faire-un-don" variant="donate" className="!h-10 !px-3 !text-sm min-[360px]:!px-3.5 sm:!h-11 sm:!px-5 sm:!text-[0.95rem]">
             <HeartIcon className="hidden size-4 sm:block" /> {t.common.nav.donate}
           </ButtonLink>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full border border-line bg-surface lg:hidden"
+            className="grid size-10 shrink-0 place-items-center min-[360px]:size-11 rounded-full border border-line bg-surface lg:hidden"
             aria-expanded={open}
             aria-controls="menu-mobile"
             onClick={() => setOpen((v) => !v)}

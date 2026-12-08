@@ -4,13 +4,15 @@
     "description": "Association togolaise fondée à Lomé en 2025 : construction de salles de classe, forages d'eau potable et sensibilisation pour les jeunes et les communautés défavorisées. Faites un don, devenez bénévole ou partenaire."
   },
   "hero": {
-    "badge": "Association togolaise · Lomé · depuis 2025",
-    "title": "Semer l'espérance,",
-    "titleAccent": "récolter l'avenir.",
-    "mission": "Nous semons l'espérance par des actions concrètes, en rendant l'éducation et l'eau potable accessibles aux jeunes et aux communautés défavorisées.",
+    "badge": "Association togolaise · Lomé · fondée en 2025",
+    "title": "Chaque enfant mérite",
+    "titleAccent": "une école et de l'eau potable.",
+    "mission": "Nous construisons des salles de classe, réalisons des forages et accompagnons les élèves des communautés défavorisées du Togo. Votre geste fait germer leur avenir.",
     "donate": "Faire un don",
-    "join": "Rejoindre l'aventure",
-    "illustrationAlt": "Illustration : une main sème des graines dorées sous un soleil levant, au-dessus d'une école et d'un point d'eau."
+    "join": "Devenir bénévole",
+    "partner": "Entreprise, école ou fondation ? Devenez partenaire",
+    "trust": "Un reçu pour chaque don · Comptes présentés chaque année en Assemblée générale",
+    "illustrationAlt": "Illustration : sous un soleil levant d'où tombent des graines dorées, une école et un point d'eau au milieu des champs."
   },
   "intro": {
     "eyebrow": "Notre raison d'être",
