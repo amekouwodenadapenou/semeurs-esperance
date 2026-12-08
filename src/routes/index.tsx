@@ -69,15 +69,15 @@ function Hero() {
           </ul>
           <p className="hero-lead hero-gap max-w-xl text-fg-muted">{h.mission}</p>
           <div className="hero-gap grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
-            <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="!h-12 !px-3 min-[360px]:!px-4 sm:!h-13 sm:!px-7"><HeartIcon /> {h.donate}</ButtonLink>
-            <ButtonLink to="/devenir-membre" variant="outline" size="lg" className="!h-12 !px-3 min-[360px]:!px-4 sm:!h-13 sm:!px-7">{h.join}</ButtonLink>
+            <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg"><HeartIcon /> {h.donate}</ButtonLink>
+            <ButtonLink to="/devenir-membre" variant="outline" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg">{h.join}</ButtonLink>
           </div>
-          <p className="hero-partner mt-3 text-sm">
-            <Link to="/contact" hash="partenariat" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">
-              {h.partner} <ArrowIcon className="size-3.5" />
+          <p className="hero-partner mt-3">
+            <Link to="/contact" hash="partenariat" className="font-semibold text-primary hover:underline">
+              {h.partner} <ArrowIcon className="ml-1 inline-block size-3.5 align-[-0.1em]" />
             </Link>
           </p>
-          <p className="hero-trust mt-2 items-center gap-2 text-xs text-fg-muted sm:text-sm">
+          <p className="hero-trust mt-2 items-center gap-2 text-fg-muted">
             <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-forest-500" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
             {h.trust}
           </p>
