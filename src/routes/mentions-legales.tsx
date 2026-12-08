@@ -1,12 +1,36 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { seo } from '~/lib/seo'
-import { ComingSoon } from '~/components/layout/ComingSoon'
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { useT } from '~/i18n'
+import { pageHead } from '~/lib/seo'
+import { Value } from '~/components/ui/Placeholder'
+import { LegalSection } from '~/components/LegalSection'
 
 export const Route = createFileRoute('/mentions-legales')({
-  head: () => seo({
-    title: "Mentions légales — Semeurs d'Espérance",
-    description: "Mentions légales du site de l'association Semeurs d'Espérance.",
-    path: '/mentions-legales',
-  }),
-  component: () => <ComingSoon title="Mentions légales" />,
+  head: pageHead('/mentions-legales', (t) => t.legal.notice.seo),
+  component: LegalNotice,
 })
+
+function LegalNotice() {
+  const t = useT()
+  const l = t.legal.notice
+  const a = t.common.org.address
+  return (
+    <article className="container-page max-w-3xl py-14 sm:py-20">
+      <h1 className="mb-10 text-4xl font-semibold sm:text-5xl">{l.title}</h1>
+      <LegalSection title={l.publisher}>
+        <p>{l.publisherText}</p>
+        <p><strong className="text-fg">{l.seat} :</strong> {a.line1}, {a.line2}, {a.city}</p>
+        <p><strong className="text-fg">{l.registration} :</strong> <Value value={t.settings.legal.registration} /></p>
+      </LegalSection>
+      <LegalSection title={l.director}><p>{l.directorText}</p></LegalSection>
+      <LegalSection title={l.contact}>
+        <p>E-mail : <Value value={t.settings.contact.email} href={`mailto:${t.settings.contact.email}`} /></p>
+        <p>Téléphone : <Value value={t.settings.contact.phone} /></p>
+      </LegalSection>
+      <LegalSection title={l.host}><p><Value value={t.settings.legal.host} /></p></LegalSection>
+      <LegalSection title={l.ip}><p>{l.ipText}</p></LegalSection>
+      <LegalSection title={l.privacy}>
+        <p>{l.privacyText} <Link to="/confidentialite" className="text-primary underline">{t.legal.privacy.title}</Link></p>
+      </LegalSection>
+    </article>
+  )
+}

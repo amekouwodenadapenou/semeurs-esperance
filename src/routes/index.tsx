@@ -1,38 +1,39 @@
 import { rnd } from '~/components/illustrations'
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { useT, getDictionary } from '~/i18n'
-import { seo } from '~/lib/seo'
-import { getLatestNews, type NewsItem } from '~/lib/news'
-import { formatDateFr } from '~/lib/dates'
+import { useT } from '~/i18n'
+import { pageHead } from '~/lib/seo'
+import { getActions, getNews, getPartners } from '~/lib/content'
+import { assemblyEvent } from '~/lib/assembly'
+import type { ActionItem, NewsItem, Partner } from '~/lib/types'
+import { Visual } from '~/components/ActionVisual'
+import { NewsCard } from '~/components/NewsCard'
+import { SectionHeader } from '~/components/ui/Section'
 import { ButtonLink, ArrowIcon, HeartIcon } from '~/components/ui/Button'
 import { withPlaceholders } from '~/components/ui/Placeholder'
-import {
-  HeroIllustration,
-  EducationIllustration,
-  WaterIllustration,
-  AdvocacyIllustration,
-  illustrations,
-} from '~/components/illustrations'
-
-const home = getDictionary().home
+import { HeroIllustration } from '~/components/illustrations'
 
 export const Route = createFileRoute('/')({
-  loader: () => getLatestNews(),
-  head: () => seo({ title: home.seo.title, description: home.seo.description, path: '/' }),
+  loader: async () => {
+    const [actions, news, partners] = await Promise.all([getActions(), getNews({ data: 2 }), getPartners()])
+    return { actions, news, partners }
+  },
+  head: pageHead('/', (t) => t.home.seo),
   component: HomePage,
 })
 
 function HomePage() {
-  const news = Route.useLoaderData()
+  const { actions, news, partners } = Route.useLoaderData()
+  const t = useT()
+  const items = [assemblyEvent(t.news.assembly.text, t.news.assembly.title), ...news].slice(0, 3)
   return (
     <>
       <Hero />
       <Intro />
-      <Actions />
+      <Actions items={actions} />
       <Values />
       <Engage />
-      <Partners />
-      <LatestNews items={news} />
+      <Partners items={partners} />
+      <LatestNews items={items} />
     </>
   )
 }
@@ -101,36 +102,22 @@ function Intro() {
   )
 }
 
-function SectionHeader({ eyebrow, title, text, id }: { eyebrow: string; title: string; text?: string; id: string }) {
-  return (
-    <div className="max-w-3xl">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 id={id} className="mt-3 text-4xl sm:text-5xl">{title}</h2>
-      {text && <p className="mt-5 text-lg text-fg-muted">{text}</p>}
-    </div>
-  )
-}
-
-function Actions() {
+function Actions({ items }: { items: ActionItem[] }) {
   const a = useT().home.actions
-  const cards = [
-    { key: 'education', Img: EducationIllustration, data: a.education, chip: 'bg-flame-50 text-flame-700' },
-    { key: 'eau-potable', Img: WaterIllustration, data: a.water, chip: 'bg-aqua-50 text-aqua-700' },
-    { key: 'sensibilisation', Img: AdvocacyIllustration, data: a.advocacy, chip: 'bg-forest-50 text-forest-700' },
-  ] as const
+  const chip = { education: 'bg-flame-50 text-flame-700', water: 'bg-aqua-50 text-aqua-700', advocacy: 'bg-forest-50 text-forest-700' }
   return (
     <section aria-labelledby="actions-titre" className="container-page section">
       <SectionHeader id="actions-titre" eyebrow={a.eyebrow} title={a.title} text={a.text} />
       <ul className="mt-14 grid gap-6 md:grid-cols-3">
-        {cards.map(({ key, Img, data, chip }) => (
-          <li key={key} className="card group flex flex-col overflow-hidden transition-shadow hover:shadow-[var(--shadow-lift)]">
-            <Img className="aspect-[16/10] h-auto w-full" />
+        {items.slice(0, 3).map((item) => (
+          <li key={item.id} className="card group flex flex-col overflow-hidden transition-shadow hover:shadow-[var(--shadow-lift)]">
+            <Visual imageUrl={item.image_url} category={item.category} />
             <div className="flex flex-1 flex-col p-7">
-              <span className={`w-fit rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${chip}`}>{data.tag}</span>
-              <h3 className="mt-4 text-2xl">{data.title}</h3>
-              <p className="mt-3 flex-1 text-fg-muted">{data.text}</p>
-              <Link to="/nos-actions" hash={key} className="mt-6 inline-flex items-center gap-2 font-semibold text-primary">
-                {a.more} <span className="sr-only">: {data.title}</span>
+              {item.tag && <span className={`w-fit rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${chip[item.category]}`}>{item.tag}</span>}
+              <h3 className="mt-4 text-2xl">{item.title}</h3>
+              <p className="mt-3 flex-1 text-fg-muted">{item.summary}</p>
+              <Link to="/nos-actions" hash={item.slug} className="mt-6 inline-flex items-center gap-2 font-semibold text-primary">
+                {a.more} <span className="sr-only">: {item.title}</span>
                 <ArrowIcon className="size-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
@@ -170,7 +157,7 @@ function ValueIcon({ name }: { name: 'faith' | 'hope' | 'charity' }) {
 function Values() {
   const t = useT()
   const v = t.home.values
-  const statutes = ['Détermination', 'Solidarité', 'Égalité des chances', 'Engagement', 'Respect de la dignité']
+  const statutes = t.values.statutes.items.map((i) => i.title)
   const items = [
     { k: 'faith', d: v.faith },
     { k: 'hope', d: v.hope },
@@ -196,7 +183,7 @@ function Values() {
           ))}
         </ul>
         <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <ul className="flex flex-wrap gap-2" aria-label="Valeurs des statuts">
+          <ul className="flex flex-wrap gap-2" aria-label={t.values.statutes.title}>
             {statutes.map((s) => (
               <li key={s} className="rounded-full border border-aqua-300 bg-surface px-4 py-1.5 text-sm font-medium text-aqua-700">{s}</li>
             ))}
@@ -244,9 +231,26 @@ function Engage() {
   )
 }
 
-function Partners() {
+function Partners({ items }: { items: Partner[] }) {
   const t = useT()
   const p = t.home.partners
+  if (items.length > 0)
+    return (
+      <section aria-labelledby="partenaires-titre" className="container-page pb-20 sm:pb-28">
+        <h2 id="partenaires-titre" className="text-center text-2xl">{p.title}</h2>
+        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
+          {items.map((it) => {
+            const content = it.logo_url
+              ? <img src={it.logo_url} alt={it.name} loading="lazy" className="h-14 w-auto max-w-[180px] object-contain" />
+              : <span className="font-display text-xl text-fg-muted">{it.name}</span>
+            return <li key={it.id}>{it.website ? <a href={it.website} target="_blank" rel="noopener">{content}</a> : content}</li>
+          })}
+        </ul>
+        <div className="mt-10 text-center">
+          <ButtonLink to="/contact" hash="partenariat" variant="outline">{t.common.cta.partner}</ButtonLink>
+        </div>
+      </section>
+    )
   return (
     <section aria-labelledby="partenaires-titre" className="container-page pb-20 sm:pb-28">
       <div className="flex flex-col items-start gap-6 rounded-[var(--radius-card)] border-2 border-dashed border-line px-8 py-10 md:flex-row md:items-center md:justify-between">
@@ -272,28 +276,7 @@ function LatestNews({ items }: { items: NewsItem[] }) {
           </Link>
         </div>
         <ul className="mt-14 grid gap-6 md:grid-cols-3">
-          {items.map((item) => {
-            const Img = illustrations[item.illustration] ?? illustrations.hope
-            return (
-              <li key={item.id} className="card flex flex-col overflow-hidden">
-                {item.imageUrl ? (
-                  <img src={item.imageUrl} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
-                ) : (
-                  <Img className="aspect-[16/10] h-auto w-full" />
-                )}
-                <div className="flex flex-1 flex-col p-7">
-                  <div className="flex items-center gap-3 text-sm">
-                    <span className={`rounded-full px-2.5 py-0.5 font-semibold ${item.kind === 'event' ? 'bg-flame-50 text-flame-700' : 'bg-forest-50 text-forest-700'}`}>
-                      {item.kind === 'event' ? n.event : n.article}
-                    </span>
-                    <time dateTime={item.date} className="text-fg-muted">{formatDateFr(item.date)}</time>
-                  </div>
-                  <h3 className="mt-4 text-xl">{item.title}</h3>
-                  <p className="mt-3 flex-1 text-fg-muted">{withPlaceholders(item.excerpt)}</p>
-                </div>
-              </li>
-            )
-          })}
+          {items.map((item) => <li key={item.id}><NewsCard item={item} /></li>)}
         </ul>
       </div>
     </section>

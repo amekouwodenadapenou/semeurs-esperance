@@ -16,15 +16,16 @@ const variants: Record<Variant, string> = {
 type Props = {
   to: LinkProps['to']
   hash?: string
+  search?: Record<string, string>
   variant?: Variant
   size?: keyof typeof sizes
   className?: string
   children: ReactNode
 }
 
-export function ButtonLink({ to, hash, variant = 'primary', size = 'md', className = '', children }: Props) {
+export function ButtonLink({ to, hash, search, variant = 'primary', size = 'md', className = '', children }: Props) {
   return (
-    <Link to={to} hash={hash} className={`${base} ${sizes[size]} ${variants[variant]} ${className}`}>
+    <Link to={to} hash={hash} search={search as never} className={`${base} ${sizes[size]} ${variants[variant]} ${className}`}>
       {children}
     </Link>
   )

@@ -1,0 +1,39 @@
+{
+  "contact": {
+    "phone": "[À compléter]",
+    "whatsapp": "[À compléter]",
+    "email": "[À compléter]",
+    "hours": "[À compléter]"
+  },
+  "social": {
+    "facebook": "[À compléter]",
+    "instagram": "[À compléter]",
+    "linkedin": "[À compléter]",
+    "youtube": "[À compléter]"
+  },
+  "legal": {
+    "registration": "[À compléter]",
+    "host": "[À compléter]"
+  },
+  "zones": "[À compléter]",
+  "assembly": {
+    "location": "[À compléter]",
+    "time": "[À compléter]"
+  },
+  "donate": {
+    "tmoneyNumber": "[À compléter]",
+    "tmoneyName": "[À compléter]",
+    "floozNumber": "[À compléter]",
+    "floozName": "[À compléter]",
+    "bankName": "[À compléter]",
+    "bankHolder": "[À compléter]",
+    "bankAccount": "[À compléter]",
+    "bankSwift": "[À compléter]",
+    "campaignTitle": "[À compléter]",
+    "campaignText": "[À compléter]"
+  },
+  "membership": {
+    "entryFee": "[À compléter]",
+    "annualFee": "[À compléter]"
+  }
+}

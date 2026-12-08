@@ -1,0 +1,59 @@
+{
+  "notice": {
+    "seo": {
+      "title": "Mentions légales — Semeurs d'Espérance",
+      "description": "Mentions légales du site de l'association Semeurs d'Espérance : éditeur, responsable de la publication, hébergement."
+    },
+    "title": "Mentions légales",
+    "publisher": "Éditeur du site",
+    "publisherText": "Semeurs d'Espérance, association à but non lucratif de droit togolais, régie par la loi du 1er juillet 1901.",
+    "seat": "Siège",
+    "registration": "Récépissé de déclaration",
+    "director": "Responsable de la publication",
+    "directorText": "Le Président de l'association, TCHALA Hèzou Pyabalo.",
+    "contact": "Contact",
+    "host": "Hébergement",
+    "ip": "Propriété intellectuelle",
+    "ipText": "Le logo, les textes et les illustrations de ce site sont la propriété de Semeurs d'Espérance. Toute reproduction sans autorisation préalable est interdite.",
+    "privacy": "Données personnelles",
+    "privacyText": "Le traitement des données personnelles est décrit dans notre politique de confidentialité."
+  },
+  "privacy": {
+    "seo": {
+      "title": "Politique de confidentialité — Semeurs d'Espérance",
+      "description": "Comment Semeurs d'Espérance collecte, utilise et protège vos données personnelles."
+    },
+    "title": "Politique de confidentialité",
+    "intro": "Semeurs d'Espérance attache une grande importance à la protection de vos données personnelles. Cette page explique quelles données nous collectons, pourquoi, et quels sont vos droits.",
+    "sections": [
+      {
+        "title": "Responsable du traitement",
+        "text": "Le responsable du traitement est l'association Semeurs d'Espérance, représentée par son Président, TCHALA Hèzou Pyabalo, dont le siège est à Lomé, quartier Agbalépédogan, Commune Golfe 4 (Togo)."
+      },
+      {
+        "title": "Données collectées",
+        "text": "Formulaire de contact : nom, adresse e-mail, sujet et message. Formulaire bénévole / membre : nom, prénom, adresse e-mail, téléphone, ville, centres d'intérêt, disponibilités et message. Dons et cotisations : nom, adresse e-mail, montant, date et moyen de paiement, nécessaires à l'établissement des reçus."
+      },
+      {
+        "title": "Finalités",
+        "text": "Ces données servent uniquement à répondre à vos demandes, à gérer les adhésions et le bénévolat, à établir et envoyer les reçus, et à tenir la comptabilité de l'association. Elles ne sont jamais vendues ni cédées à des tiers."
+      },
+      {
+        "title": "Durée de conservation",
+        "text": "Les données sont conservées le temps nécessaire au traitement de votre demande ou à la gestion de votre adhésion. Les données comptables (dons, cotisations, reçus) sont conservées pendant la durée exigée par la réglementation."
+      },
+      {
+        "title": "Hébergement et sécurité",
+        "text": "Les données sont stockées chez des prestataires techniques sécurisés (base de données et hébergement du site). L'accès est réservé aux administrateurs de l'association, protégé par mot de passe."
+      },
+      {
+        "title": "Cookies",
+        "text": "Le site n'utilise ni cookie publicitaire ni outil de suivi. Seul l'espace administrateur conserve une information technique de connexion dans votre navigateur."
+      },
+      {
+        "title": "Vos droits",
+        "text": "Conformément à la loi togolaise n° 2019-014 du 29 octobre 2019 relative à la protection des données à caractère personnel, vous disposez d'un droit d'accès, de rectification, d'opposition et de suppression de vos données. Pour l'exercer, écrivez-nous via la page Contact ou au siège de l'association."
+      }
+    ]
+  }
+}

@@ -23,30 +23,24 @@
     "eyebrow": "Nos actions",
     "title": "Trois chantiers pour changer des vies",
     "text": "Nos actions s'inscrivent dans les Objectifs de développement durable n°4 (éducation de qualité) et n°6 (eau propre et assainissement).",
-    "more": "En savoir plus",
-    "education": {
-      "tag": "ODD 4",
-      "title": "Éducation",
-      "text": "Construire des salles de classe, fournir le matériel scolaire, aider aux frais de scolarité et accompagner les élèves par le soutien scolaire."
-    },
-    "water": {
-      "tag": "ODD 6",
-      "title": "Eau potable",
-      "text": "Réaliser des forages dans les zones qui en manquent, pour que chaque famille ait accès à une eau saine, près de chez elle."
-    },
-    "advocacy": {
-      "tag": "Plaidoyer",
-      "title": "Sensibilisation",
-      "text": "Défendre l'éducation et les droits des enfants démunis, en partenariat avec les écoles et les communautés."
-    }
+    "more": "En savoir plus"
   },
   "values": {
     "eyebrow": "Nos valeurs",
     "title": "Foi, espérance, charité",
     "text": "Trois vertus qui nous mettent en mouvement, portées par la détermination, la solidarité, l'égalité des chances, l'engagement et le respect de la dignité de chaque personne.",
-    "faith": { "title": "Foi", "text": "Elle nous pousse à agir : une foi qui se prouve par des œuvres concrètes." },
-    "hope": { "title": "Espérance", "text": "Nous croyons qu'aucune situation n'est figée, et que chaque enfant a droit à un avenir." },
-    "charity": { "title": "Charité", "text": "Servir l'autre avec respect, sans distinction, en reconnaissant sa pleine dignité." },
+    "faith": {
+      "title": "Foi",
+      "text": "Elle nous pousse à agir : une foi qui se prouve par des œuvres concrètes."
+    },
+    "hope": {
+      "title": "Espérance",
+      "text": "Nous croyons qu'aucune situation n'est figée, et que chaque enfant a droit à un avenir."
+    },
+    "charity": {
+      "title": "Charité",
+      "text": "Servir l'autre avec respect, sans distinction, en reconnaissant sa pleine dignité."
+    },
     "motto": "Notre devise",
     "link": "Découvrir nos valeurs"
   },

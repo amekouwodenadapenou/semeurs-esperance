@@ -1,0 +1,61 @@
+{
+  "seo": {
+    "title": "À propos — Semeurs d'Espérance",
+    "description": "L'histoire de Semeurs d'Espérance, association togolaise fondée à Lomé le 3 novembre 2025, la vision de ses fondateurs et son équipe."
+  },
+  "hero": {
+    "eyebrow": "À propos",
+    "title": "Une communauté d'action, née d'une conviction",
+    "lead": "Semeurs d'Espérance est une association à but non lucratif de droit togolais, fondée à Lomé pour rendre l'éducation et l'eau potable accessibles aux jeunes et aux communautés défavorisées."
+  },
+  "story": {
+    "eyebrow": "Notre histoire",
+    "title": "De la conviction à l'action",
+    "p1": "Tout est parti d'un constat partagé : dans de nombreuses zones reculées, des enfants apprennent sans salle de classe digne de ce nom, et des familles parcourent chaque jour de longues distances pour trouver de l'eau. Face à ces besoins essentiels, ses fondateurs ont choisi d'agir ensemble.",
+    "p2": "Le 3 novembre 2025, à Lomé, l'Assemblée générale constitutive a donné naissance à Semeurs d'Espérance. Une association jeune, portée par l'envie de semer, aujourd'hui, les graines d'un avenir meilleur."
+  },
+  "timeline": {
+    "title": "Les premières étapes",
+    "items": [
+      { "date": "1er novembre 2025", "title": "Adoption des statuts", "text": "Les statuts de l'association sont rédigés et datés." },
+      { "date": "3 novembre 2025", "title": "Assemblée générale constitutive", "text": "Semeurs d'Espérance est créée à Lomé et ses premiers responsables sont désignés." },
+      { "date": "5 novembre 2025", "title": "Déclaration officielle", "text": "La déclaration est déposée au Ministère de l'Administration territoriale." }
+    ]
+  },
+  "vision": {
+    "eyebrow": "La vision des fondateurs",
+    "title": "Une foi qui se prouve par les œuvres",
+    "quote": "« C'est par mes œuvres que je te montrerai ma foi. »",
+    "ref": "Saint Jacques, Jc 2,18",
+    "p1": "Les fondateurs ont voulu une « communauté d'action inspirée par la foi » : une foi qui ne reste pas dans les mots, mais qui se traduit en gestes concrets pour les plus vulnérables.",
+    "p2": "D'inspiration chrétienne, Semeurs d'Espérance est ouverte à tous, au-delà des différences confessionnelles. Chacun, quelle que soit sa croyance, peut y trouver sa place pour servir et partager."
+  },
+  "identity": {
+    "title": "Carte d'identité",
+    "form": "Forme juridique",
+    "formValue": "Association à but non lucratif de droit togolais, régie par la loi du 1er juillet 1901",
+    "duration": "Durée",
+    "durationValue": "Illimitée",
+    "founded": "Création",
+    "foundedValue": "3 novembre 2025, à Lomé",
+    "seat": "Siège",
+    "registration": "Récépissé de déclaration",
+    "zones": "Zones d'intervention",
+    "beneficiaries": "Bénéficiaires",
+    "beneficiariesValue": "Jeunes et adultes issus de milieux défavorisés, enfants et leurs familles, communautés des zones reculées privées de salles de classe, d'eau potable et d'autres besoins essentiels."
+  },
+  "team": {
+    "eyebrow": "L'équipe",
+    "title": "Celles et ceux qui portent le projet",
+    "text": "Le bureau exécutif, élu par l'Assemblée générale, anime l'association au quotidien.",
+    "photoPending": "Photo à venir"
+  },
+  "figures": {
+    "title": "Chiffres clés",
+    "items": [
+      { "value": "[À compléter]", "label": "[À compléter]" },
+      { "value": "[À compléter]", "label": "[À compléter]" },
+      { "value": "[À compléter]", "label": "[À compléter]" }
+    ]
+  }
+}

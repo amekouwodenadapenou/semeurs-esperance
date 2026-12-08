@@ -51,11 +51,19 @@
     "text": "Cette page n'existe pas ou a été déplacée.",
     "back": "Retour à l'accueil"
   },
-  "soon": {
-    "title": "Page en préparation",
-    "text": "Cette page sera construite à la prochaine étape, après validation de la page d'accueil."
-  },
   "seo": {
     "defaultDescription": "Semeurs d'Espérance, association togolaise basée à Lomé, rend l'éducation et l'eau potable accessibles aux jeunes et aux communautés défavorisées. Foi – Action – Vivre ensemble."
-  }
+  },
+  "forms": {
+    "required": "Champ obligatoire",
+    "invalidEmail": "Adresse e-mail invalide",
+    "sending": "Envoi en cours…",
+    "error": "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.",
+    "notConfigured": "Le formulaire n'est pas encore relié à la base de données. Merci de réessayer plus tard.",
+    "consent": "J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la politique de confidentialité.",
+    "privacyLink": "politique de confidentialité",
+    "optional": "facultatif",
+    "consentRequired": "Merci de cocher la case de consentement pour envoyer le formulaire."
+  },
+  "map": "Voir sur la carte"
 }

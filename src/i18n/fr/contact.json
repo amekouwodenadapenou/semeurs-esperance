@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Contact — Semeurs d'Espérance",
+    "description": "Contactez Semeurs d'Espérance, siège à Lomé, quartier Agbalépédogan (Commune Golfe 4). Questions, dons, partenariats, bénévolat."
+  },
+  "hero": {
+    "eyebrow": "Contact",
+    "title": "Écrivons ensemble la suite",
+    "lead": "Une question, une idée de partenariat, l'envie de nous rejoindre ? Écrivez-nous, nous vous répondrons avec plaisir."
+  },
+  "form": {
+    "title": "Envoyer un message",
+    "name": "Nom complet",
+    "email": "E-mail",
+    "subject": "Sujet",
+    "subjects": ["Information générale", "Don", "Partenariat", "Bénévolat / adhésion", "Autre"],
+    "message": "Message",
+    "submit": "Envoyer",
+    "success": "Merci ! Votre message a bien été envoyé. Nous vous répondrons dès que possible."
+  },
+  "info": {
+    "title": "Notre siège",
+    "phone": "Téléphone",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "hours": "Horaires",
+    "social": "Réseaux sociaux"
+  },
+  "partnership": {
+    "eyebrow": "Partenariats",
+    "title": "Devenons partenaires",
+    "text": "Entreprises, fondations, institutions, écoles, paroisses, collectivités, associations : votre soutien peut changer durablement la vie d'une communauté.",
+    "items": [
+      "Financer une salle de classe ou un forage",
+      "Offrir du matériel scolaire ou des compétences",
+      "Monter un projet commun avec une école ou une communauté",
+      "Relayer nos actions et nos campagnes"
+    ],
+    "cta": "Proposer un partenariat"
+  }
+}

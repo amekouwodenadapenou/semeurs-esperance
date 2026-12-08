@@ -1,0 +1,57 @@
+{
+  "seo": {
+    "title": "Faire un don — Semeurs d'Espérance",
+    "description": "Soutenez la construction de salles de classe et de forages au Togo. Mobile Money (TMoney, Flooz), virement ou espèces : chaque don reçoit un reçu numéroté."
+  },
+  "hero": {
+    "eyebrow": "Faire un don",
+    "title": "Votre générosité, semée là où elle compte",
+    "lead": "Notre association est jeune : chaque don, quel que soit son montant, nous aide à financer nos premières salles de classe et nos premiers forages."
+  },
+  "campaign": {
+    "badge": "Campagne en cours"
+  },
+  "means": {
+    "eyebrow": "Comment donner",
+    "title": "Choisissez votre moyen de paiement",
+    "number": "Numéro",
+    "name": "Au nom de",
+    "tmoney": { "title": "TMoney", "text": "Envoyez votre don par TMoney au numéro ci-dessous." },
+    "flooz": { "title": "Flooz", "text": "Envoyez votre don par Flooz au numéro ci-dessous." },
+    "bank": {
+      "title": "Virement bancaire",
+      "text": "Pour les virements depuis le Togo ou l'étranger.",
+      "bank": "Banque",
+      "holder": "Titulaire",
+      "account": "Numéro de compte / RIB",
+      "swift": "Code SWIFT / BIC"
+    },
+    "cash": { "title": "Espèces", "text": "Vous pouvez remettre votre don au siège de l'association, à Lomé. Un reçu vous sera remis." },
+    "copy": "Copier",
+    "copied": "Copié"
+  },
+  "notify": {
+    "title": "Vous avez fait un don ? Recevez votre reçu",
+    "text": "Indiquez-nous votre nom, votre adresse e-mail, le montant, la date et le moyen utilisé. Dès que votre don est enregistré, vous recevez un reçu numéroté par e-mail.",
+    "cta": "Signaler mon don"
+  },
+  "usage": {
+    "eyebrow": "À quoi sert votre don",
+    "title": "Chaque franc a une destination",
+    "items": [
+      { "title": "Salles de classe", "text": "Construire des salles de classe dignes dans les zones qui en manquent." },
+      { "title": "Fournitures et scolarité", "text": "Fournir le matériel scolaire et aider les familles à payer les frais de scolarité." },
+      { "title": "Soutien scolaire", "text": "Accompagner les élèves pour qu'ils réussissent leur parcours." },
+      { "title": "Forages", "text": "Construire des forages pour garantir l'accès à l'eau potable." }
+    ]
+  },
+  "transparency": {
+    "eyebrow": "Transparence",
+    "title": "Une gestion rigoureuse et ouverte",
+    "items": [
+      { "title": "Un reçu pour chaque don", "text": "Chaque don enregistré donne lieu à un reçu numéroté, envoyé par e-mail." },
+      { "title": "Des comptes présentés chaque année", "text": "Les comptes de l'association sont présentés chaque année aux membres lors de l'Assemblée générale." },
+      { "title": "Des comptes vérifiés", "text": "Les comptes sont vérifiés par un commissariat aux comptes." }
+    ]
+  }
+}

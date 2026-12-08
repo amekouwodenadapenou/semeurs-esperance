@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
-import { Route as ActualitesRouteImport } from './routes/actualites'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -20,6 +19,21 @@ import { Route as FaireUnDonRouteImport } from './routes/faire-un-don'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as NosActionsRouteImport } from './routes/nos-actions'
 import { Route as NosValeursRouteImport } from './routes/nos-valeurs'
+import { Route as ActualitesIndexRouteImport } from './routes/actualites.index'
+import { Route as ActualitesSlugRouteImport } from './routes/actualites.$slug'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminActionsRouteImport } from './routes/admin.actions'
+import { Route as AdminActualitesRouteImport } from './routes/admin.actualites'
+import { Route as AdminAdherentsRouteImport } from './routes/admin.adherents'
+import { Route as AdminCandidaturesRouteImport } from './routes/admin.candidatures'
+import { Route as AdminCoordonneesRouteImport } from './routes/admin.coordonnees'
+import { Route as AdminEquipeRouteImport } from './routes/admin.equipe'
+import { Route as AdminMessagesRouteImport } from './routes/admin.messages'
+import { Route as AdminMotDePasseRouteImport } from './routes/admin.mot-de-passe'
+import { Route as AdminPaiementsRouteImport } from './routes/admin.paiements'
+import { Route as AdminPartenairesRouteImport } from './routes/admin.partenaires'
+import { Route as AdminPhotosRouteImport } from './routes/admin.photos'
+import { Route as AdminTextesRouteImport } from './routes/admin.textes'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,11 +43,6 @@ const IndexRoute = IndexRouteImport.update({
 const AProposRoute = AProposRouteImport.update({
   id: '/a-propos',
   path: '/a-propos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ActualitesRoute = ActualitesRouteImport.update({
-  id: '/actualites',
-  path: '/actualites',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -76,12 +85,86 @@ const NosValeursRoute = NosValeursRouteImport.update({
   path: '/nos-valeurs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActualitesIndexRoute = ActualitesIndexRouteImport.update({
+  id: '/actualites/',
+  path: '/actualites/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ActualitesSlugRoute = ActualitesSlugRouteImport.update({
+  id: '/actualites/$slug',
+  path: '/actualites/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminActionsRoute = AdminActionsRouteImport.update({
+  id: '/actions',
+  path: '/actions',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminActualitesRoute = AdminActualitesRouteImport.update({
+  id: '/actualites',
+  path: '/actualites',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAdherentsRoute = AdminAdherentsRouteImport.update({
+  id: '/adherents',
+  path: '/adherents',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCandidaturesRoute = AdminCandidaturesRouteImport.update({
+  id: '/candidatures',
+  path: '/candidatures',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminCoordonneesRoute = AdminCoordonneesRouteImport.update({
+  id: '/coordonnees',
+  path: '/coordonnees',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEquipeRoute = AdminEquipeRouteImport.update({
+  id: '/equipe',
+  path: '/equipe',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMessagesRoute = AdminMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMotDePasseRoute = AdminMotDePasseRouteImport.update({
+  id: '/mot-de-passe',
+  path: '/mot-de-passe',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPaiementsRoute = AdminPaiementsRouteImport.update({
+  id: '/paiements',
+  path: '/paiements',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPartenairesRoute = AdminPartenairesRouteImport.update({
+  id: '/partenaires',
+  path: '/partenaires',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPhotosRoute = AdminPhotosRouteImport.update({
+  id: '/photos',
+  path: '/photos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTextesRoute = AdminTextesRouteImport.update({
+  id: '/textes',
+  path: '/textes',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
-  '/actualites': typeof ActualitesRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
   '/devenir-membre': typeof DevenirMembreRoute
@@ -89,12 +172,25 @@ export interface FileRoutesByFullPath {
   '/mentions-legales': typeof MentionsLegalesRoute
   '/nos-actions': typeof NosActionsRoute
   '/nos-valeurs': typeof NosValeursRoute
+  '/actualites/$slug': typeof ActualitesSlugRoute
+  '/admin/actions': typeof AdminActionsRoute
+  '/admin/actualites': typeof AdminActualitesRoute
+  '/admin/adherents': typeof AdminAdherentsRoute
+  '/admin/candidatures': typeof AdminCandidaturesRoute
+  '/admin/coordonnees': typeof AdminCoordonneesRoute
+  '/admin/equipe': typeof AdminEquipeRoute
+  '/admin/messages': typeof AdminMessagesRoute
+  '/admin/mot-de-passe': typeof AdminMotDePasseRoute
+  '/admin/paiements': typeof AdminPaiementsRoute
+  '/admin/partenaires': typeof AdminPartenairesRoute
+  '/admin/photos': typeof AdminPhotosRoute
+  '/admin/textes': typeof AdminTextesRoute
+  '/actualites/': typeof ActualitesIndexRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
-  '/actualites': typeof ActualitesRoute
-  '/admin': typeof AdminRoute
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
   '/devenir-membre': typeof DevenirMembreRoute
@@ -102,13 +198,27 @@ export interface FileRoutesByTo {
   '/mentions-legales': typeof MentionsLegalesRoute
   '/nos-actions': typeof NosActionsRoute
   '/nos-valeurs': typeof NosValeursRoute
+  '/actualites/$slug': typeof ActualitesSlugRoute
+  '/admin/actions': typeof AdminActionsRoute
+  '/admin/actualites': typeof AdminActualitesRoute
+  '/admin/adherents': typeof AdminAdherentsRoute
+  '/admin/candidatures': typeof AdminCandidaturesRoute
+  '/admin/coordonnees': typeof AdminCoordonneesRoute
+  '/admin/equipe': typeof AdminEquipeRoute
+  '/admin/messages': typeof AdminMessagesRoute
+  '/admin/mot-de-passe': typeof AdminMotDePasseRoute
+  '/admin/paiements': typeof AdminPaiementsRoute
+  '/admin/partenaires': typeof AdminPartenairesRoute
+  '/admin/photos': typeof AdminPhotosRoute
+  '/admin/textes': typeof AdminTextesRoute
+  '/actualites': typeof ActualitesIndexRoute
+  '/admin': typeof AdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
-  '/actualites': typeof ActualitesRoute
-  '/admin': typeof AdminRoute
+  '/admin': typeof AdminRouteWithChildren
   '/confidentialite': typeof ConfidentialiteRoute
   '/contact': typeof ContactRoute
   '/devenir-membre': typeof DevenirMembreRoute
@@ -116,13 +226,27 @@ export interface FileRoutesById {
   '/mentions-legales': typeof MentionsLegalesRoute
   '/nos-actions': typeof NosActionsRoute
   '/nos-valeurs': typeof NosValeursRoute
+  '/actualites/$slug': typeof ActualitesSlugRoute
+  '/admin/actions': typeof AdminActionsRoute
+  '/admin/actualites': typeof AdminActualitesRoute
+  '/admin/adherents': typeof AdminAdherentsRoute
+  '/admin/candidatures': typeof AdminCandidaturesRoute
+  '/admin/coordonnees': typeof AdminCoordonneesRoute
+  '/admin/equipe': typeof AdminEquipeRoute
+  '/admin/messages': typeof AdminMessagesRoute
+  '/admin/mot-de-passe': typeof AdminMotDePasseRoute
+  '/admin/paiements': typeof AdminPaiementsRoute
+  '/admin/partenaires': typeof AdminPartenairesRoute
+  '/admin/photos': typeof AdminPhotosRoute
+  '/admin/textes': typeof AdminTextesRoute
+  '/actualites/': typeof ActualitesIndexRoute
+  '/admin/': typeof AdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/a-propos'
-    | '/actualites'
     | '/admin'
     | '/confidentialite'
     | '/contact'
@@ -131,12 +255,25 @@ export interface FileRouteTypes {
     | '/mentions-legales'
     | '/nos-actions'
     | '/nos-valeurs'
+    | '/actualites/$slug'
+    | '/admin/actions'
+    | '/admin/actualites'
+    | '/admin/adherents'
+    | '/admin/candidatures'
+    | '/admin/coordonnees'
+    | '/admin/equipe'
+    | '/admin/messages'
+    | '/admin/mot-de-passe'
+    | '/admin/paiements'
+    | '/admin/partenaires'
+    | '/admin/photos'
+    | '/admin/textes'
+    | '/actualites/'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/a-propos'
-    | '/actualites'
-    | '/admin'
     | '/confidentialite'
     | '/contact'
     | '/devenir-membre'
@@ -144,11 +281,25 @@ export interface FileRouteTypes {
     | '/mentions-legales'
     | '/nos-actions'
     | '/nos-valeurs'
+    | '/actualites/$slug'
+    | '/admin/actions'
+    | '/admin/actualites'
+    | '/admin/adherents'
+    | '/admin/candidatures'
+    | '/admin/coordonnees'
+    | '/admin/equipe'
+    | '/admin/messages'
+    | '/admin/mot-de-passe'
+    | '/admin/paiements'
+    | '/admin/partenaires'
+    | '/admin/photos'
+    | '/admin/textes'
+    | '/actualites'
+    | '/admin'
   id:
     | '__root__'
     | '/'
     | '/a-propos'
-    | '/actualites'
     | '/admin'
     | '/confidentialite'
     | '/contact'
@@ -157,13 +308,27 @@ export interface FileRouteTypes {
     | '/mentions-legales'
     | '/nos-actions'
     | '/nos-valeurs'
+    | '/actualites/$slug'
+    | '/admin/actions'
+    | '/admin/actualites'
+    | '/admin/adherents'
+    | '/admin/candidatures'
+    | '/admin/coordonnees'
+    | '/admin/equipe'
+    | '/admin/messages'
+    | '/admin/mot-de-passe'
+    | '/admin/paiements'
+    | '/admin/partenaires'
+    | '/admin/photos'
+    | '/admin/textes'
+    | '/actualites/'
+    | '/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AProposRoute: typeof AProposRoute
-  ActualitesRoute: typeof ActualitesRoute
-  AdminRoute: typeof AdminRoute
+  AdminRoute: typeof AdminRouteWithChildren
   ConfidentialiteRoute: typeof ConfidentialiteRoute
   ContactRoute: typeof ContactRoute
   DevenirMembreRoute: typeof DevenirMembreRoute
@@ -171,6 +336,8 @@ export interface RootRouteChildren {
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   NosActionsRoute: typeof NosActionsRoute
   NosValeursRoute: typeof NosValeursRoute
+  ActualitesSlugRoute: typeof ActualitesSlugRoute
+  ActualitesIndexRoute: typeof ActualitesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -187,13 +354,6 @@ declare module '@tanstack/react-router' {
       path: '/a-propos'
       fullPath: '/a-propos'
       preLoaderRoute: typeof AProposRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/actualites': {
-      id: '/actualites'
-      path: '/actualites'
-      fullPath: '/actualites'
-      preLoaderRoute: typeof ActualitesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -252,14 +412,152 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NosValeursRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/actualites/': {
+      id: '/actualites/'
+      path: '/actualites'
+      fullPath: '/actualites/'
+      preLoaderRoute: typeof ActualitesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/actualites/$slug': {
+      id: '/actualites/$slug'
+      path: '/actualites/$slug'
+      fullPath: '/actualites/$slug'
+      preLoaderRoute: typeof ActualitesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/actions': {
+      id: '/admin/actions'
+      path: '/actions'
+      fullPath: '/admin/actions'
+      preLoaderRoute: typeof AdminActionsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/actualites': {
+      id: '/admin/actualites'
+      path: '/actualites'
+      fullPath: '/admin/actualites'
+      preLoaderRoute: typeof AdminActualitesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/adherents': {
+      id: '/admin/adherents'
+      path: '/adherents'
+      fullPath: '/admin/adherents'
+      preLoaderRoute: typeof AdminAdherentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/candidatures': {
+      id: '/admin/candidatures'
+      path: '/candidatures'
+      fullPath: '/admin/candidatures'
+      preLoaderRoute: typeof AdminCandidaturesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/coordonnees': {
+      id: '/admin/coordonnees'
+      path: '/coordonnees'
+      fullPath: '/admin/coordonnees'
+      preLoaderRoute: typeof AdminCoordonneesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/equipe': {
+      id: '/admin/equipe'
+      path: '/equipe'
+      fullPath: '/admin/equipe'
+      preLoaderRoute: typeof AdminEquipeRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/messages': {
+      id: '/admin/messages'
+      path: '/messages'
+      fullPath: '/admin/messages'
+      preLoaderRoute: typeof AdminMessagesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/mot-de-passe': {
+      id: '/admin/mot-de-passe'
+      path: '/mot-de-passe'
+      fullPath: '/admin/mot-de-passe'
+      preLoaderRoute: typeof AdminMotDePasseRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/paiements': {
+      id: '/admin/paiements'
+      path: '/paiements'
+      fullPath: '/admin/paiements'
+      preLoaderRoute: typeof AdminPaiementsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/partenaires': {
+      id: '/admin/partenaires'
+      path: '/partenaires'
+      fullPath: '/admin/partenaires'
+      preLoaderRoute: typeof AdminPartenairesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/photos': {
+      id: '/admin/photos'
+      path: '/photos'
+      fullPath: '/admin/photos'
+      preLoaderRoute: typeof AdminPhotosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/textes': {
+      id: '/admin/textes'
+      path: '/textes'
+      fullPath: '/admin/textes'
+      preLoaderRoute: typeof AdminTextesRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
+
+interface AdminRouteChildren {
+  AdminActionsRoute: typeof AdminActionsRoute
+  AdminActualitesRoute: typeof AdminActualitesRoute
+  AdminAdherentsRoute: typeof AdminAdherentsRoute
+  AdminCandidaturesRoute: typeof AdminCandidaturesRoute
+  AdminCoordonneesRoute: typeof AdminCoordonneesRoute
+  AdminEquipeRoute: typeof AdminEquipeRoute
+  AdminMessagesRoute: typeof AdminMessagesRoute
+  AdminMotDePasseRoute: typeof AdminMotDePasseRoute
+  AdminPaiementsRoute: typeof AdminPaiementsRoute
+  AdminPartenairesRoute: typeof AdminPartenairesRoute
+  AdminPhotosRoute: typeof AdminPhotosRoute
+  AdminTextesRoute: typeof AdminTextesRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminActionsRoute: AdminActionsRoute,
+  AdminActualitesRoute: AdminActualitesRoute,
+  AdminAdherentsRoute: AdminAdherentsRoute,
+  AdminCandidaturesRoute: AdminCandidaturesRoute,
+  AdminCoordonneesRoute: AdminCoordonneesRoute,
+  AdminEquipeRoute: AdminEquipeRoute,
+  AdminMessagesRoute: AdminMessagesRoute,
+  AdminMotDePasseRoute: AdminMotDePasseRoute,
+  AdminPaiementsRoute: AdminPaiementsRoute,
+  AdminPartenairesRoute: AdminPartenairesRoute,
+  AdminPhotosRoute: AdminPhotosRoute,
+  AdminTextesRoute: AdminTextesRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AProposRoute: AProposRoute,
-  ActualitesRoute: ActualitesRoute,
-  AdminRoute: AdminRoute,
+  AdminRoute: AdminRouteWithChildren,
   ConfidentialiteRoute: ConfidentialiteRoute,
   ContactRoute: ContactRoute,
   DevenirMembreRoute: DevenirMembreRoute,
@@ -267,6 +565,8 @@ const rootRouteChildren: RootRouteChildren = {
   MentionsLegalesRoute: MentionsLegalesRoute,
   NosActionsRoute: NosActionsRoute,
   NosValeursRoute: NosValeursRoute,
+  ActualitesSlugRoute: ActualitesSlugRoute,
+  ActualitesIndexRoute: ActualitesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,28 @@
+{
+  "seo": {
+    "title": "Nos actions — Semeurs d'Espérance",
+    "description": "Éducation, eau potable, sensibilisation : les actions de Semeurs d'Espérance au Togo, dans le cadre des Objectifs de développement durable n°4 et n°6."
+  },
+  "hero": {
+    "eyebrow": "Nos actions",
+    "title": "Des actions concrètes pour des besoins essentiels",
+    "lead": "Salles de classe, fournitures, frais de scolarité, soutien scolaire, forages, sensibilisation : nous agissons là où les besoins sont les plus pressants."
+  },
+  "sdg": {
+    "title": "Inscrites dans les Objectifs de développement durable",
+    "odd4": "ODD 4 — Éducation de qualité",
+    "odd4Text": "Assurer l'accès de tous à une éducation de qualité, sur un pied d'égalité.",
+    "odd6": "ODD 6 — Eau propre et assainissement",
+    "odd6Text": "Garantir l'accès de tous à l'eau potable."
+  },
+  "zones": {
+    "title": "Nos zones d'intervention"
+  },
+  "support": "Soutenir cette action",
+  "testimonials": {
+    "title": "Ils témoignent",
+    "items": [
+      { "quote": "[À compléter]", "author": "[À compléter]" }
+    ]
+  }
+}

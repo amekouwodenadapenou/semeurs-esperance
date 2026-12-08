@@ -1,0 +1,53 @@
+{
+  "seo": {
+    "title": "Devenir bénévole ou membre — Semeurs d'Espérance",
+    "description": "Rejoignez Semeurs d'Espérance comme bénévole ou comme membre actif ou bienfaiteur, et participez à nos actions pour l'éducation et l'eau potable au Togo."
+  },
+  "hero": {
+    "eyebrow": "S'engager",
+    "title": "Semez avec nous",
+    "lead": "Du temps, des compétences, une cotisation, une idée : chaque engagement compte. Rejoignez une communauté d'action ouverte à tous."
+  },
+  "ways": {
+    "volunteer": { "title": "Bénévole", "text": "Participez ponctuellement ou régulièrement à nos actions : chantiers, soutien scolaire, sensibilisation, communication, collecte de fonds." },
+    "member": { "title": "Membre", "text": "Adhérez à l'association, participez à l'Assemblée générale et à la vie de Semeurs d'Espérance." }
+  },
+  "categories": {
+    "eyebrow": "Les membres",
+    "title": "Quatre catégories de membres",
+    "intro": "Selon nos statuts, l'association se compose de :",
+    "items": [
+      { "title": "Membres fondateurs", "text": "Celles et ceux qui ont créé l'association lors de l'Assemblée générale constitutive." },
+      { "title": "Membres actifs", "text": "Ils participent régulièrement à la vie et aux activités de l'association et s'acquittent de leur cotisation." },
+      { "title": "Membres bienfaiteurs", "text": "Ils soutiennent l'association par leurs dons ou leurs contributions." },
+      { "title": "Membres d'honneur", "text": "Un titre décerné aux personnes qui ont rendu des services remarquables à l'association." }
+    ]
+  },
+  "fees": {
+    "title": "Cotisation et droit d'entrée",
+    "text": "Le montant de la cotisation annuelle et du droit d'entrée est fixé par l'Assemblée générale. Chaque paiement donne lieu à un reçu.",
+    "entry": "Droit d'entrée",
+    "annual": "Cotisation annuelle"
+  },
+  "form": {
+    "eyebrow": "Formulaire",
+    "title": "Je m'engage",
+    "kind": "Je souhaite devenir",
+    "kindVolunteer": "Bénévole",
+    "kindMember": "Membre",
+    "category": "Catégorie de membre souhaitée",
+    "categoryActive": "Membre actif",
+    "categoryBenefactor": "Membre bienfaiteur",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "E-mail",
+    "phone": "Téléphone / WhatsApp",
+    "city": "Ville / pays",
+    "interests": "Domaines qui m'intéressent",
+    "interestOptions": ["Éducation", "Eau potable", "Sensibilisation", "Communication", "Collecte de fonds", "Autre"],
+    "availability": "Mes disponibilités",
+    "message": "Quelques mots sur vous",
+    "submit": "Envoyer ma demande",
+    "success": "Merci ! Votre demande a bien été envoyée. Un membre de l'équipe vous contactera rapidement."
+  }
+}

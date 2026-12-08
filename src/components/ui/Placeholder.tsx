@@ -1,4 +1,4 @@
-import { PLACEHOLDER } from '~/i18n'
+import { PLACEHOLDER, isPlaceholder } from '~/i18n'
 
 /**
  * Affiche un texte d'attente « [À compléter] » bien visible.
@@ -20,4 +20,10 @@ export function Placeholder({ label, className = '' }: { label?: string; classNa
 export function withPlaceholders(text: string) {
   const parts = text.split(PLACEHOLDER)
   return parts.flatMap((p, i) => (i === 0 ? [p] : [<Placeholder key={i} />, p]))
+}
+
+/** Affiche une valeur, ou « [À compléter] » si elle n'est pas encore renseignée. */
+export function Value({ value, href, className = '' }: { value: string; href?: string; className?: string }) {
+  if (isPlaceholder(value)) return <Placeholder className={className} />
+  return href ? <a href={href} className={`underline-offset-2 hover:underline ${className}`}>{value}</a> : <span className={className}>{value}</span>
 }

@@ -1,23 +1,26 @@
 /// <reference types="vite/client" />
-import { HeadContent, Link, Outlet, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Link, Outlet, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 import appCss from '~/styles/app.css?url'
-import { getDictionary } from '~/i18n'
+import { getDictionary, useT } from '~/i18n'
 import { seo } from '~/lib/seo'
+import { getSiteContent } from '~/lib/content'
 import { Header } from '~/components/layout/Header'
 import { Footer } from '~/components/layout/Footer'
-
-const t = getDictionary()
+import { brand } from '~/styles/tokens'
 
 export const Route = createRootRoute({
+  // Textes modifiés depuis l'administration, appliqués à tout le site.
+  loader: async () => ({ content: await getSiteContent() }),
+  staleTime: 60_000,
   head: () => {
-    const base = seo({ title: t.common.org.name })
+    const t = getDictionary()
     return {
       meta: [
         { charSet: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
-        { name: 'theme-color', content: '#228B22' },
-        ...base.meta,
+        { name: 'theme-color', content: brand.forest },
+        ...seo({ title: t.common.org.name }).meta,
       ],
       links: [
         { rel: 'stylesheet', href: appCss },
@@ -32,15 +35,22 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: ReactNode }) {
+  const isAdmin = useRouterState({ select: (s) => s.location.pathname.startsWith('/admin') })
   return (
     <html lang="fr">
       <head>
         <HeadContent />
       </head>
       <body>
-        <Header />
-        <main id="contenu">{children}</main>
-        <Footer />
+        {isAdmin ? (
+          children
+        ) : (
+          <>
+            <Header />
+            <main id="contenu">{children}</main>
+            <Footer />
+          </>
+        )}
         <Scripts />
       </body>
     </html>
@@ -48,6 +58,7 @@ function RootDocument({ children }: { children: ReactNode }) {
 }
 
 function NotFound() {
+  const t = useT()
   return (
     <section className="container-page section text-center">
       <h1 className="text-4xl">{t.common.notFound.title}</h1>

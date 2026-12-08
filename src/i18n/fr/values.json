@@ -1,0 +1,53 @@
+{
+  "seo": {
+    "title": "Nos valeurs — Semeurs d'Espérance",
+    "description": "Foi, espérance, charité : les valeurs de Semeurs d'Espérance, sa devise Foi – Action – Vivre ensemble et les valeurs inscrites dans ses statuts."
+  },
+  "hero": {
+    "eyebrow": "Nos valeurs",
+    "title": "Foi, espérance, charité",
+    "lead": "Trois vertus qui nous mettent en mouvement et guident chacune de nos actions.",
+    "quote": "« Maintenant donc ces trois choses demeurent : la foi, l'espérance, la charité. »",
+    "ref": "1 Co 13,13"
+  },
+  "virtues": {
+    "faith": {
+      "title": "La foi",
+      "text": "Notre foi est le point de départ. Inspirés par saint Jacques, nous croyons qu'elle doit se prouver par des œuvres : construire, donner, accompagner. Une foi vivante, tournée vers l'autre."
+    },
+    "hope": {
+      "title": "L'espérance",
+      "text": "Notre nom le dit : nous sommes des semeurs. Chaque salle de classe, chaque forage est une graine plantée pour l'avenir. Nous refusons la fatalité et croyons que chaque enfant peut grandir, apprendre et s'épanouir."
+    },
+    "charity": {
+      "title": "La charité",
+      "text": "Aimer son prochain, c'est le servir concrètement, sans distinction d'origine ni de confession, en respectant toujours sa dignité. La charité est le cœur de notre engagement."
+    }
+  },
+  "motto": {
+    "eyebrow": "Notre devise",
+    "title": "Foi – Action – Vivre ensemble",
+    "intro": "Trois mots qui résument notre manière d'être et d'agir.",
+    "items": [
+      { "title": "Foi", "text": "La source de notre engagement : une conviction profonde qui nous pousse à servir." },
+      { "title": "Action", "text": "La foi devient concrète : des salles de classe, des forages, des enfants accompagnés." },
+      { "title": "Vivre ensemble", "text": "Une communauté ouverte à tous, au-delà des différences, où chacun a sa place." }
+    ]
+  },
+  "statutes": {
+    "eyebrow": "Inscrites dans nos statuts",
+    "title": "Les valeurs qui nous engagent",
+    "intro": "Nos statuts complètent ces vertus par cinq valeurs qui guident notre fonctionnement au quotidien.",
+    "items": [
+      { "title": "Détermination", "text": "Mener nos projets jusqu'au bout, même lorsque le chemin est difficile." },
+      { "title": "Solidarité", "text": "Unir nos forces au service des plus vulnérables." },
+      { "title": "Égalité des chances", "text": "Permettre à chaque enfant, où qu'il vive, d'accéder à l'éducation et à l'eau." },
+      { "title": "Engagement", "text": "Donner de notre temps et de nos compétences avec constance et sérieux." },
+      { "title": "Respect de la dignité", "text": "Considérer chaque personne comme unique et digne de respect." }
+    ]
+  },
+  "openness": {
+    "title": "Ouverte à tous",
+    "text": "D'inspiration chrétienne, notre association accueille toutes les bonnes volontés, au-delà des différences confessionnelles. Ce qui nous rassemble : le désir d'agir pour les autres."
+  }
+}

@@ -1,0 +1,125 @@
+# Mettre le site en ligne — guide pas à pas
+
+Durée : environ 1 heure, sans compétence technique particulière.
+Coût : 0 € avec les offres gratuites de GitHub, Supabase, Netlify et Resend.
+
+Vous allez créer 4 comptes :
+
+| Service | Rôle |
+| --- | --- |
+| **GitHub** | conserve le code du site |
+| **Supabase** | base de données, connexion admin, photos, reçus |
+| **Netlify** | héberge le site et le met à jour automatiquement |
+| **Resend** | envoie les reçus par e-mail (facultatif au début) |
+
+---
+
+## Étape 1 — Mettre le code sur GitHub
+
+1. Créez un compte sur https://github.com, puis un dépôt **privé** nommé `semeurs-esperance`.
+2. Envoyez-y le dossier du projet (GitHub Desktop le fait en quelques clics, ou demandez-moi de le pousser).
+
+## Étape 2 — Créer la base Supabase
+
+1. Créez un compte sur https://supabase.com puis **New project**.
+   - Nom : `semeurs-esperance`
+   - Région : **West EU (Paris ou Frankfurt)**, la plus proche du Togo.
+   - Notez le mot de passe de la base dans un endroit sûr.
+2. Menu **SQL Editor** → **New query** :
+   - copiez tout le contenu de `supabase/migrations/0001_schema.sql`, cliquez **Run** ;
+   - recommencez avec `supabase/migrations/0002_seed.sql` (actions, équipe, premières actualités).
+3. Menu **Project Settings → API** (ou **API Keys**). Notez :
+   - l'**URL du projet** (`https://xxxx.supabase.co`) ;
+   - la clé **anon / publishable** (publique) ;
+   - la clé **service_role / secret** (**à ne jamais publier ni envoyer par message**).
+4. Menu **Authentication → Sign In / Providers** :
+   - désactivez **Allow new users to sign up** (personne ne peut créer de compte lui-même) ;
+   - laissez **Email** activé.
+
+### Créer le premier administrateur
+
+1. **Authentication → Users → Add user → Create new user** : saisissez l'e-mail et un mot de passe solide (12 caractères ou plus), cochez **Auto Confirm User**.
+2. **SQL Editor**, exécutez (en remplaçant l'adresse) :
+
+   ```sql
+   insert into public.admins (user_id)
+   select id from auth.users where email = 'adresse-de-l-admin@exemple.org';
+   ```
+
+Répétez ces deux étapes pour chaque administrateur. Pour retirer un accès :
+`delete from public.admins where user_id = (select id from auth.users where email = '…');`
+
+## Étape 3 — Déployer sur Netlify
+
+1. Créez un compte sur https://netlify.com avec votre compte GitHub.
+2. **Add new project → Import an existing project → GitHub** → choisissez `semeurs-esperance`.
+   Les réglages de build sont lus automatiquement dans `netlify.toml`.
+3. Avant de lancer le déploiement, ouvrez **Environment variables** et ajoutez :
+
+   | Nom | Valeur |
+   | --- | --- |
+   | `VITE_SUPABASE_URL` | l'URL du projet Supabase |
+   | `VITE_SUPABASE_ANON_KEY` | la clé anon / publishable |
+   | `SUPABASE_SERVICE_ROLE_KEY` | la clé service_role / secret (cochez « secret ») |
+   | `VITE_SITE_URL` | l'adresse du site, ex. `https://semeurs-esperance.netlify.app` |
+   | `RESEND_API_KEY` | voir étape 5 (facultatif au début) |
+   | `RECEIPT_FROM_EMAIL` | voir étape 5 |
+
+4. Cliquez **Deploy**. Au bout de 2 à 3 minutes, le site est en ligne à une adresse du type `https://semeurs-esperance.netlify.app` (modifiable dans **Site configuration → Change site name**).
+
+> Après toute modification d'une variable commençant par `VITE_`, relancez un déploiement (**Deploys → Trigger deploy**) : ces valeurs sont intégrées au site au moment du build.
+
+## Étape 4 — Relier Supabase à l'adresse du site
+
+Dans Supabase, **Authentication → URL Configuration** :
+
+- **Site URL** : l'adresse du site (ex. `https://semeurs-esperance.netlify.app`) ;
+- **Redirect URLs** : ajoutez `https://semeurs-esperance.netlify.app/admin/mot-de-passe`.
+
+C'est ce qui fait fonctionner le lien « Mot de passe oublié ».
+
+Connectez-vous ensuite sur `https://…/admin`.
+
+## Étape 5 — Envoi des reçus par e-mail (Resend)
+
+Les reçus PDF sont **toujours** générés et téléchargeables dans l'administration. L'envoi par e-mail est un plus.
+
+1. Créez un compte sur https://resend.com → **API Keys → Create API key** → copiez-la dans `RESEND_API_KEY` sur Netlify.
+2. Pour écrire aux donateurs, Resend exige un **nom de domaine vérifié** (ex. `semeursesperance.org`) :
+   **Domains → Add domain**, puis ajoutez chez votre registraire les enregistrements DNS indiqués.
+3. Renseignez `RECEIPT_FROM_EMAIL`, par exemple : `Semeurs d'Espérance <recus@semeursesperance.org>`.
+
+Tant qu'aucun domaine n'est vérifié, Resend n'autorise que les envois vers l'adresse de votre propre compte (utile pour tester avec `onboarding@resend.dev` comme expéditeur).
+
+## Étape 6 — Nom de domaine (quand vous l'aurez)
+
+1. Achetez le domaine (ex. chez OVH, Gandi, Namecheap ou directement dans Netlify).
+2. Netlify : **Domain management → Add a domain**, suivez les instructions DNS. Le certificat HTTPS est automatique.
+3. Mettez à jour `VITE_SITE_URL` (puis redéployez) et les URL de l'étape 4.
+
+## Étape 7 — Premiers réglages dans l'administration
+
+1. **Coordonnées & dons** : téléphone, WhatsApp, e-mail, réseaux sociaux, numéro du récépissé, numéros TMoney / Flooz, coordonnées bancaires, montants de la cotisation et du droit d'entrée, campagne en cours.
+2. **Équipe** : ajoutez les photos (elles sont réduites automatiquement).
+3. **Actions** : remplacez les illustrations par de vraies photos quand vous en aurez.
+4. **Textes des pages** : cochez « Uniquement les [À compléter] » pour voir tout ce qui reste à remplir (chiffres clés, témoignages, zones d'intervention…).
+
+Les modifications apparaissent sur le site en moins d'une minute.
+
+---
+
+## Sauvegardes et sécurité
+
+- Les sauvegardes automatiques dépendent de l'offre Supabase choisie : vérifiez-les dans **Database → Backups**. En complément, exportez régulièrement vos données.
+- Exportez chaque année le CSV des dons (**Dons & cotisations → Exporter en CSV**) pour le rapport annuel et l'Assemblée générale.
+- La clé `service_role` donne un accès total à la base : ne la mettez jamais dans le code, un e-mail ou une messagerie.
+- Un projet Supabase gratuit peut être mis en pause après une période sans activité ; il suffit alors de le réactiver depuis le tableau de bord Supabase.
+
+## Tester en local (facultatif)
+
+```bash
+npm install
+cp .env.example .env      # puis remplir les valeurs
+npm run dev               # http://localhost:3000
+npm run receipt:preview   # génère apercus/apercu-recu.pdf avec un paiement fictif
+```

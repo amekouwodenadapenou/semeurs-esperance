@@ -1,0 +1,25 @@
+{
+  "seo": {
+    "title": "Actualités — Semeurs d'Espérance",
+    "description": "Articles et événements de Semeurs d'Espérance, dont l'Assemblée générale annuelle, chaque 3e dimanche de décembre."
+  },
+  "hero": {
+    "eyebrow": "Actualités",
+    "title": "La vie de l'association",
+    "lead": "Nos projets, nos rendez-vous et les nouvelles du terrain."
+  },
+  "assembly": {
+    "badge": "Rendez-vous annuel",
+    "title": "Assemblée générale annuelle",
+    "text": "Chaque année, le 3e dimanche de décembre, les membres se réunissent pour faire le bilan des actions, approuver les comptes et tracer les perspectives.",
+    "next": "Prochaine édition",
+    "location": "Lieu",
+    "time": "Horaire"
+  },
+  "list": "Tous les articles",
+  "empty": "Aucune actualité pour le moment.",
+  "event": "Événement",
+  "article": "Article",
+  "read": "Lire l'article",
+  "back": "Retour aux actualités"
+}
