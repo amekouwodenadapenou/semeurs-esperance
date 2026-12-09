@@ -51,11 +51,7 @@ function Hero() {
           <HeroIllustration title={h.illustrationAlt} />
         </div>
         <div>
-          <p className="hero-badge inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-medium text-fg-muted">
-            <span className="size-2 rounded-full bg-forest-500" aria-hidden="true" />
-            {h.badge}
-          </p>
-          <h1 id="hero-titre" className="hero-title hero-gap font-semibold">
+          <h1 id="hero-titre" className="hero-title font-semibold">
             {h.title}{' '}
             <span className="block italic text-primary">{h.titleAccent}</span>
           </h1>
@@ -72,12 +68,12 @@ function Hero() {
             <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg"><HeartIcon /> {h.donate}</ButtonLink>
             <ButtonLink to="/devenir-membre" variant="outline" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg">{h.join}</ButtonLink>
           </div>
-          <p className="hero-partner mt-3">
+          <p className="hero-partner mt-4 sm:mt-5">
             <Link to="/contact" hash="partenariat" className="font-semibold text-primary hover:underline">
               {h.partner} <ArrowIcon className="ml-1 inline-block size-3.5 align-[-0.1em]" />
             </Link>
           </p>
-          <p className="hero-trust mt-2 items-center gap-2 text-fg-muted">
+          <p className="hero-trust mt-2.5 items-center gap-2 text-fg-muted">
             <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-forest-500" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
             {h.trust}
           </p>
