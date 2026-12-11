@@ -50,12 +50,12 @@ function Hero() {
         <div className="hero-art">
           <HeroIllustration title={h.illustrationAlt} />
         </div>
-        <div>
+        <div className="hero-copy">
           <h1 id="hero-titre" className="hero-title font-semibold">
             {h.title}{' '}
             <span className="text-primary">{h.titleAccent}</span>
           </h1>
-          <ul aria-label={t.home.values.motto} className="hero-motto hero-gap flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-fg">
+          <ul aria-label={t.home.values.motto} className="hero-motto hero-gap flex flex-wrap items-center justify-center gap-x-3 lg:justify-start gap-y-1 font-display text-fg">
             {motto.map((word, i) => (
               <li key={word} className="flex items-center gap-3">
                 {i > 0 && <span className="size-1.5 rounded-full bg-gold-500" aria-hidden="true" />}
@@ -63,7 +63,7 @@ function Hero() {
               </li>
             ))}
           </ul>
-          <div className="hero-gap grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
+          <div className="hero-gap grid grid-cols-2 gap-2.5 sm:flex sm:justify-center sm:gap-3 lg:justify-start">
             <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg"><HeartIcon /> {h.donate}</ButtonLink>
             <ButtonLink to="/devenir-membre" variant="outline" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg">{h.join}</ButtonLink>
           </div>
@@ -72,7 +72,7 @@ function Hero() {
               {h.partner} <ArrowIcon className="ml-1 inline-block size-3.5 align-[-0.1em]" />
             </Link>
           </p>
-          <p className="hero-trust mt-2.5 items-center gap-2 text-fg-muted">
+          <p className="hero-trust mt-2.5 items-center justify-center gap-2 text-fg-muted lg:justify-start">
             <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-forest-500" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
             {h.trust}
           </p>
