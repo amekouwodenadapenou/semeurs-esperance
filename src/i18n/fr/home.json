@@ -13,7 +13,8 @@
     "join": "Nous rejoindre",
     "partner": "Entreprise, école ou fondation ? Devenez partenaire",
     "trust": "Un reçu pour chaque don · Comptes présentés chaque année en Assemblée générale",
-    "illustrationAlt": "Illustration : sous un soleil levant d'où tombent des graines dorées, une école et un point d'eau au milieu des champs."
+    "illustrationAlt": "Illustration : sous un soleil levant d'où tombent des graines dorées, une école et un point d'eau au milieu des champs.",
+    "photosLabel": "Visages de la communauté Semeurs d'Espérance"
   },
   "intro": {
     "eyebrow": "Notre raison d'être",
@@ -77,5 +78,12 @@
     "read": "Lire",
     "event": "Événement",
     "article": "Article"
+  },
+  "heroPhotos": {
+    "p1": "",
+    "p2": "",
+    "p3": "",
+    "p4": "",
+    "p5": ""
   }
 }

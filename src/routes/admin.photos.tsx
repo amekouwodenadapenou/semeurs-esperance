@@ -1,8 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
+import { supabase } from '~/lib/supabase'
+import { format } from '~/i18n'
+import { useOverrides } from '~/admin/ContentEditor'
 import { useT } from '~/i18n'
 import { Btn, Notice, PageTitle } from '~/admin/ui'
-import { UploadButton, deleteMedia, useMediaLibrary } from '~/admin/media'
+import { ImageField, UploadButton, deleteMedia, useMediaLibrary } from '~/admin/media'
 
 export const Route = createFileRoute('/admin/photos')({ component: Page })
 
@@ -14,6 +17,7 @@ function Page() {
   return (
     <>
       <PageTitle title={m.title} lead={m.lead} actions={<UploadButton multiple onUploaded={() => reload()} />} />
+      <HeroPhotos />
       {error && <Notice tone="error">{a.common.error} {error}</Notice>}
       {loading ? <p className="text-fg-muted">{a.common.loading}</p> : files.length === 0 ? <p className="text-fg-muted">{a.common.empty}</p> : (
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -32,5 +36,42 @@ function Page() {
         </ul>
       )}
     </>
+  )
+}
+
+/** Les 5 photos rondes autour de l'illustration de la page d'accueil. */
+function HeroPhotos() {
+  const a = useT().admin
+  const m = a.media
+  const { overrides, setOverrides, loading } = useOverrides()
+  const [err, setErr] = useState<string | null>(null)
+  const keys = [1, 2, 3, 4, 5].map((n) => `home.heroPhotos.p${n}`)
+
+  async function save(key: string, url: string | null) {
+    if (!supabase) return
+    setErr(null)
+    const { error } = url
+      ? await supabase.from('site_content').upsert({ key, locale: 'fr', value: url })
+      : await supabase.from('site_content').delete().eq('key', key).eq('locale', 'fr')
+    if (error) return setErr(error.message)
+    setOverrides((o) => { const c = { ...o }; if (url) c[key] = url; else delete c[key]; return c })
+  }
+
+  return (
+    <section className="mb-10 rounded-xl border border-line bg-surface p-5">
+      <h2 className="text-xl font-semibold">{m.heroTitle}</h2>
+      <p className="mt-1 max-w-2xl text-sm text-fg-muted">{m.heroLead}</p>
+      {err && <div className="mt-3"><Notice tone="error">{a.common.error} {err}</Notice></div>}
+      {loading ? <p className="mt-4 text-fg-muted">{a.common.loading}</p> : (
+        <ul className="mt-5 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          {keys.map((k, i) => (
+            <li key={k}>
+              <p className="mb-2 text-sm font-semibold">{format(m.heroSlot, { n: i + 1 })}</p>
+              <ImageField value={overrides[k] || null} onChange={(url) => save(k, url)} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }

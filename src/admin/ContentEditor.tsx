@@ -107,6 +107,7 @@ export function ContentEditor({ namespaces, labels, initialOnlyMissing = false }
     const flat = Object.entries(flatten(dictionaries.fr[ns], ns))
     const s = search.trim().toLowerCase()
     return flat.filter(([k, def]) => {
+      if (k.startsWith('home.heroPhotos.')) return false
       const cur = overrides[k] ?? def
       if (onlyMissing && !cur.includes(PLACEHOLDER)) return false
       return !s || k.toLowerCase().includes(s) || cur.toLowerCase().includes(s) || (labels?.[k] ?? '').toLowerCase().includes(s)

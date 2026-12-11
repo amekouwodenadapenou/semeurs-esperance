@@ -126,6 +126,22 @@
     gap: clamp(0.75rem, 2.5svh, 2rem);
   }
   .hero-art { display: flex; justify-content: center; }
+  .hero-art svg { display: block; }
+  /* Photos rondes posées sur le cercle pointillé (style photo de profil) */
+  .hero-photos { position: absolute; inset: 0; pointer-events: none; }
+  .hero-photo {
+    position: absolute;
+    width: 17%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    overflow: hidden;
+    border-radius: 9999px;
+    border: 3px solid var(--color-paper);
+    background: var(--color-cream-deep);
+    color: var(--color-gold-300);
+    box-shadow: var(--shadow-card);
+  }
+  .hero-photo svg { height: 100% !important; width: 100%; }
   /* Sur téléphone et tablette, le texte est centré sous l'illustration */
   .hero-copy { text-align: center; max-width: 40rem; margin-inline: auto; }
   .hero-partner { font-size: clamp(0.88rem, min(3.9vw, 2svh), 1rem); }
@@ -152,6 +168,7 @@
   }
   /* Téléphones : tout est resserré pour tenir sous l'en-tête */
   @media (max-width: 639px) {
+    .hero-photo { width: 19%; border-width: 2px; }
     .hero-art svg { height: clamp(4rem, 12svh, 9rem); }
     .hero-title { font-size: clamp(1.85rem, min(calc((100vw - 3rem) / 8.9), 6.2svh), 3.3rem); }
     .hero-motto { font-size: clamp(1.02rem, min(4.8vw, 2.7svh), 1.3rem); }

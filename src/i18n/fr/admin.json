@@ -1,5 +1,7 @@
 {
-  "seo": { "title": "Administration — Semeurs d'Espérance" },
+  "seo": {
+    "title": "Administration — Semeurs d'Espérance"
+  },
   "brand": "Administration",
   "viewSite": "Voir le site",
   "notConfigured": {
@@ -183,26 +185,98 @@
     "notes": "Notes internes"
   },
   "options": {
-    "actionCategory": { "education": "Éducation", "water": "Eau potable", "advocacy": "Sensibilisation" },
-    "newsKind": { "article": "Article", "event": "Événement" },
-    "illustration": { "education": "Éducation", "water": "Eau", "advocacy": "Sensibilisation", "community": "Communauté", "hope": "Espérance" },
-    "messageStatus": { "nouveau": "Nouveau", "lu": "Lu", "traité": "Traité" },
-    "applicationKind": { "benevole": "Bénévole", "membre": "Membre" },
-    "applicationCategory": { "actif": "Actif", "bienfaiteur": "Bienfaiteur" },
-    "applicationStatus": { "nouveau": "Nouveau", "contacté": "Contacté", "accepté": "Accepté", "refusé": "Refusé" },
-    "memberCategory": { "fondateur": "Fondateur", "actif": "Actif", "bienfaiteur": "Bienfaiteur", "honneur": "D'honneur" },
-    "memberStatus": { "actif": "Actif", "inactif": "Inactif" },
-    "paymentKind": { "don": "Don", "cotisation": "Cotisation", "droit_entree": "Droit d'entrée", "autre": "Autre" },
-    "paymentMethod": { "especes": "Espèces", "tmoney": "TMoney", "flooz": "Flooz", "virement": "Virement", "cheque": "Chèque", "autre": "Autre" }
+    "actionCategory": {
+      "education": "Éducation",
+      "water": "Eau potable",
+      "advocacy": "Sensibilisation"
+    },
+    "newsKind": {
+      "article": "Article",
+      "event": "Événement"
+    },
+    "illustration": {
+      "education": "Éducation",
+      "water": "Eau",
+      "advocacy": "Sensibilisation",
+      "community": "Communauté",
+      "hope": "Espérance"
+    },
+    "messageStatus": {
+      "nouveau": "Nouveau",
+      "lu": "Lu",
+      "traité": "Traité"
+    },
+    "applicationKind": {
+      "benevole": "Bénévole",
+      "membre": "Membre"
+    },
+    "applicationCategory": {
+      "actif": "Actif",
+      "bienfaiteur": "Bienfaiteur"
+    },
+    "applicationStatus": {
+      "nouveau": "Nouveau",
+      "contacté": "Contacté",
+      "accepté": "Accepté",
+      "refusé": "Refusé"
+    },
+    "memberCategory": {
+      "fondateur": "Fondateur",
+      "actif": "Actif",
+      "bienfaiteur": "Bienfaiteur",
+      "honneur": "D'honneur"
+    },
+    "memberStatus": {
+      "actif": "Actif",
+      "inactif": "Inactif"
+    },
+    "paymentKind": {
+      "don": "Don",
+      "cotisation": "Cotisation",
+      "droit_entree": "Droit d'entrée",
+      "autre": "Autre"
+    },
+    "paymentMethod": {
+      "especes": "Espèces",
+      "tmoney": "TMoney",
+      "flooz": "Flooz",
+      "virement": "Virement",
+      "cheque": "Chèque",
+      "autre": "Autre"
+    }
   },
   "pages": {
-    "actions": { "title": "Actions", "lead": "Les actions affichées sur l'accueil et la page Nos actions." },
-    "news": { "title": "Actualités", "lead": "Articles et événements. L'Assemblée générale annuelle est affichée automatiquement." },
-    "team": { "title": "Équipe", "lead": "Les membres du bureau affichés sur la page À propos (nom et rôle uniquement)." },
-    "partners": { "title": "Partenaires", "lead": "Les partenaires affichés sur l'accueil." },
-    "messages": { "title": "Messages reçus", "lead": "Messages envoyés depuis le formulaire de contact.", "reply": "Répondre par e-mail" },
-    "applications": { "title": "Bénévoles & demandes d'adhésion", "lead": "Demandes envoyées depuis le formulaire « Devenir bénévole / membre ».", "toMember": "Enregistrer comme adhérent", "converted": "Adhérent créé." },
-    "members": { "title": "Adhérents", "lead": "Le registre des membres de l'association." }
+    "actions": {
+      "title": "Actions",
+      "lead": "Les actions affichées sur l'accueil et la page Nos actions."
+    },
+    "news": {
+      "title": "Actualités",
+      "lead": "Articles et événements. L'Assemblée générale annuelle est affichée automatiquement."
+    },
+    "team": {
+      "title": "Équipe",
+      "lead": "Les membres du bureau affichés sur la page À propos (nom et rôle uniquement)."
+    },
+    "partners": {
+      "title": "Partenaires",
+      "lead": "Les partenaires affichés sur l'accueil."
+    },
+    "messages": {
+      "title": "Messages reçus",
+      "lead": "Messages envoyés depuis le formulaire de contact.",
+      "reply": "Répondre par e-mail"
+    },
+    "applications": {
+      "title": "Bénévoles & demandes d'adhésion",
+      "lead": "Demandes envoyées depuis le formulaire « Devenir bénévole / membre ».",
+      "toMember": "Enregistrer comme adhérent",
+      "converted": "Adhérent créé."
+    },
+    "members": {
+      "title": "Adhérents",
+      "lead": "Le registre des membres de l'association."
+    }
   },
   "media": {
     "title": "Photos",
@@ -213,7 +287,11 @@
     "copied": "Adresse copiée",
     "choose": "Choisir dans la bibliothèque",
     "remove": "Retirer l'image",
-    "pick": "Choisir"
+    "pick": "Choisir",
+    "heroTitle": "Photos du cercle d'accueil",
+    "heroLead": "Les 5 photos rondes placées autour de l'illustration de la page d'accueil. Utilisez des images carrées, avec l'accord des personnes photographiées.",
+    "heroSlot": "Photo {n}",
+    "saved": "Enregistré"
   },
   "payments": {
     "title": "Dons & cotisations",

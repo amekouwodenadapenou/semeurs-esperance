@@ -40,6 +40,39 @@ function HomePage() {
 
 /* -------------------------------------------------------------------------- */
 
+/**
+ * 5 photos rondes réparties sur le cercle pointillé de l'illustration
+ * (centre 290,270 et rayon 246 dans un repère de 560 × 520).
+ * Sans photo, un emplacement neutre s'affiche ; les photos se choisissent
+ * dans l'administration (Photos › Photos du cercle d'accueil).
+ */
+const HERO_PHOTO_SPOTS = [-90, -18, 54, 126, 198].map((deg) => {
+  const r = (deg * Math.PI) / 180
+  return { left: ((290 + 246 * Math.cos(r)) / 560) * 100, top: ((270 + 246 * Math.sin(r)) / 520) * 100 }
+})
+
+function HeroPhotos({ label, photos }: { label: string; photos: string[] }) {
+  return (
+    <ul aria-label={label} className="hero-photos">
+      {HERO_PHOTO_SPOTS.map((p, i) => {
+        const src = photos[i]
+        return (
+          <li key={i} className="hero-photo" style={{ left: `${p.left.toFixed(2)}%`, top: `${p.top.toFixed(2)}%` }}>
+            {src ? (
+              <img src={src} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
+            ) : (
+              <svg viewBox="0 0 40 40" className="size-full" aria-hidden="true">
+                <circle cx="20" cy="15" r="7" fill="currentColor" />
+                <path d="M6 36 C8 26 14 23 20 23 C26 23 32 26 34 36Z" fill="currentColor" />
+              </svg>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
 function Hero() {
   const t = useT()
   const h = t.home.hero
@@ -48,7 +81,10 @@ function Hero() {
     <section className="hero relative overflow-hidden" aria-labelledby="hero-titre">
       <div className="container-page hero-grid">
         <div className="hero-art">
-          <HeroIllustration title={h.illustrationAlt} />
+          <div className="relative">
+            <HeroIllustration title={h.illustrationAlt} />
+            <HeroPhotos label={h.photosLabel} photos={Object.values(t.home.heroPhotos)} />
+          </div>
         </div>
         <div className="hero-copy">
           <h1 id="hero-titre" className="hero-title font-semibold">
