@@ -130,7 +130,7 @@
   .hero-trust { font-size: clamp(0.8rem, min(3.6vw, 1.8svh), 0.95rem); }
   .hero-trust { display: flex; }
   .hero-art svg { height: clamp(7rem, 28svh, 22rem); width: auto; max-width: 100%; }
-  .hero-title { font-size: clamp(2.05rem, min(9.2vw, 6svh), 4.9rem); line-height: 1.08; }
+  .hero-title { font-size: clamp(2.4rem, min(11vw, 7.4svh), 5.8rem); line-height: 1.02; }
   .hero-motto { font-size: clamp(1.1rem, min(5vw, 2.9svh), 1.75rem); }
   .hero-lead { font-size: clamp(1.05rem, min(4.5vw, 2.5svh), 1.4rem); line-height: 1.62; }
   .hero-gap { margin-top: clamp(0.9rem, 3.4svh, 2.5rem); }
@@ -139,7 +139,7 @@
     .hero-grid { grid-template-columns: 1.3fr 1fr; gap: 3rem; }
     .hero-art { order: 2; }
     .hero-art svg { height: min(68svh, 34rem); }
-    .hero-title { font-size: clamp(2.9rem, min(4.4vw, 8.4svh), 5.2rem); }
+    .hero-title { font-size: clamp(3.4rem, min(6.4vw, 11svh), 7rem); }
   }
   @media (min-width: 640px) and (max-width: 1023px) {
     .hero-art svg { height: clamp(7rem, 24svh, 18rem); }
@@ -147,7 +147,7 @@
   /* Téléphones : tout est resserré pour tenir sous l'en-tête */
   @media (max-width: 639px) {
     .hero-art svg { height: clamp(4.5rem, 15svh, 9.5rem); }
-    .hero-title { font-size: clamp(1.8rem, min(8.8vw, 5.3svh), 2.75rem); }
+    .hero-title { font-size: clamp(2.2rem, min(12.5vw, 7svh), 3.6rem); }
     .hero-motto { font-size: clamp(1.02rem, min(4.8vw, 2.7svh), 1.3rem); }
     .hero-lead { font-size: clamp(0.98rem, min(4.4vw, 2.4svh), 1.12rem); line-height: 1.55; }
     .hero-gap { margin-top: clamp(0.75rem, 2.4svh, 1.4rem); }
