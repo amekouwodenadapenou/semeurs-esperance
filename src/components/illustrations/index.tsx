@@ -69,7 +69,50 @@ function Seed({ x, y, r = 0, color = c.seed }: { x: number; y: number; r?: numbe
 /* ------------------------------------------------------------------------ */
 /* Visuel principal de la page d'accueil                                     */
 /* ------------------------------------------------------------------------ */
-export function HeroIllustration(props: P) {
+/**
+ * Symbole adinkra Nkonsonkonson (« les maillons de la chaîne ») : unité et
+ * liens humains, en écho à « Vivre ensemble ». Trois maillons entrelacés.
+ */
+function Nkonsonkonson({ x, y, s = 1, color = c.ink }: { x: number; y: number; s?: number; color?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`} fill="none" stroke={color} strokeWidth="5.5" strokeLinecap="round">
+      <rect x="-46" y="-11" width="36" height="22" rx="11" />
+      <rect x="-18" y="-11" width="36" height="22" rx="11" />
+      <rect x="10" y="-11" width="36" height="22" rx="11" />
+    </g>
+  )
+}
+
+/**
+ * Médaillon central : bordure inspirée du kente (tissage d'Afrique de l'Ouest),
+ * symbole adinkra et devise de l'association.
+ */
+function Medallion({ cx, cy, motto }: { cx: number; cy: number; motto: string[] }) {
+  const lines = motto.length ? motto : ['Foi', 'Action', 'Vivre ensemble']
+  return (
+    <g>
+      {/* bordure tissée, motif en damier inspiré du kente */}
+      <circle cx={cx} cy={cy} r="120" fill={c.gold} />
+      <circle cx={cx} cy={cy} r="112" fill="none" stroke={c.forestDark} strokeWidth="13" strokeDasharray="13.2 13.2" />
+      <circle cx={cx} cy={cy} r="120" fill="none" stroke={c.ink} strokeWidth="2.5" />
+      <circle cx={cx} cy={cy} r="104" fill="none" stroke={c.flame} strokeWidth="3" />
+      {/* cœur du médaillon */}
+      <circle cx={cx} cy={cy} r="102" fill={c.paper} />
+      <Nkonsonkonson x={cx} y={cy - 50} s={0.82} color={c.forestDark} />
+      {lines.map((word, i) => (
+        <text key={word} x={cx} y={cy + 2 + i * 30} textAnchor="middle" fill={i === lines.length - 1 ? c.forestDark : c.ink}
+          style={{ fontFamily: 'var(--font-display)', fontWeight: 650, fontSize: word.length > 8 ? 22 : 26 }}>
+          {word}
+        </text>
+      ))}
+    </g>
+  )
+}
+
+/* ------------------------------------------------------------------------ */
+/* Visuel principal de la page d'accueil                                     */
+/* ------------------------------------------------------------------------ */
+export function HeroIllustration({ motto = [], ...props }: P & { motto?: string[] }) {
   return (
     <Svg viewBox="0 0 560 520" {...props}>
       <defs>
@@ -78,18 +121,16 @@ export function HeroIllustration(props: P) {
       {/* halo */}
       <circle cx="290" cy="270" r="236" fill={c.cream} />
       <g clipPath="url(#hero-clip)">
-            {/* soleil levant */}
-      <Rays cx={290} cy={300} r1={118} r2={196} n={17} width={3} />
-      <circle cx="290" cy="300" r="104" fill={c.goldLight} />
-      <circle cx="290" cy="300" r="80" fill={c.gold} />
+      {/* soleil levant derrière le médaillon */}
+      <Rays cx={290} cy={226} r1={134} r2={196} n={17} from={155} to={385} width={3} />
       {/* collines */}
-      <path d="M54 360 C140 300 230 318 300 346 C380 378 450 330 526 344 L526 506 L54 506Z" fill={c.forest} />
-      <path d="M54 408 C150 372 250 392 330 410 C410 428 470 402 526 410 L526 506 L54 506Z" fill={c.forestDark} />
+      <path d="M54 392 C140 342 230 354 300 378 C380 406 450 368 526 376 L526 506 L54 506Z" fill={c.forest} />
+      <path d="M54 432 C150 402 250 418 330 434 C410 450 470 428 526 434 L526 506 L54 506Z" fill={c.forestDark} />
       {/* rivière */}
-      <path d="M196 506 C224 470 300 452 330 432 C352 418 390 414 420 410 C392 420 362 430 350 446 C330 470 290 488 270 506Z" fill={c.aquaMid} />
-      <path d="M232 500 C256 480 300 466 322 452" stroke={c.white} strokeWidth="3" strokeLinecap="round" fill="none" opacity=".7" />
+      <path d="M196 506 C224 482 300 468 330 456 C352 446 390 440 420 436 C392 444 362 452 350 464 C330 482 290 494 270 506Z" fill={c.aquaMid} />
+      <path d="M232 502 C256 488 300 478 322 468" stroke={c.white} strokeWidth="3" strokeLinecap="round" fill="none" opacity=".7" />
       {/* école */}
-      <g transform="translate(118 268)">
+      <g transform="translate(92 318) scale(0.8)">
         <rect x="0" y="40" width="112" height="70" rx="4" fill={c.white} />
         <path d="M-10 44 L56 0 L122 44Z" fill={c.flame} />
         <rect x="44" y="70" width="24" height="40" rx="3" fill={c.ink} />
@@ -100,7 +141,7 @@ export function HeroIllustration(props: P) {
         <path d="M56 -26 L78 -19 L56 -12Z" fill={c.gold} />
       </g>
       {/* forage / pompe */}
-      <g transform="translate(404 270)">
+      <g transform="translate(414 318) scale(0.8)">
         <rect x="-6" y="70" width="52" height="16" rx="4" fill={c.ink} />
         <rect x="10" y="10" width="20" height="62" rx="4" fill={c.aqua} />
         <path d="M30 22 H52 V34" stroke={c.aqua} strokeWidth="9" strokeLinecap="round" fill="none" />
@@ -110,20 +151,18 @@ export function HeroIllustration(props: P) {
         <path d="M52 66 C49 72 48 74 52 77 C56 74 55 72 52 66Z" fill={c.aquaMid} />
       </g>
       {/* pousses */}
-      <Sprout x={262} y={372} s={1.1} color={c.forestLight} />
-      <Sprout x={354} y={378} s={0.9} color={c.forestLight} />
-      <Sprout x={92} y={420} s={0.9} color={c.goldLight} />
-      <Sprout x={478} y={420} s={1} color={c.goldLight} />
+      <Sprout x={250} y={404} s={1} color={c.forestLight} />
+      <Sprout x={340} y={410} s={0.85} color={c.forestLight} />
+      <Sprout x={96} y={446} s={0.85} color={c.goldLight} />
+      <Sprout x={474} y={446} s={0.9} color={c.goldLight} />
       </g>
+      {/* médaillon central : symbole africain + devise */}
+      <Medallion cx={290} cy={226} motto={motto} />
       <circle cx="290" cy="270" r="246" fill="none" stroke={c.goldLight} strokeWidth="2" strokeDasharray="2 10" />
       {/* graines qui tombent */}
       {[
-        [210, 128, 20], [236, 160, -15], [262, 118, 35], [322, 140, -25], [350, 112, 10],
-        [376, 152, 40], [292, 176, -10], [188, 176, 60],
+        [124, 168, 20], [150, 120, -15], [432, 122, 35], [462, 172, -25], [104, 236, 10], [476, 240, 40],
       ].map(([x, y, r], i) => <Seed key={i} x={x} y={y} r={r} />)}
-      <circle cx="520" cy="150" r="7" fill={c.flame} />
-      <circle cx="58" cy="210" r="5" fill={c.aqua} />
-      <circle cx="96" cy="120" r="3.5" fill={c.gold} />
     </Svg>
   )
 }

@@ -82,7 +82,7 @@ function Hero() {
       <div className="container-page hero-grid">
         <div className="hero-art">
           <div className="relative">
-            <HeroIllustration title={h.illustrationAlt} />
+            <HeroIllustration title={h.illustrationAlt} motto={motto} />
             <HeroPhotos label={h.photosLabel} photos={Object.values(t.home.heroPhotos)} />
           </div>
         </div>
@@ -93,14 +93,6 @@ function Hero() {
           </h1>
           <p className="hero-lead hero-gap text-fg-muted">{h.mission}</p>
           <p className="hero-lead mt-2 text-fg"><strong className="font-semibold text-primary">{h.approachLabel}</strong> {h.approach}</p>
-          <ul aria-label={t.home.values.motto} className="hero-motto hero-gap flex flex-wrap items-center justify-center gap-x-3 lg:justify-start gap-y-1 font-display text-fg">
-            {motto.map((word, i) => (
-              <li key={word} className="flex items-center gap-3">
-                {i > 0 && <span className="size-1.5 rounded-full bg-gold-500" aria-hidden="true" />}
-                <span>{word}</span>
-              </li>
-            ))}
-          </ul>
           <div className="hero-gap grid grid-cols-2 gap-2.5 sm:flex sm:justify-center sm:gap-3 lg:justify-start">
             <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg"><HeartIcon /> {h.donate}</ButtonLink>
             <ButtonLink to="/devenir-membre" variant="outline" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg">{h.join}</ButtonLink>

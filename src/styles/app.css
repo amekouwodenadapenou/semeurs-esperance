@@ -169,7 +169,7 @@
   /* Téléphones : tout est resserré pour tenir sous l'en-tête */
   @media (max-width: 639px) {
     .hero-photo { width: 19%; border-width: 2px; }
-    .hero-art svg { height: clamp(4rem, 12svh, 9rem); }
+    .hero-art svg { height: clamp(4.5rem, 16svh, 10rem); }
     .hero-title { font-size: clamp(1.85rem, min(calc((100vw - 3rem) / 8.9), 6.2svh), 3.3rem); }
     .hero-motto { font-size: clamp(1.02rem, min(4.8vw, 2.7svh), 1.3rem); }
     .hero-lead { font-size: clamp(0.98rem, min(4.4vw, 2.4svh), 1.12rem); line-height: 1.55; }
