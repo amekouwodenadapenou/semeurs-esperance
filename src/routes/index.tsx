@@ -53,7 +53,7 @@ function Hero() {
         <div>
           <h1 id="hero-titre" className="hero-title font-semibold">
             {h.title}{' '}
-            <span className="block italic text-primary">{h.titleAccent}</span>
+            <span className="text-primary">{h.titleAccent}</span>
           </h1>
           <ul aria-label={t.home.values.motto} className="hero-motto hero-gap flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-fg">
             {motto.map((word, i) => (
@@ -63,7 +63,6 @@ function Hero() {
               </li>
             ))}
           </ul>
-          <p className="hero-lead hero-gap max-w-xl text-fg-muted">{h.mission}</p>
           <div className="hero-gap grid grid-cols-2 gap-2.5 sm:flex sm:gap-3">
             <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg"><HeartIcon /> {h.donate}</ButtonLink>
             <ButtonLink to="/devenir-membre" variant="outline" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg">{h.join}</ButtonLink>
