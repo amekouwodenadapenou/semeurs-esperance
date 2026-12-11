@@ -132,7 +132,7 @@
   .hero-trust { font-size: clamp(0.8rem, min(3.6vw, 1.8svh), 0.95rem); }
   .hero-trust { display: flex; }
   .hero-art svg { height: clamp(7rem, 28svh, 22rem); width: auto; max-width: 100%; }
-  .hero-title { font-size: clamp(1.7rem, min(6.2vw, 4.4svh), 3.1rem); line-height: 1.16; letter-spacing: -0.01em; text-wrap: balance; }
+  .hero-title { font-size: clamp(2.2rem, min(calc((100vw - 5rem) / 8.9), 7.2svh), 4.4rem); line-height: 1.06; letter-spacing: -0.02em; font-weight: 700; }
   .hero-motto { font-size: clamp(1.1rem, min(5vw, 2.9svh), 1.75rem); }
   .hero-lead { font-size: clamp(1.05rem, min(4.5vw, 2.5svh), 1.4rem); line-height: 1.62; }
   .hero-gap { margin-top: clamp(0.9rem, 3.4svh, 2.5rem); }
@@ -142,15 +142,18 @@
     .hero-copy { text-align: left; max-width: 41rem; margin-inline: 0; }
     .hero-art { order: 2; }
     .hero-art svg { height: min(62svh, 32rem); }
-    .hero-title { font-size: clamp(2.1rem, min(3.1vw, 6svh), 3.4rem); }
+    .hero-title { font-size: clamp(3rem, min(4.7vw, 9.5svh), 4.4rem); }
   }
   @media (min-width: 640px) and (max-width: 1023px) {
     .hero-art svg { height: clamp(7rem, 24svh, 18rem); }
   }
+  @media (min-width: 1280px) {
+    .hero-trust { white-space: nowrap; }
+  }
   /* Téléphones : tout est resserré pour tenir sous l'en-tête */
   @media (max-width: 639px) {
     .hero-art svg { height: clamp(4.5rem, 15svh, 9.5rem); }
-    .hero-title { font-size: clamp(1.45rem, min(6.9vw, 4.3svh), 2.1rem); }
+    .hero-title { font-size: clamp(1.85rem, min(calc((100vw - 3rem) / 8.9), 6.2svh), 3.3rem); }
     .hero-motto { font-size: clamp(1.02rem, min(4.8vw, 2.7svh), 1.3rem); }
     .hero-lead { font-size: clamp(0.98rem, min(4.4vw, 2.4svh), 1.12rem); line-height: 1.55; }
     .hero-gap { margin-top: clamp(0.75rem, 2.4svh, 1.4rem); }
