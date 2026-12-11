@@ -145,26 +145,29 @@
     .hero-title { font-size: clamp(3rem, min(4.7vw, 9.5svh), 4.4rem); }
   }
   @media (min-width: 640px) and (max-width: 1023px) {
-    .hero-art svg { height: clamp(7rem, 24svh, 18rem); }
+    .hero-art svg { height: clamp(7rem, 21svh, 16rem); }
   }
   @media (min-width: 1280px) {
     .hero-trust { white-space: nowrap; }
   }
   /* Téléphones : tout est resserré pour tenir sous l'en-tête */
   @media (max-width: 639px) {
-    .hero-art svg { height: clamp(4.5rem, 15svh, 9.5rem); }
+    .hero-art svg { height: clamp(4rem, 12svh, 9rem); }
     .hero-title { font-size: clamp(1.85rem, min(calc((100vw - 3rem) / 8.9), 6.2svh), 3.3rem); }
     .hero-motto { font-size: clamp(1.02rem, min(4.8vw, 2.7svh), 1.3rem); }
     .hero-lead { font-size: clamp(0.98rem, min(4.4vw, 2.4svh), 1.12rem); line-height: 1.55; }
-    .hero-gap { margin-top: clamp(0.75rem, 2.4svh, 1.4rem); }
+    .hero-gap { margin-top: clamp(0.65rem, 2.1svh, 1.3rem); }
     .hero-trust { display: none; }
   }
   /* Écrans peu hauts (petits téléphones, téléphones à l'horizontale) */
   @media (max-height: 680px) and (max-width: 1023px) {
     .hero-trust { display: none; }
   }
-  @media (max-height: 620px) and (max-width: 639px) {
+  @media (max-height: 700px) and (max-width: 639px) {
     .hero-partner { display: none; }
+  }
+  @media (max-height: 600px) and (max-width: 639px) {
+    .hero-art { display: none; }
   }
   @media (max-height: 560px) {
     .hero-art, .hero-lead, .hero-partner { display: none; }

@@ -56,6 +56,7 @@ function Hero() {
             <span className="block text-primary">{h.titleAccent}</span>
           </h1>
           <p className="hero-lead hero-gap text-fg-muted">{h.mission}</p>
+          <p className="hero-lead mt-2 text-fg"><strong className="font-semibold text-primary">{h.approachLabel}</strong> {h.approach}</p>
           <ul aria-label={t.home.values.motto} className="hero-motto hero-gap flex flex-wrap items-center justify-center gap-x-3 lg:justify-start gap-y-1 font-display text-fg">
             {motto.map((word, i) => (
               <li key={word} className="flex items-center gap-3">
