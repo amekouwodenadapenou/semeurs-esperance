@@ -1,7 +1,7 @@
 import { Link, type LinkProps } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
 
-type Variant = 'donate' | 'primary' | 'outline' | 'ghost' | 'light'
+type Variant = 'donate' | 'primary' | 'outline' | 'ghost' | 'light' | 'outlineLight'
 const base =
   'inline-flex items-center justify-center gap-2 rounded-[var(--radius-pill)] font-semibold transition-colors duration-150 whitespace-nowrap'
 const sizes = { md: 'h-11 px-5 text-[0.95rem]', lg: 'h-13 px-7 text-base' }
@@ -11,6 +11,7 @@ const variants: Record<Variant, string> = {
   outline: 'border-2 border-fg/15 text-fg hover:border-primary hover:text-primary bg-surface',
   ghost: 'text-fg hover:text-primary',
   light: 'bg-surface text-fg hover:bg-cream',
+  outlineLight: 'border-2 border-white/45 text-white hover:border-white hover:bg-white/10',
 }
 
 type Props = {

@@ -119,6 +119,13 @@
     align-items: center;
     padding-block: clamp(0.75rem, 3svh, 2.5rem);
   }
+  .hero-green {
+    background:
+      radial-gradient(ellipse 70% 80% at 78% 45%, color-mix(in oklab, var(--color-forest-500) 70%, transparent) 0%, transparent 70%),
+      linear-gradient(160deg, var(--color-forest-700) 0%, var(--color-forest-900) 100%);
+    color: var(--color-cream);
+  }
+  .hero-green .hero-photo { border-color: var(--color-forest-700); }
   .hero-grid {
     display: grid;
     width: 100%;

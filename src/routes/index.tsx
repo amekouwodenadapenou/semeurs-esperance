@@ -78,7 +78,7 @@ function Hero() {
   const h = t.home.hero
   const motto = t.common.org.motto.split(' – ')
   return (
-    <section className="hero relative overflow-hidden" aria-labelledby="hero-titre">
+    <section className="hero hero-green relative overflow-hidden" aria-labelledby="hero-titre">
       <div className="container-page hero-grid">
         <div className="hero-art">
           <div className="relative">
@@ -87,23 +87,23 @@ function Hero() {
           </div>
         </div>
         <div className="hero-copy">
-          <h1 id="hero-titre" className="hero-title font-semibold">
+          <h1 id="hero-titre" className="hero-title font-semibold !text-white">
             {h.title}{' '}
-            <span className="block text-primary">{h.titleAccent}</span>
+            <span className="block text-gold-300">{h.titleAccent}</span>
           </h1>
-          <p className="hero-lead hero-gap text-fg-muted">{h.mission}</p>
-          <p className="hero-lead mt-2 text-fg"><strong className="font-semibold text-primary">{h.approachLabel}</strong> {h.approach}</p>
+          <p className="hero-lead hero-gap text-cream/85">{h.mission}</p>
+          <p className="hero-lead mt-2 text-white"><strong className="font-semibold text-gold-300">{h.approachLabel}</strong> {h.approach}</p>
           <div className="hero-gap grid grid-cols-2 gap-2.5 sm:flex sm:justify-center sm:gap-3 lg:justify-start">
             <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg"><HeartIcon /> {h.donate}</ButtonLink>
-            <ButtonLink to="/devenir-membre" variant="outline" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg">{h.join}</ButtonLink>
+            <ButtonLink to="/devenir-membre" variant="outlineLight" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg">{h.join}</ButtonLink>
           </div>
           <p className="hero-partner mt-4 sm:mt-5">
-            <Link to="/contact" hash="partenariat" className="font-semibold text-primary hover:underline">
+            <Link to="/contact" hash="partenariat" className="font-semibold text-gold-300 hover:underline">
               {h.partner} <ArrowIcon className="ml-1 inline-block size-3.5 align-[-0.1em]" />
             </Link>
           </p>
-          <p className="hero-trust mt-2.5 items-center justify-center gap-2 text-fg-muted lg:justify-start">
-            <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-forest-500" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+          <p className="hero-trust mt-2.5 items-center justify-center gap-2 text-cream/75 lg:justify-start">
+            <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-gold-300" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
             {h.trust}
           </p>
         </div>
