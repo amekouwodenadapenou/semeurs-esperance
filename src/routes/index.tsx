@@ -11,6 +11,7 @@ import { SectionHeader } from '~/components/ui/Section'
 import { ButtonLink, ArrowIcon, HeartIcon } from '~/components/ui/Button'
 import { withPlaceholders } from '~/components/ui/Placeholder'
 import { HeroIllustration, MottoMedallion } from '~/components/illustrations'
+import { FloatingNav } from '~/components/layout/Header'
 
 export const Route = createFileRoute('/')({
   loader: async () => {
@@ -28,6 +29,8 @@ function HomePage() {
   return (
     <>
       <Hero />
+      <FloatingNav />
+      <HomeTicker />
       <Intro />
       <Actions items={actions} />
       <Values />
@@ -45,48 +48,55 @@ function HomePage() {
 /* entouré de cercles (photos, couleurs, illustration) qui apparaissent l'un     */
 /* après l'autre puis flottent doucement ; bandeau défilant de nos actions.       */
 /* -------------------------------------------------------------------------- */
-type Tone = 'gold' | 'flame' | 'aqua' | 'cream' | 'forest'
-type BubbleSpec = { x: number; y: number; size: number; delay: number; photo?: number; tone?: Tone; scene?: boolean }
+type Tone = 'gold' | 'flame' | 'aqua' | 'cream'
+type BigCircle = { pos: 'tl' | 'bl' | 'tr' | 'br' | 'ml' | 'mr'; delay: number; photo?: number; tone: Tone; scene?: boolean }
 
-/* Positions en % de chaque colonne latérale (x, y = centre du cercle ; size = % de la largeur). */
-const LEFT: BubbleSpec[] = [
-  { x: 52, y: 50, size: 86, delay: 150, scene: true },
-  { x: 16, y: 13, size: 30, delay: 450, photo: 0, tone: 'gold' },
-  { x: 84, y: 87, size: 32, delay: 650, photo: 1, tone: 'flame' },
-  { x: 90, y: 12, size: 9, delay: 900, tone: 'gold' },
-  { x: 9, y: 82, size: 7, delay: 1000, tone: 'aqua' },
-]
-const RIGHT: BubbleSpec[] = [
-  { x: 44, y: 22, size: 50, delay: 300, photo: 2, tone: 'aqua' },
-  { x: 76, y: 60, size: 40, delay: 550, photo: 3, tone: 'gold' },
-  { x: 30, y: 84, size: 34, delay: 750, photo: 4, tone: 'flame' },
-  { x: 88, y: 18, size: 11, delay: 950, tone: 'flame' },
-  { x: 8, y: 52, size: 8, delay: 1050, tone: 'cream' },
+/* Grands cercles coupés par les bords de l'écran (ordinateur), petits cercles en appoint. */
+const CIRCLES: BigCircle[] = [
+  { pos: 'tl', delay: 100, photo: 0, tone: 'gold' },
+  { pos: 'bl', delay: 250, tone: 'cream', scene: true },
+  { pos: 'tr', delay: 180, photo: 1, tone: 'aqua' },
+  { pos: 'br', delay: 330, photo: 2, tone: 'flame' },
+  { pos: 'ml', delay: 600, photo: 3, tone: 'flame' },
+  { pos: 'mr', delay: 700, photo: 4, tone: 'gold' },
 ]
 
+/** Silhouette neutre, posée en bas du cercle comme un portrait détouré. */
 function Silhouette() {
   return (
-    <svg viewBox="0 0 40 40" className="hero-silhouette" aria-hidden="true">
-      <circle cx="20" cy="15" r="7" fill="currentColor" />
-      <path d="M6 36 C8 26 14 23 20 23 C26 23 32 26 34 36Z" fill="currentColor" />
+    <svg viewBox="0 0 40 40" className="hero-silhouette" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+      <circle cx="20" cy="17" r="7.5" fill="currentColor" />
+      <path d="M4 40 C5 29 12 25.5 20 25.5 C28 25.5 35 29 36 40Z" fill="currentColor" />
     </svg>
   )
 }
 
-function Bubble({ spec, photos, motto, alt }: { spec: BubbleSpec; photos: string[]; motto: string[]; alt: string }) {
-  const { x, y, size, delay, photo, tone, scene } = spec
-  const src = photo !== undefined ? photos[photo] : undefined
-  const kind = scene ? 'is-scene' : photo !== undefined ? 'is-photo' : 'is-dot'
+function HeroCircle({ c, photos, motto, alt }: { c: BigCircle; photos: string[]; motto: string[]; alt: string }) {
+  const src = c.photo !== undefined ? photos[c.photo] : undefined
   return (
-    <li className={`hero-bubble ${kind}`}
-      style={{ left: `${x}%`, top: `${y}%`, width: `${size}%`, ['--d' as string]: `${delay}ms`, ['--float' as string]: `${6 + (delay % 5)}s` }}>
-      <div className={`hero-bubble-in tone-${tone ?? 'cream'}`}>
-        {scene && <HeroIllustration title={alt} motto={motto} className="size-full" />}
-        {photo !== undefined && (src ? <img src={src} alt="" loading="eager" decoding="async" /> : <Silhouette />)}
-        {/* voile de couleur qui passe sur la photo de temps en temps */}
-        {photo !== undefined && <span className="hero-bubble-veil" aria-hidden="true" />}
+    <li className={`hero-circle is-${c.pos} tone-${c.tone}${c.scene ? ' is-scene' : ''}`} style={{ ['--d' as string]: `${c.delay}ms` }}>
+      <div className="hero-circle-in">
+        {c.scene ? <HeroIllustration title={alt} motto={motto} className="size-full" />
+          : src ? <img src={src} alt="" loading="eager" decoding="async" /> : <Silhouette />}
       </div>
     </li>
+  )
+}
+
+/** Bandeau défilant de nos domaines d'action, sous la barre de navigation. */
+function HomeTicker() {
+  const h = useT().home.hero
+  const items = h.ticker.split(' · ')
+  return (
+    <div className="home-ticker">
+      <div className="home-ticker-track">
+        {[0, 1].map((copy) => (
+          <ul key={copy} className="home-ticker-list" aria-label={copy === 0 ? h.tickerLabel : undefined} aria-hidden={copy === 1 ? true : undefined}>
+            {items.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -95,12 +105,11 @@ function Hero() {
   const h = t.home.hero
   const motto = t.common.org.motto.split(' – ')
   const photos = Object.values(t.home.heroPhotos) as string[]
-  const ticker = h.ticker.split(' · ')
   return (
     <section className="hero hero-green" aria-labelledby="hero-titre">
       <div className="hero-stage">
-        <ul className="hero-cluster is-left" aria-label={h.photosLabel}>
-          {LEFT.map((b, i) => <Bubble key={i} spec={b} photos={photos} motto={motto} alt={h.illustrationAlt} />)}
+        <ul className="hero-circles" aria-label={h.photosLabel}>
+          {CIRCLES.map((c, i) => <HeroCircle key={i} c={c} photos={photos} motto={motto} alt={h.illustrationAlt} />)}
         </ul>
 
         <div className="hero-copy">
@@ -138,26 +147,12 @@ function Hero() {
               {h.partner} <ArrowIcon className="ml-1 inline-block size-3.5 align-[-0.1em]" />
             </Link>
           </p>
-          <p className="hero-trust hero-rise mt-2 items-center justify-center gap-2 text-cream/75" style={{ ['--d' as string]: '500ms' }}>
-            <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-gold-300" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+          <p className="hero-trust hero-rise mt-2 text-cream/75" style={{ ['--d' as string]: '500ms' }}>
+            <svg viewBox="0 0 24 24" className="mr-1.5 inline-block size-4 align-[-0.2em] text-gold-300" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
             {h.trust}
           </p>
         </div>
 
-        <ul className="hero-cluster is-right" aria-hidden="true">
-          {RIGHT.map((b, i) => <Bubble key={i} spec={b} photos={photos} motto={motto} alt="" />)}
-        </ul>
-      </div>
-
-      {/* Bandeau défilant */}
-      <div className="hero-ticker">
-        <div className="hero-ticker-track">
-          {[0, 1].map((copy) => (
-            <ul key={copy} className="hero-ticker-list" aria-label={copy === 0 ? h.tickerLabel : undefined} aria-hidden={copy === 1 ? true : undefined}>
-              {ticker.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          ))}
-        </div>
       </div>
     </section>
   )
