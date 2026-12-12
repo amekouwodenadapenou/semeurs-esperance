@@ -149,64 +149,58 @@
   .tone-aqua { --tone: var(--color-aqua-500); }
   .tone-cream { --tone: var(--color-cream); }
 
-  /* --- Rangée de cercles (téléphone, tablette) --- */
-  .hero-strip {
-    --big: clamp(4.5rem, 15svh, 8rem);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: clamp(0.6rem, 2.4svh, 1.5rem);
-  }
-  .hero-strip-item {
-    flex: none;
+  /* --- Photo ronde façon « profil WhatsApp » --- */
+  .profile {
     border-radius: 9999px;
     overflow: hidden;
-    display: grid;
-    place-items: end center;
-    border: 3px solid var(--color-forest-700);
-    background: var(--tone, var(--color-cream-deep));
+    background: color-mix(in oklab, var(--color-ink) 14%, var(--color-cream));
+    color: var(--color-surface);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-cream) 80%, transparent), 0 18px 40px -20px rgb(0 0 0 / 0.6);
+  }
+  .profile-default { display: block; width: 100%; height: 100%; }
+
+  /* --- Médaillon au-dessus du titre --- */
+  .hero-emblem {
+    width: clamp(4.25rem, 11svh, 7.5rem);
+    aspect-ratio: 1;
+    margin: 0 auto clamp(0.6rem, 2svh, 1.25rem);
+    filter: drop-shadow(0 12px 22px rgb(0 0 0 / 0.35));
+  }
+
+  /* --- Rangée de 5 photos (téléphone, tablette) --- */
+  .hero-strip {
+    --s: clamp(2.6rem, 7.5svh, 4.5rem);
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0 0 clamp(0.6rem, 2.2svh, 1.25rem);
+    padding: 0;
+  }
+  .hero-strip-item {
+    width: var(--s);
+    height: var(--s);
+    flex: none;
+    margin-inline: calc(var(--s) * -0.08);
     animation: heroPop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1.2) both;
     animation-delay: var(--d, 0ms);
   }
-  .hero-strip-item img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-strip-item .hero-silhouette { height: 88%; }
-  .hero-strip-item.is-center { width: var(--big); height: var(--big); border: 0; background: none; place-items: center; z-index: 2; margin-inline: -0.35rem; }
-  .hero-strip-item.is-near { width: calc(var(--big) * 0.62); height: calc(var(--big) * 0.62); z-index: 1; }
-  .hero-strip-item.is-far { width: calc(var(--big) * 0.46); height: calc(var(--big) * 0.46); margin-inline: -0.4rem; }
 
-  /* --- Grands cercles (ordinateur) --- */
+  /* --- 5 photos autour du texte (ordinateur) --- */
   .hero-circles { display: none; position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; pointer-events: none; }
-  .hero-circle {
-    --size: clamp(15rem, 27vw, 31rem);
-    position: absolute;
-    width: var(--size);
-    aspect-ratio: 1;
-    translate: -50% -50%;
-  }
+  .hero-circle { position: absolute; width: var(--size); aspect-ratio: 1; translate: -50% -50%; }
   .hero-circle-in {
     width: 100%;
     height: 100%;
-    border-radius: 9999px;
-    overflow: hidden;
-    display: grid;
-    place-items: end center;
-    background: var(--tone);
     animation:
       heroSlide 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both,
       heroFloat var(--float, 8s) ease-in-out calc(var(--d, 0ms) + 1.1s) infinite;
   }
-  .hero-circle-in img { width: 100%; height: 100%; object-fit: cover; }
-  .hero-circle-in .hero-silhouette { height: 86%; }
-  .hero-circle.is-scene .hero-circle-in { background: none; place-items: center; overflow: visible; }
-  /* positions : centres posés près des bords, les cercles débordent de l'écran */
-  .hero-circle.is-tl { left: 6%; top: 10%; --fx: -40%; --fy: -30%; --float: 9s; }
-  .hero-circle.is-bl { left: 11.5%; top: 80%; --fx: -60%; --fy: 20%; --float: 8s; --size: clamp(13rem, 23vw, 27rem); }
-  .hero-circle.is-tr { left: 95%; top: 14%; --fx: 40%; --fy: -30%; --float: 10s; }
-  .hero-circle.is-br { left: 94%; top: 86%; --fx: 40%; --fy: 20%; --float: 7.5s; }
-  .hero-circle.is-ml, .hero-circle.is-mr { display: none; --size: clamp(5rem, 7vw, 7.5rem); }
-  .hero-circle.is-ml { left: 21%; top: 47%; --fx: -60%; --fy: 0%; --float: 6.5s; }
-  .hero-circle.is-mr { left: 80%; top: 50%; --fx: 60%; --fy: 0%; --float: 7s; }
-  .hero-circle.is-ml .hero-circle-in, .hero-circle.is-mr .hero-circle-in { border: 4px solid color-mix(in oklab, var(--color-cream) 85%, transparent); }
+  /* gauche : 2 photos ; droite : 3 photos — toutes entières, jamais sur le texte */
+  .hero-circle.is-a { --size: clamp(9rem, 15vw, 16rem); left: 12%; top: 34%; --fx: -50%; --fy: 0%; --float: 9s; }
+  .hero-circle.is-b { --size: clamp(6.5rem, 10vw, 11rem); left: 17.5%; top: 76%; --fx: -60%; --fy: 20%; --float: 7.5s; }
+  .hero-circle.is-c { --size: clamp(7.5rem, 12vw, 13rem); left: 87%; top: 28%; --fx: 50%; --fy: -10%; --float: 10s; }
+  .hero-circle.is-d { --size: clamp(5.5rem, 8vw, 9rem); left: 80%; top: 58%; --fx: 60%; --fy: 0%; --float: 6.5s; }
+  .hero-circle.is-e { --size: clamp(7rem, 11.5vw, 12.5rem); left: 89%; top: 80%; --fx: 50%; --fy: 20%; --float: 8.5s; }
 
   /* --- Barre de navigation flottante (ordinateur, accueil) --- */
   /* posée sur le haut du visuel : la marge négative fait passer le fond vert dessous */
@@ -238,7 +232,7 @@
   .hero-rise { animation: heroRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }
 
   @media (min-width: 640px) {
-    .hero-strip { --big: clamp(6rem, 19svh, 11rem); }
+    .hero-strip { --s: clamp(3.5rem, 9svh, 5.5rem); }
     .hero-title { font-size: clamp(2.2rem, min(calc((100vw - 5rem) / 8.9), 7.2svh), 4.4rem); }
     .hero-lead { font-size: clamp(1.05rem, min(4.5vw, 2.5svh), 1.35rem); line-height: 1.6; }
     .hero-btn { height: 3.5rem !important; padding-inline: 2rem !important; font-size: 1.1rem !important; flex: none; max-width: none; }
@@ -252,9 +246,6 @@
     .hero-copy { max-width: min(42rem, 48vw); }
     .hero-title { font-size: clamp(2.8rem, min(4.3vw, 9svh), 4.6rem); }
     .floating-nav { display: block; }
-  }
-  @media (min-width: 1360px) {
-    .hero-circle.is-ml, .hero-circle.is-mr { display: block; }
   }
   @media (min-width: 1280px) {
     .hero-trust { white-space: nowrap; }

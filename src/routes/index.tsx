@@ -10,7 +10,7 @@ import { NewsCard } from '~/components/NewsCard'
 import { SectionHeader } from '~/components/ui/Section'
 import { ButtonLink, ArrowIcon, HeartIcon } from '~/components/ui/Button'
 import { withPlaceholders } from '~/components/ui/Placeholder'
-import { HeroIllustration, MottoMedallion } from '~/components/illustrations'
+import { MottoMedallion } from '~/components/illustrations'
 import { FloatingNav } from '~/components/layout/Header'
 
 export const Route = createFileRoute('/')({
@@ -48,39 +48,29 @@ function HomePage() {
 /* entouré de cercles (photos, couleurs, illustration) qui apparaissent l'un     */
 /* après l'autre puis flottent doucement ; bandeau défilant de nos actions.       */
 /* -------------------------------------------------------------------------- */
-type Tone = 'gold' | 'flame' | 'aqua' | 'cream'
-type BigCircle = { pos: 'tl' | 'bl' | 'tr' | 'br' | 'ml' | 'mr'; delay: number; photo?: number; tone: Tone; scene?: boolean }
+type ProfileSpot = { pos: 'a' | 'b' | 'c' | 'd' | 'e'; delay: number }
 
-/* Grands cercles coupés par les bords de l'écran (ordinateur), petits cercles en appoint. */
-const CIRCLES: BigCircle[] = [
-  { pos: 'tl', delay: 100, photo: 0, tone: 'gold' },
-  { pos: 'bl', delay: 250, tone: 'cream', scene: true },
-  { pos: 'tr', delay: 180, photo: 1, tone: 'aqua' },
-  { pos: 'br', delay: 330, photo: 2, tone: 'flame' },
-  { pos: 'ml', delay: 600, photo: 3, tone: 'flame' },
-  { pos: 'mr', delay: 700, photo: 4, tone: 'gold' },
+/* 5 photos rondes « photo de profil », entières, réparties autour du texte (ordinateur). */
+const PROFILES: ProfileSpot[] = [
+  { pos: 'a', delay: 100 },
+  { pos: 'b', delay: 260 },
+  { pos: 'c', delay: 180 },
+  { pos: 'd', delay: 340 },
+  { pos: 'e', delay: 420 },
 ]
 
-/** Silhouette neutre, posée en bas du cercle comme un portrait détouré. */
-function Silhouette() {
+/** Avatar par défaut, comme une photo de profil WhatsApp sans image. */
+function DefaultAvatar() {
   return (
-    <svg viewBox="0 0 40 40" className="hero-silhouette" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
-      <circle cx="20" cy="17" r="7.5" fill="currentColor" />
-      <path d="M4 40 C5 29 12 25.5 20 25.5 C28 25.5 35 29 36 40Z" fill="currentColor" />
+    <svg viewBox="0 0 212 212" className="profile-default" aria-hidden="true">
+      <path fill="currentColor" d="M106 26c-24 0-43 19.5-43 43.6 0 24 19 43.5 43 43.5s43-19.5 43-43.5C149 45.5 130 26 106 26Zm0 98c-39 0-75 20-90 52.6A105.7 105.7 0 0 0 106 212c37.5 0 70.5-19.6 89.7-35.4C181 144 145 124 106 124Z" />
     </svg>
   )
 }
 
-function HeroCircle({ c, photos, motto, alt }: { c: BigCircle; photos: string[]; motto: string[]; alt: string }) {
-  const src = c.photo !== undefined ? photos[c.photo] : undefined
-  return (
-    <li className={`hero-circle is-${c.pos} tone-${c.tone}${c.scene ? ' is-scene' : ''}`} style={{ ['--d' as string]: `${c.delay}ms` }}>
-      <div className="hero-circle-in">
-        {c.scene ? <HeroIllustration title={alt} motto={motto} className="size-full" />
-          : src ? <img src={src} alt="" loading="eager" decoding="async" /> : <Silhouette />}
-      </div>
-    </li>
-  )
+/** Photo ronde façon profil : la photo si elle existe, sinon l'avatar par défaut. */
+function Profile({ src }: { src?: string }) {
+  return src ? <img src={src} alt="" loading="eager" decoding="async" className="size-full object-cover" /> : <DefaultAvatar />
 }
 
 /** Bandeau défilant de nos domaines d'action, sous la barre de navigation. */
@@ -109,25 +99,24 @@ function Hero() {
     <section className="hero hero-green" aria-labelledby="hero-titre">
       <div className="hero-stage">
         <ul className="hero-circles" aria-label={h.photosLabel}>
-          {CIRCLES.map((c, i) => <HeroCircle key={i} c={c} photos={photos} motto={motto} alt={h.illustrationAlt} />)}
+          {PROFILES.map((c, i) => (
+            <li key={c.pos} className={`hero-circle is-${c.pos}`} style={{ ['--d' as string]: `${c.delay}ms` }}>
+              <div className="hero-circle-in profile"><Profile src={photos[i]} /></div>
+            </li>
+          ))}
         </ul>
 
         <div className="hero-copy">
-          {/* Téléphone et tablette : rangée de cercles autour du médaillon */}
-          <div className="hero-strip" aria-hidden="true">
-            {[0, 1].map((i) => (
-              <span key={i} className={`hero-strip-item is-${i === 0 ? 'far' : 'near'} tone-${i === 0 ? 'gold' : 'flame'}`} style={{ ['--d' as string]: `${300 + i * 150}ms` }}>
-                {photos[i] ? <img src={photos[i]} alt="" /> : <Silhouette />}
-              </span>
+          {/* Téléphone et tablette : les 5 photos de profil en rangée */}
+          <ul className="hero-strip" aria-hidden="true">
+            {photos.slice(0, 5).map((src, i) => (
+              <li key={i} className="hero-strip-item profile" style={{ ['--d' as string]: `${120 + i * 110}ms` }}><Profile src={src} /></li>
             ))}
-            <span className="hero-strip-item is-center" style={{ ['--d' as string]: '100ms' }}>
-              <MottoMedallion motto={motto} className="size-full" />
-            </span>
-            {[2, 3].map((i) => (
-              <span key={i} className={`hero-strip-item is-${i === 2 ? 'near' : 'far'} tone-${i === 2 ? 'aqua' : 'gold'}`} style={{ ['--d' as string]: `${450 + i * 150}ms` }}>
-                {photos[i] ? <img src={photos[i]} alt="" /> : <Silhouette />}
-              </span>
-            ))}
+          </ul>
+
+          {/* Médaillon : symbole adinkra et devise */}
+          <div className="hero-emblem hero-rise" style={{ ['--d' as string]: '0ms' }}>
+            <MottoMedallion title={h.emblemAlt} motto={motto} className="size-full" />
           </div>
 
           <h1 id="hero-titre" className="hero-title hero-rise font-semibold !text-white" style={{ ['--d' as string]: '0ms' }}>

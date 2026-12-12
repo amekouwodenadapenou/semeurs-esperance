@@ -289,7 +289,7 @@
     "remove": "Retirer l'image",
     "pick": "Choisir",
     "heroTitle": "Photos rondes de la page d'accueil",
-    "heroLead": "Les 5 photos rondes qui entourent le titre de la page d'accueil (sur téléphone : 4 d'entre elles, autour du médaillon). Utilisez des images carrées, avec l'accord écrit des personnes photographiées (et des parents pour un enfant).",
+    "heroLead": "Les 5 photos rondes, façon photo de profil, autour du titre de la page d'accueil. Utilisez des images carrées avec le visage au centre, et l'accord écrit des personnes photographiées (et des parents pour un enfant).",
     "heroSlot": "Photo {n}",
     "saved": "Enregistré"
   },
