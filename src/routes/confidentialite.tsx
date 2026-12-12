@@ -11,9 +11,9 @@ export const Route = createFileRoute('/confidentialite')({
 function Privacy() {
   const p = useT().legal.privacy
   return (
-    <article className="container-page max-w-3xl py-14 sm:py-20">
+    <article className="container-page max-w-3xl py-10 sm:py-14">
       <h1 className="text-4xl font-semibold sm:text-5xl">{p.title}</h1>
-      <p className="mb-10 mt-6 text-lg text-fg-muted">{p.intro}</p>
+      <p className="mb-8 mt-4 text-lg text-fg-muted">{p.intro}</p>
       {p.sections.map((s) => (
         <LegalSection key={s.title} title={s.title}><p>{s.text}</p></LegalSection>
       ))}

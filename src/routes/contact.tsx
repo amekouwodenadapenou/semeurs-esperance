@@ -24,7 +24,7 @@ function ContactPage() {
   return (
     <>
       <PageHero eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} />
-      <section className="container-page section grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+      <section className="container-page section grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
         <div>
           <h2 className="text-3xl">{c.form.title}</h2>
           <ContactForm />

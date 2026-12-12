@@ -38,7 +38,7 @@ function AboutPage() {
         aside={<HopeIllustration className="h-auto w-full rounded-[var(--radius-card)]" />} />
 
       {/* Histoire + étapes */}
-      <section className="container-page section grid gap-14 lg:grid-cols-2 lg:gap-20">
+      <section className="container-page section grid gap-10 lg:grid-cols-2 lg:gap-14">
         <div>
           <SectionHeader eyebrow={a.story.eyebrow} title={a.story.title} />
           <div className="mt-6 space-y-5 text-lg text-fg-muted">
@@ -109,20 +109,20 @@ function AboutPage() {
       <section aria-labelledby="equipe" className="bg-muted">
         <div className="container-page section">
           <SectionHeader id="equipe" eyebrow={a.team.eyebrow} title={a.team.title} text={a.team.text} />
-          <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 sm:mt-10 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
             {team.map((m) => (
               <li key={m.id} className="card overflow-hidden">
                 {m.photo_url ? (
                   <img src={m.photo_url} alt={m.name} loading="lazy" className="aspect-square w-full object-cover" />
                 ) : (
                   <div className="grid aspect-square place-items-center bg-cream-deep" role="img" aria-label={a.team.photoPending}>
-                    <span className="grid size-24 place-items-center rounded-full bg-surface font-display text-3xl text-primary">{initials(m.name)}</span>
+                    <span className="grid size-16 place-items-center rounded-full bg-surface font-display text-2xl text-primary sm:size-24 sm:text-3xl">{initials(m.name)}</span>
                     <span className="sr-only">{a.team.photoPending}</span>
                   </div>
                 )}
-                <div className="p-6">
-                  <p className="text-sm font-semibold uppercase tracking-wider text-primary">{m.role}</p>
-                  <p className="mt-1 font-display text-xl">{m.name}</p>
+                <div className="p-4 sm:p-6">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-primary sm:text-sm">{m.role}</p>
+                  <p className="mt-1 font-display text-base sm:text-xl">{m.name}</p>
                 </div>
               </li>
             ))}

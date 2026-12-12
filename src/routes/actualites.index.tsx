@@ -24,7 +24,7 @@ function NewsPage() {
     <>
       <PageHero eyebrow={n.hero.eyebrow} title={n.hero.title} lead={n.hero.lead} />
 
-      <section id="assemblee" aria-labelledby="ag-titre" className="container-page scroll-mt-24 pt-14 sm:pt-20">
+      <section id="assemblee" aria-labelledby="ag-titre" className="container-page scroll-mt-24 pt-10 sm:pt-14">
         <div className="grid overflow-hidden rounded-[var(--radius-card)] bg-surface shadow-[var(--shadow-card)] ring-1 ring-line md:grid-cols-[1fr_1.3fr]">
           <CommunityIllustration className="h-full w-full object-cover" />
           <div className="p-8 sm:p-10">

@@ -39,7 +39,7 @@ function ActionsPage() {
         </ul>
       </nav>
 
-      <div className="container-page space-y-20 py-16 sm:space-y-28 sm:py-24">
+      <div className="container-page space-y-12 py-10 sm:space-y-16 sm:py-14">
         {items.map((it, i) => (
           <section key={it.id} id={it.slug} aria-labelledby={`${it.slug}-titre`} className="scroll-mt-24 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div className={`overflow-hidden rounded-[var(--radius-card)] shadow-[var(--shadow-card)] ${i % 2 ? 'lg:order-2' : ''}`}>

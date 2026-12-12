@@ -98,7 +98,7 @@
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
   }
   .section {
-    @apply py-20 sm:py-28;
+    @apply py-12 sm:py-16 lg:py-20;
   }
   .eyebrow {
     @apply inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-primary;
@@ -161,21 +161,28 @@
 
   /* --- Rangée de 5 photos (téléphone, tablette) --- */
   .hero-strip {
-    --s: clamp(2.6rem, 7.5svh, 4.5rem);
+    /* taille de base : les 5 cercles remplissent la largeur du téléphone */
+    --s: min(calc((100vw - 4rem) / 5.3), 10.5svh, 6.5rem);
     display: flex;
+    align-items: center;
     justify-content: center;
+    gap: clamp(0.3rem, 1.6vw, 0.75rem);
     list-style: none;
-    margin: 0 0 clamp(0.6rem, 2.2svh, 1.25rem);
+    margin: 0 0 clamp(0.75rem, 2.4svh, 1.5rem);
     padding: 0;
   }
   .hero-strip-item {
     width: var(--s);
     height: var(--s);
     flex: none;
-    margin-inline: calc(var(--s) * -0.08);
-    animation: heroPop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1.2) both;
-    animation-delay: var(--d, 0ms);
+    animation:
+      heroPop 0.8s cubic-bezier(0.2, 0.8, 0.2, 1.2) var(--d, 0ms) both,
+      heroFloat var(--float, 7s) ease-in-out calc(var(--d, 0ms) + 0.8s) infinite;
   }
+  /* le cercle du milieu est le plus grand, ceux des bords les plus petits */
+  .hero-strip-item:nth-child(1), .hero-strip-item:nth-child(5) { width: calc(var(--s) * 0.82); height: calc(var(--s) * 0.82); --float: 8s; }
+  .hero-strip-item:nth-child(2), .hero-strip-item:nth-child(4) { width: calc(var(--s) * 1.02); height: calc(var(--s) * 1.02); --float: 6.5s; }
+  .hero-strip-item:nth-child(3) { width: calc(var(--s) * 1.25); height: calc(var(--s) * 1.25); --float: 7.5s; }
 
   /* --- 5 photos autour du texte (ordinateur) --- */
   .hero-circles { display: none; position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; pointer-events: none; }
@@ -224,7 +231,6 @@
   .hero-rise { animation: heroRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }
 
   @media (min-width: 640px) {
-    .hero-strip { --s: clamp(3.5rem, 9svh, 5.5rem); }
     .hero-title { font-size: clamp(2.2rem, min(calc((100vw - 5rem) / 8.9), 7.2svh), 4.4rem); }
     .hero-lead { font-size: clamp(1.05rem, min(4.5vw, 2.5svh), 1.35rem); line-height: 1.6; }
     .hero-btn { height: 3.5rem !important; padding-inline: 2rem !important; font-size: 1.1rem !important; flex: none; max-width: none; }
@@ -250,9 +256,6 @@
   }
   @media (max-height: 700px) and (max-width: 639px) {
     .hero-partner { display: none; }
-  }
-  @media (max-height: 600px) and (max-width: 639px) {
-    .hero-strip { display: none; }
   }
   @media (max-height: 560px) {
     .hero-strip, .hero-lead, .hero-partner { display: none; }

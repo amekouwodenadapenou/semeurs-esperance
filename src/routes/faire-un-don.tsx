@@ -62,7 +62,7 @@ function DonatePage() {
       {/* Moyens de paiement */}
       <section aria-labelledby="moyens" className="container-page section">
         <SectionHeader id="moyens" eyebrow={m.eyebrow} title={m.title} />
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-2">
           <MeanCard title={m.tmoney.title} text={m.tmoney.text} accent="bg-gold-500">
             <Row label={m.number} value={s.tmoneyNumber} copy={copy} />
             <Row label={m.name} value={s.tmoneyName} />
@@ -95,7 +95,7 @@ function DonatePage() {
       <section aria-labelledby="usage" className="bg-muted">
         <div className="container-page section">
           <SectionHeader id="usage" eyebrow={d.usage.eyebrow} title={d.usage.title} />
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 sm:mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {d.usage.items.map((it, i) => (
               <li key={it.title} className="card p-7">
                 <span className="font-display text-4xl text-gold-500">0{i + 1}</span>
@@ -110,7 +110,7 @@ function DonatePage() {
       {/* Transparence */}
       <section aria-labelledby="transparence" className="container-page section">
         <SectionHeader id="transparence" eyebrow={d.transparency.eyebrow} title={d.transparency.title} />
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+        <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
           {d.transparency.items.map((it) => (
             <li key={it.title} className="rounded-[var(--radius-card)] border border-aqua-300 bg-aqua-50 p-7">
               <svg viewBox="0 0 24 24" className="size-8 text-aqua-700" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
@@ -119,7 +119,7 @@ function DonatePage() {
             </li>
           ))}
         </ul>
-        <div className="mt-12 text-center">
+        <div className="mt-8 sm:mt-10 text-center">
           <ButtonLink to="/contact" hash="partenariat" variant="outline" size="lg">{t.common.cta.partner}</ButtonLink>
         </div>
       </section>

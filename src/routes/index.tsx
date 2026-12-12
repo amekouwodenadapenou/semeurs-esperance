@@ -169,7 +169,7 @@ function Actions({ items }: { items: ActionItem[] }) {
   return (
     <section aria-labelledby="actions-titre" className="container-page section">
       <SectionHeader id="actions-titre" eyebrow={a.eyebrow} title={a.title} text={a.text} />
-      <ul className="mt-14 grid gap-6 md:grid-cols-3">
+      <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
         {items.slice(0, 3).map((item) => (
           <li key={item.id} className="card group flex flex-col overflow-hidden transition-shadow hover:shadow-[var(--shadow-lift)]">
             <Visual imageUrl={item.image_url} category={item.category} />
@@ -234,7 +234,7 @@ function Values() {
             <p className="mt-2 font-display text-3xl text-white sm:text-4xl">{t.common.org.motto}</p>
           </div>
         </div>
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
+        <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
           {items.map(({ k, d }) => (
             <li key={k} className="card p-8">
               <ValueIcon name={k} />
@@ -263,7 +263,7 @@ function Engage() {
   return (
     <section aria-labelledby="engagement-titre" className="container-page section">
       <SectionHeader id="engagement-titre" eyebrow={e.eyebrow} title={e.title} />
-      <div className="mt-14 grid gap-6 lg:grid-cols-[1.3fr_1fr_1fr]">
+      <div className="mt-8 sm:mt-10 grid gap-6 lg:grid-cols-[1.3fr_1fr_1fr]">
         <article className="relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-flame-600 p-8 text-white sm:p-10">
           <svg viewBox="0 0 200 200" className="pointer-events-none absolute -bottom-28 -right-20 size-64 opacity-20" aria-hidden="true">
             {Array.from({ length: 14 }).map((_, i) => {
@@ -297,7 +297,7 @@ function Partners({ items }: { items: Partner[] }) {
   const p = t.home.partners
   if (items.length > 0)
     return (
-      <section aria-labelledby="partenaires-titre" className="container-page pb-20 sm:pb-28">
+      <section aria-labelledby="partenaires-titre" className="container-page pb-12 sm:pb-16">
         <h2 id="partenaires-titre" className="text-center text-2xl">{p.title}</h2>
         <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
           {items.map((it) => {
@@ -313,7 +313,7 @@ function Partners({ items }: { items: Partner[] }) {
       </section>
     )
   return (
-    <section aria-labelledby="partenaires-titre" className="container-page pb-20 sm:pb-28">
+    <section aria-labelledby="partenaires-titre" className="container-page pb-12 sm:pb-16">
       <div className="flex flex-col items-start gap-6 rounded-[var(--radius-card)] border-2 border-dashed border-line px-8 py-10 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 id="partenaires-titre" className="text-2xl">{p.title}</h2>
@@ -336,7 +336,7 @@ function LatestNews({ items }: { items: NewsItem[] }) {
             {n.all} <ArrowIcon />
           </Link>
         </div>
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
+        <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
           {items.map((item) => <li key={item.id}><NewsCard item={item} /></li>)}
         </ul>
       </div>

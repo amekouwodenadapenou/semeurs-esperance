@@ -6,8 +6,8 @@ import { ButtonLink, HeartIcon } from '~/components/ui/Button'
 export function SupportBand() {
   const t = useT()
   return (
-    <section aria-labelledby="appel-soutien" className="container-page pb-20 sm:pb-28">
-      <div className="relative overflow-hidden rounded-[2rem] bg-forest-700 px-6 py-12 text-white sm:px-12 sm:py-16">
+    <section aria-labelledby="appel-soutien" className="container-page pb-12 sm:pb-16">
+      <div className="relative overflow-hidden rounded-[2rem] bg-forest-700 px-6 py-10 text-white sm:px-12 sm:py-12">
         <svg viewBox="0 0 400 400" className="pointer-events-none absolute -right-24 -top-24 size-[26rem] opacity-25" aria-hidden="true">
           {Array.from({ length: 18 }).map((_, i) => {
             const a = (i / 18) * Math.PI * 2

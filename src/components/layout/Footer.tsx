@@ -39,7 +39,7 @@ export function Footer() {
 
   return (
     <footer className="bg-ink text-cream">
-      <div className="container-page grid grid-cols-2 gap-x-8 gap-y-12 py-16 lg:grid-cols-12 lg:gap-x-10 lg:py-20">
+      <div className="container-page grid grid-cols-2 gap-x-8 gap-y-8 py-12 lg:grid-cols-12 lg:gap-x-10 lg:py-14">
         {/* Présentation */}
         <div className="col-span-2 lg:col-span-4">
           <Logo tone="light" />

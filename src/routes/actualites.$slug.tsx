@@ -27,7 +27,7 @@ function ArticlePage() {
   const date = item.kind === 'event' && item.event_date ? item.event_date : item.published_at
   return (
     <>
-      <article className="container-page max-w-3xl py-14 sm:py-20">
+      <article className="container-page max-w-3xl py-10 sm:py-14">
         <Link to="/actualites" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
           <ArrowIcon className="size-4 rotate-180" /> {n.back}
         </Link>

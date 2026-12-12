@@ -27,7 +27,7 @@ function ValuesPage() {
           <p className="font-display text-3xl leading-tight sm:text-4xl">{v.hero.quote}</p>
           <footer className="mt-4 text-fg-muted">— {v.hero.ref}</footer>
         </blockquote>
-        <ul className="mt-16 grid gap-6 md:grid-cols-3">
+        <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
           {virtues.map(({ d, cls, mark }) => (
             <li key={d.title} className="card p-8 sm:p-10">
               <span className={`grid size-14 place-items-center rounded-full text-2xl text-ink ${cls}`} aria-hidden="true">{mark}</span>
@@ -43,7 +43,7 @@ function ValuesPage() {
           <p className="eyebrow !text-gold-300">{v.motto.eyebrow}</p>
           <h2 id="devise" className="mt-3 text-4xl !text-white sm:text-6xl">{v.motto.title}</h2>
           <p className="mt-4 max-w-2xl text-lg text-white/80">{v.motto.intro}</p>
-          <ol className="mt-12 grid gap-6 md:grid-cols-3">
+          <ol className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
             {v.motto.items.map((it, i) => (
               <li key={it.title} className="rounded-[var(--radius-card)] bg-white/8 p-8 ring-1 ring-white/15">
                 <span className="font-display text-5xl text-gold-300">{i + 1}</span>
@@ -57,7 +57,7 @@ function ValuesPage() {
 
       <section aria-labelledby="statuts" className="container-page section">
         <SectionHeader id="statuts" eyebrow={v.statutes.eyebrow} title={v.statutes.title} text={v.statutes.intro} />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="mt-8 sm:mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {v.statutes.items.map((it) => (
             <li key={it.title} className="rounded-[var(--radius-card)] border border-aqua-300 bg-aqua-50 p-6">
               <h3 className="text-xl">{it.title}</h3>
@@ -65,7 +65,7 @@ function ValuesPage() {
             </li>
           ))}
         </ul>
-        <div className="mt-12 rounded-[var(--radius-card)] bg-muted p-8 sm:p-10">
+        <div className="mt-8 sm:mt-10 rounded-[var(--radius-card)] bg-muted p-8 sm:p-10">
           <h2 className="text-2xl">{v.openness.title}</h2>
           <p className="mt-3 max-w-3xl text-lg text-fg-muted">{v.openness.text}</p>
         </div>

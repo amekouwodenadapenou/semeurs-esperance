@@ -34,7 +34,7 @@ function JoinPage() {
       <section aria-labelledby="categories" className="bg-muted">
         <div className="container-page section">
           <SectionHeader id="categories" eyebrow={j.categories.eyebrow} title={j.categories.title} text={j.categories.intro} />
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 sm:mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {j.categories.items.map((c) => (
               <li key={c.title} className="card p-7">
                 <h3 className="text-xl">{c.title}</h3>

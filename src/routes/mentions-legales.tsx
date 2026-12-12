@@ -14,8 +14,8 @@ function LegalNotice() {
   const l = t.legal.notice
   const a = t.common.org.address
   return (
-    <article className="container-page max-w-3xl py-14 sm:py-20">
-      <h1 className="mb-10 text-4xl font-semibold sm:text-5xl">{l.title}</h1>
+    <article className="container-page max-w-3xl py-10 sm:py-14">
+      <h1 className="mb-6 text-4xl font-semibold sm:text-5xl">{l.title}</h1>
       <LegalSection title={l.publisher}>
         <p>{l.publisherText}</p>
         <p><strong className="text-fg">{l.seat} :</strong> {a.line1}, {a.line2}, {a.city}</p>
