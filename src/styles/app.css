@@ -140,8 +140,50 @@
   .hero-lead { font-size: clamp(0.98rem, min(4.4vw, 2.4svh), 1.3rem); line-height: 1.55; }
   .hero-gap { margin-top: clamp(0.65rem, 2.6svh, 2rem); }
   .hero-btn { height: 3rem !important; padding-inline: 0.6rem !important; font-size: clamp(0.92rem, 4.2vw, 1rem) !important; flex: 1 1 0; max-width: 15rem; white-space: nowrap; }
-  .hero-partner { font-size: clamp(0.88rem, min(3.9vw, 2svh), 1rem); }
-  .hero-trust { display: block; text-wrap: balance; font-size: clamp(0.8rem, min(3.6vw, 1.8svh), 0.95rem); }
+  .hero-partner { font-size: clamp(0.95rem, min(4.1vw, 2.2svh), 1.15rem); }
+  /* lien partenaire : pastille dorée, flèche qui invite à cliquer */
+  .partner-pill {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.5em 0.6em 0.5em 1.15em;
+    border: 1.5px solid color-mix(in oklab, var(--color-gold-300) 55%, transparent);
+    border-radius: 9999px;
+    font-weight: 600; color: var(--color-gold-300);
+    background: color-mix(in oklab, var(--color-gold-300) 8%, transparent);
+    transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+  }
+  .partner-pill:hover, .partner-pill:focus-visible { background: var(--color-gold-300); border-color: var(--color-gold-300); color: var(--color-forest-900); }
+  .partner-arrow {
+    display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 9999px;
+    background: var(--color-gold-300); color: var(--color-forest-900);
+    animation: partnerNudge 3.2s ease-in-out 2s infinite;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .partner-pill:hover .partner-arrow { background: var(--color-forest-900); color: var(--color-gold-300); animation: none; translate: 3px 0; }
+
+  /* garanties de confiance : bouclier dont la coche se trace, halo discret */
+  .hero-trust {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.5rem;
+    list-style: none; margin-inline: 0; padding: 0;
+    font-size: clamp(0.92rem, min(3.9vw, 2svh), 1.08rem); font-weight: 500;
+    color: color-mix(in oklab, var(--color-cream) 90%, transparent);
+  }
+  .trust-item { display: inline-flex; align-items: center; gap: 0.55rem; text-align: left; }
+  .trust-badge {
+    position: relative; flex: none; display: grid; place-items: center;
+    width: 2em; height: 2em; border-radius: 9999px;
+    background: color-mix(in oklab, var(--color-gold-300) 16%, transparent);
+    color: var(--color-gold-300);
+  }
+  .trust-badge svg { width: 1.2em; height: 1.2em; }
+  .trust-badge::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    border: 1.5px solid var(--color-gold-300); opacity: 0;
+    animation: trustHalo 4s ease-out calc(1.6s + var(--i, 0) * 0.6s) infinite;
+  }
+  .trust-check {
+    stroke-dasharray: 14; stroke-dashoffset: 14;
+    animation: trustDraw 0.7s cubic-bezier(0.65, 0, 0.35, 1) calc(0.9s + var(--i, 0) * 0.25s) forwards;
+  }
   .hero-silhouette { width: 100%; height: 100%; color: color-mix(in oklab, var(--color-cream) 55%, transparent); }
 
   .tone-gold { --tone: var(--color-gold-500); }
@@ -245,9 +287,6 @@
     .hero-title { font-size: clamp(2.8rem, min(4.3vw, 9svh), 4.6rem); }
     .floating-nav { display: block; }
   }
-  @media (min-width: 1280px) {
-    .hero-trust { white-space: nowrap; }
-  }
   @media (max-width: 639px) {
     .hero-trust { display: none; }
   }
@@ -262,7 +301,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-rise, .hero-circle-in, .hero-strip-item, .home-ticker-track { animation: none !important; }
+    .hero-rise, .hero-circle-in, .hero-strip-item, .home-ticker-track, .partner-arrow, .trust-badge::after { animation: none !important; }
+    .trust-check { animation: none !important; stroke-dashoffset: 0; }
   }
 }
 
@@ -270,4 +310,7 @@
 @keyframes heroSlide { from { opacity: 0; transform: translate(var(--fx, 0), var(--fy, 0)) scale(0.85); } to { opacity: 1; transform: none; } }
 @keyframes heroFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
 @keyframes heroRise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes partnerNudge { 0%, 70%, 100% { translate: 0 0; } 78% { translate: 4px 0; } 86% { translate: 0 0; } 92% { translate: 3px 0; } }
+@keyframes trustDraw { to { stroke-dashoffset: 0; } }
+@keyframes trustHalo { 0% { opacity: 0.7; transform: scale(1); } 45%, 100% { opacity: 0; transform: scale(1.55); } }
 @keyframes heroTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }

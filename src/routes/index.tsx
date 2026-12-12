@@ -124,15 +124,25 @@ function Hero() {
             <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="hero-btn"><HeartIcon /> {h.donate}</ButtonLink>
             <ButtonLink to="/devenir-membre" variant="outlineLight" size="lg" className="hero-btn">{h.join}</ButtonLink>
           </div>
-          <p className="hero-partner hero-rise mt-4" style={{ ['--d' as string]: '450ms' }}>
-            <Link to="/contact" hash="partenariat" className="font-semibold text-gold-300 hover:underline">
-              {h.partner} <ArrowIcon className="ml-1 inline-block size-3.5 align-[-0.1em]" />
+          <p className="hero-partner hero-rise mt-5" style={{ ['--d' as string]: '450ms' }}>
+            <Link to="/contact" hash="partenariat" className="partner-pill">
+              {h.partner}
+              <span className="partner-arrow" aria-hidden="true"><ArrowIcon className="size-4" /></span>
             </Link>
           </p>
-          <p className="hero-trust hero-rise mt-2 text-cream/75" style={{ ['--d' as string]: '500ms' }}>
-            <svg viewBox="0 0 24 24" className="mr-1.5 inline-block size-4 align-[-0.2em] text-gold-300" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-            {h.trust}
-          </p>
+          <ul className="hero-trust hero-rise mt-4" style={{ ['--d' as string]: '550ms' }}>
+            {h.trust.split(' · ').map((item, i) => (
+              <li key={item} className="trust-item" style={{ ['--i' as string]: i }}>
+                <span className="trust-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 3 5 6v5.5c0 4.3 3 7.8 7 9.5 4-1.7 7-5.2 7-9.5V6l-7-3Z" />
+                    <path className="trust-check" d="m8.8 12.2 2.3 2.3 4.3-4.6" />
+                  </svg>
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
       </div>
