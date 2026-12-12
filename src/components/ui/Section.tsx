@@ -4,10 +4,11 @@ export function SectionHeader({ eyebrow, title, text, id, center }: {
   eyebrow?: string; title: string; text?: ReactNode; id?: string; center?: boolean
 }) {
   return (
-    <div className={`max-w-3xl ${center ? 'mx-auto text-center' : ''}`}>
+    <div className={center ? 'text-center' : ''}>
       {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 id={id} className="mt-3 text-4xl sm:text-5xl">{title}</h2>
-      {text && <p className="mt-5 text-lg text-fg-muted">{text}</p>}
+      {/* titre sur une seule ligne dès que la largeur le permet (ordinateur) */}
+      <h2 id={id} className="mt-3 text-4xl sm:text-5xl lg:text-[clamp(2.5rem,3.6vw,3rem)]">{title}</h2>
+      {text && <p className={`mt-5 max-w-3xl text-lg text-fg-muted ${center ? 'mx-auto' : ''}`}>{text}</p>}
     </div>
   )
 }
