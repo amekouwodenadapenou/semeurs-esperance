@@ -88,8 +88,8 @@ export function Header() {
 }
 
 /**
- * Barre de navigation flottante de la page d'accueil (ordinateur) : elle se
- * pose en bas du visuel d'accueil, puis reste collée en haut de l'écran au défilement.
+ * Barre de navigation flottante de la page d'accueil (ordinateur) : posée en
+ * haut du visuel d'accueil, elle reste collée en haut de l'écran au défilement.
  */
 export function FloatingNav() {
   const t = useT()

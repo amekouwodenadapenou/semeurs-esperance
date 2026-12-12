@@ -28,8 +28,8 @@ function HomePage() {
   const items = [assemblyEvent(t.news.assembly.text, t.news.assembly.title), ...news].slice(0, 3)
   return (
     <>
-      <Hero />
       <FloatingNav />
+      <Hero />
       <HomeTicker />
       <Intro />
       <Actions items={actions} />

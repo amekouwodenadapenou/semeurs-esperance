@@ -112,11 +112,10 @@
    Visuel d'accueil : tient toujours sur un seul écran (ordinateur, tablette,
    téléphone). Titre centré ; sur ordinateur, de grands cercles coupés par les
    bords de l'écran glissent depuis l'extérieur puis flottent ; la barre de
-   navigation se pose en bas du visuel puis reste collée en haut au défilement.
+   navigation flotte en haut du visuel et reste collée en haut au défilement.
    ========================================================================== */
 @layer components {
   .hero {
-    --float-nav-h: 5.25rem;
     min-height: calc(100svh - var(--header-h));
     display: flex;
     flex-direction: column;
@@ -210,7 +209,8 @@
   .hero-circle.is-ml .hero-circle-in, .hero-circle.is-mr .hero-circle-in { border: 4px solid color-mix(in oklab, var(--color-cream) 85%, transparent); }
 
   /* --- Barre de navigation flottante (ordinateur, accueil) --- */
-  .floating-nav { display: none; position: sticky; top: 0.75rem; z-index: 40; margin-top: -2.4rem; padding-bottom: 0.75rem; }
+  /* posée sur le haut du visuel : la marge négative fait passer le fond vert dessous */
+  .floating-nav { display: none; position: sticky; top: 0.75rem; z-index: 40; margin-top: 0.75rem; margin-bottom: -4.5rem; }
 
   /* --- Bandeau défilant sous la barre --- */
   .home-ticker {
@@ -245,7 +245,8 @@
   }
   @media (min-width: 1024px) {
     /* la barre flottante remplace l'en-tête : le visuel occupe l'écran moins la barre */
-    .hero { min-height: calc(100svh - var(--float-nav-h) + 2.4rem); padding-bottom: 2.4rem; }
+    .hero { min-height: 100svh; }
+    .hero-stage { padding-top: 6rem; padding-bottom: 2rem; }
     .hero-circles { display: block; }
     .hero-strip { display: none; }
     .hero-copy { max-width: min(42rem, 48vw); }
