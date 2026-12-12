@@ -184,7 +184,7 @@ function Actions({ items }: { items: ActionItem[] }) {
           <li key={item.id} className="card group flex flex-col overflow-hidden transition-shadow hover:shadow-[var(--shadow-lift)]">
             <Visual imageUrl={item.image_url} category={item.category} />
             <div className="flex flex-1 flex-col p-7">
-              {item.tag && <span className={`w-fit rounded-full px-3 py-1 text-sm font-semibold ${chip[item.category]}`}>{item.tag}</span>}
+              {item.tag && <span className={`w-fit rounded-lg px-3 py-1 text-[0.82rem] font-semibold leading-snug ${chip[item.category]}`}>{item.tag}</span>}
               <h3 className="mt-4 text-2xl">{item.title}</h3>
               <p className="mt-3 flex-1 text-fg-muted">{item.summary}</p>
               <Link to="/nos-actions" hash={item.slug} className="mt-6 inline-flex items-center gap-2 font-semibold text-primary">

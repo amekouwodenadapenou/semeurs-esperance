@@ -4,11 +4,11 @@
 -- =============================================================================
 
 insert into public.actions (slug, category, tag, title, summary, description, sort_order) values
-('education', 'education', 'Objectif ONU : éducation de qualité', 'Éducation',
+('education', 'education', '(ODD 4) Objectif ONU : éducation de qualité', 'Éducation',
  'Construire des salles de classe, fournir le matériel scolaire, aider aux frais de scolarité et accompagner les élèves par le soutien scolaire.',
  'Dans les zones reculées, trop d''enfants apprennent dans des abris de fortune, sans fournitures, ou quittent l''école faute de pouvoir payer leur scolarité. Nous construisons des salles de classe, distribuons des fournitures scolaires, aidons les familles à régler les frais de scolarité et organisons du soutien scolaire pour que chaque élève puisse aller au bout de son parcours.',
  1),
-('eau-potable', 'water', 'Objectif ONU : eau potable', 'Eau potable',
+('eau-potable', 'water', '(ODD 6) Objectif ONU : eau potable', 'Eau potable',
  'Réaliser des forages dans les zones qui en manquent, pour que chaque famille ait accès à une eau saine, près de chez elle.',
  'L''accès à l''eau potable conditionne la santé, l''hygiène et la scolarité des enfants, souvent chargés de la corvée d''eau. Nous construisons des forages dans les communautés qui en sont privées, pour offrir une eau saine, accessible et durable.',
  2),
