@@ -101,7 +101,7 @@
     @apply py-12 sm:py-16 lg:py-20;
   }
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-primary;
+    @apply inline-flex items-center gap-2 text-lg font-bold uppercase tracking-[0.1em] text-primary sm:text-xl;
   }
   .card {
     @apply rounded-[var(--radius-card)] bg-surface border border-line shadow-[var(--shadow-card)];

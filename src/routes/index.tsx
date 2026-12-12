@@ -230,7 +230,7 @@ function Values() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
           <SectionHeader id="valeurs-titre" eyebrow={v.eyebrow} title={v.title} text={v.text} />
           <div className="rounded-[var(--radius-card)] bg-ink p-8 text-cream lg:justify-self-end">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold-300">{v.motto}</p>
+            <p className="text-lg font-bold uppercase tracking-[0.1em] text-gold-300 sm:text-xl">{v.motto}</p>
             <p className="mt-2 font-display text-3xl text-white sm:text-4xl">{t.common.org.motto}</p>
           </div>
         </div>
