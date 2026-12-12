@@ -7,13 +7,13 @@ import type { ActionItem, NewsItem, TeamMember } from '~/lib/types'
 
 export const defaultActions: ActionItem[] = [
   {
-    id: 'education', slug: 'education', category: 'education', tag: 'ODD 4', title: 'Éducation',
+    id: 'education', slug: 'education', category: 'education', tag: 'Objectif ONU : éducation de qualité', title: 'Éducation',
     summary: 'Construire des salles de classe, fournir le matériel scolaire, aider aux frais de scolarité et accompagner les élèves par le soutien scolaire.',
     description: "Dans les zones reculées, trop d'enfants apprennent dans des abris de fortune, sans fournitures, ou quittent l'école faute de pouvoir payer leur scolarité. Nous construisons des salles de classe, distribuons des fournitures scolaires, aidons les familles à régler les frais de scolarité et organisons du soutien scolaire pour que chaque élève puisse aller au bout de son parcours.",
     image_url: null,
   },
   {
-    id: 'eau-potable', slug: 'eau-potable', category: 'water', tag: 'ODD 6', title: 'Eau potable',
+    id: 'eau-potable', slug: 'eau-potable', category: 'water', tag: 'Objectif ONU : eau potable', title: 'Eau potable',
     summary: "Réaliser des forages dans les zones qui en manquent, pour que chaque famille ait accès à une eau saine, près de chez elle.",
     description: "L'accès à l'eau potable conditionne la santé, l'hygiène et la scolarité des enfants, souvent chargés de la corvée d'eau. Nous construisons des forages dans les communautés qui en sont privées, pour offrir une eau saine, accessible et durable.",
     image_url: null,

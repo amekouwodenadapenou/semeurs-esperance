@@ -46,7 +46,7 @@ function ActionsPage() {
               <Visual imageUrl={it.image_url} category={it.category} alt={it.title} className="aspect-[16/11] w-full" />
             </div>
             <div>
-              {it.tag && <span className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${tone[it.category]}`}>{it.tag}</span>}
+              {it.tag && <span className={`rounded-full px-3 py-1 text-sm font-semibold ${tone[it.category]}`}>{it.tag}</span>}
               <h2 id={`${it.slug}-titre`} className="mt-4 text-4xl sm:text-5xl">{it.title}</h2>
               <p className="mt-5 text-lg font-medium text-fg">{it.summary}</p>
               <p className="mt-4 whitespace-pre-line text-lg text-fg-muted">{it.description}</p>

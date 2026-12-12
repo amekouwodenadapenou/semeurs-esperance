@@ -9,10 +9,10 @@
     "lead": "Salles de classe, fournitures, frais de scolarité, soutien scolaire, forages, sensibilisation : nous agissons là où les besoins sont les plus pressants."
   },
   "sdg": {
-    "title": "Inscrites dans les Objectifs de développement durable",
-    "odd4": "ODD 4 — Éducation de qualité",
+    "title": "Inscrites dans les Objectifs de développement durable des Nations unies",
+    "odd4": "Objectif n°4 — Éducation de qualité",
     "odd4Text": "Assurer l'accès de tous à une éducation de qualité, sur un pied d'égalité.",
-    "odd6": "ODD 6 — Eau propre et assainissement",
+    "odd6": "Objectif n°6 — Eau propre et assainissement",
     "odd6Text": "Garantir l'accès de tous à l'eau potable."
   },
   "zones": {
@@ -22,7 +22,10 @@
   "testimonials": {
     "title": "Ils témoignent",
     "items": [
-      { "quote": "[À compléter]", "author": "[À compléter]" }
+      {
+        "quote": "[À compléter]",
+        "author": "[À compléter]"
+      }
     ]
   }
 }
