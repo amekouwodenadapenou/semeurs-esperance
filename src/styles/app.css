@@ -159,14 +159,6 @@
   }
   .profile-default { display: block; width: 100%; height: 100%; }
 
-  /* --- Médaillon au-dessus du titre --- */
-  .hero-emblem {
-    width: clamp(4.25rem, 11svh, 7.5rem);
-    aspect-ratio: 1;
-    margin: 0 auto clamp(0.6rem, 2svh, 1.25rem);
-    filter: drop-shadow(0 12px 22px rgb(0 0 0 / 0.35));
-  }
-
   /* --- Rangée de 5 photos (téléphone, tablette) --- */
   .hero-strip {
     --s: clamp(2.6rem, 7.5svh, 4.5rem);

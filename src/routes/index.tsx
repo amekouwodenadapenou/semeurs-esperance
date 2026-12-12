@@ -10,7 +10,6 @@ import { NewsCard } from '~/components/NewsCard'
 import { SectionHeader } from '~/components/ui/Section'
 import { ButtonLink, ArrowIcon, HeartIcon } from '~/components/ui/Button'
 import { withPlaceholders } from '~/components/ui/Placeholder'
-import { MottoMedallion } from '~/components/illustrations'
 import { FloatingNav } from '~/components/layout/Header'
 
 export const Route = createFileRoute('/')({
@@ -93,7 +92,6 @@ function HomeTicker() {
 function Hero() {
   const t = useT()
   const h = t.home.hero
-  const motto = t.common.org.motto.split(' – ')
   const photos = Object.values(t.home.heroPhotos) as string[]
   return (
     <section className="hero hero-green" aria-labelledby="hero-titre">
@@ -113,11 +111,6 @@ function Hero() {
               <li key={i} className="hero-strip-item profile" style={{ ['--d' as string]: `${120 + i * 110}ms` }}><Profile src={src} /></li>
             ))}
           </ul>
-
-          {/* Médaillon : symbole adinkra et devise */}
-          <div className="hero-emblem hero-rise" style={{ ['--d' as string]: '0ms' }}>
-            <MottoMedallion title={h.emblemAlt} motto={motto} className="size-full" />
-          </div>
 
           <h1 id="hero-titre" className="hero-title hero-rise font-semibold !text-white" style={{ ['--d' as string]: '0ms' }}>
             {h.title}{' '}
