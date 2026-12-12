@@ -10,7 +10,7 @@ import { NewsCard } from '~/components/NewsCard'
 import { SectionHeader } from '~/components/ui/Section'
 import { ButtonLink, ArrowIcon, HeartIcon } from '~/components/ui/Button'
 import { withPlaceholders } from '~/components/ui/Placeholder'
-import { HeroIllustration } from '~/components/illustrations'
+import { HeroIllustration, MottoMedallion } from '~/components/illustrations'
 
 export const Route = createFileRoute('/')({
   loader: async () => {
@@ -40,36 +40,53 @@ function HomePage() {
 
 /* -------------------------------------------------------------------------- */
 
-/**
- * 5 photos rondes réparties sur le cercle pointillé de l'illustration
- * (centre 290,270 et rayon 246 dans un repère de 560 × 520).
- * Sans photo, un emplacement neutre s'affiche ; les photos se choisissent
- * dans l'administration (Photos › Photos du cercle d'accueil).
- */
-const HERO_PHOTO_SPOTS = [-90, -18, 54, 126, 198].map((deg) => {
-  const r = (deg * Math.PI) / 180
-  return { left: ((290 + 246 * Math.cos(r)) / 560) * 100, top: ((270 + 246 * Math.sin(r)) / 520) * 100 }
-})
+/* -------------------------------------------------------------------------- */
+/* Visuel d'accueil, inspiré des grandes pages d'accueil épurées : titre centré,  */
+/* entouré de cercles (photos, couleurs, illustration) qui apparaissent l'un     */
+/* après l'autre puis flottent doucement ; bandeau défilant de nos actions.       */
+/* -------------------------------------------------------------------------- */
+type Tone = 'gold' | 'flame' | 'aqua' | 'cream' | 'forest'
+type BubbleSpec = { x: number; y: number; size: number; delay: number; photo?: number; tone?: Tone; scene?: boolean }
 
-function HeroPhotos({ label, photos }: { label: string; photos: string[] }) {
+/* Positions en % de chaque colonne latérale (x, y = centre du cercle ; size = % de la largeur). */
+const LEFT: BubbleSpec[] = [
+  { x: 52, y: 50, size: 86, delay: 150, scene: true },
+  { x: 16, y: 13, size: 30, delay: 450, photo: 0, tone: 'gold' },
+  { x: 84, y: 87, size: 32, delay: 650, photo: 1, tone: 'flame' },
+  { x: 90, y: 12, size: 9, delay: 900, tone: 'gold' },
+  { x: 9, y: 82, size: 7, delay: 1000, tone: 'aqua' },
+]
+const RIGHT: BubbleSpec[] = [
+  { x: 44, y: 22, size: 50, delay: 300, photo: 2, tone: 'aqua' },
+  { x: 76, y: 60, size: 40, delay: 550, photo: 3, tone: 'gold' },
+  { x: 30, y: 84, size: 34, delay: 750, photo: 4, tone: 'flame' },
+  { x: 88, y: 18, size: 11, delay: 950, tone: 'flame' },
+  { x: 8, y: 52, size: 8, delay: 1050, tone: 'cream' },
+]
+
+function Silhouette() {
   return (
-    <ul aria-label={label} className="hero-photos">
-      {HERO_PHOTO_SPOTS.map((p, i) => {
-        const src = photos[i]
-        return (
-          <li key={i} className="hero-photo" style={{ left: `${p.left.toFixed(2)}%`, top: `${p.top.toFixed(2)}%` }}>
-            {src ? (
-              <img src={src} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
-            ) : (
-              <svg viewBox="0 0 40 40" className="size-full" aria-hidden="true">
-                <circle cx="20" cy="15" r="7" fill="currentColor" />
-                <path d="M6 36 C8 26 14 23 20 23 C26 23 32 26 34 36Z" fill="currentColor" />
-              </svg>
-            )}
-          </li>
-        )
-      })}
-    </ul>
+    <svg viewBox="0 0 40 40" className="hero-silhouette" aria-hidden="true">
+      <circle cx="20" cy="15" r="7" fill="currentColor" />
+      <path d="M6 36 C8 26 14 23 20 23 C26 23 32 26 34 36Z" fill="currentColor" />
+    </svg>
+  )
+}
+
+function Bubble({ spec, photos, motto, alt }: { spec: BubbleSpec; photos: string[]; motto: string[]; alt: string }) {
+  const { x, y, size, delay, photo, tone, scene } = spec
+  const src = photo !== undefined ? photos[photo] : undefined
+  const kind = scene ? 'is-scene' : photo !== undefined ? 'is-photo' : 'is-dot'
+  return (
+    <li className={`hero-bubble ${kind}`}
+      style={{ left: `${x}%`, top: `${y}%`, width: `${size}%`, ['--d' as string]: `${delay}ms`, ['--float' as string]: `${6 + (delay % 5)}s` }}>
+      <div className={`hero-bubble-in tone-${tone ?? 'cream'}`}>
+        {scene && <HeroIllustration title={alt} motto={motto} className="size-full" />}
+        {photo !== undefined && (src ? <img src={src} alt="" loading="eager" decoding="async" /> : <Silhouette />)}
+        {/* voile de couleur qui passe sur la photo de temps en temps */}
+        {photo !== undefined && <span className="hero-bubble-veil" aria-hidden="true" />}
+      </div>
+    </li>
   )
 }
 
@@ -77,35 +94,69 @@ function Hero() {
   const t = useT()
   const h = t.home.hero
   const motto = t.common.org.motto.split(' – ')
+  const photos = Object.values(t.home.heroPhotos) as string[]
+  const ticker = h.ticker.split(' · ')
   return (
-    <section className="hero hero-green relative overflow-hidden" aria-labelledby="hero-titre">
-      <div className="container-page hero-grid">
-        <div className="hero-art">
-          <div className="relative">
-            <HeroIllustration title={h.illustrationAlt} motto={motto} />
-            <HeroPhotos label={h.photosLabel} photos={Object.values(t.home.heroPhotos)} />
-          </div>
-        </div>
+    <section className="hero hero-green" aria-labelledby="hero-titre">
+      <div className="hero-stage">
+        <ul className="hero-cluster is-left" aria-label={h.photosLabel}>
+          {LEFT.map((b, i) => <Bubble key={i} spec={b} photos={photos} motto={motto} alt={h.illustrationAlt} />)}
+        </ul>
+
         <div className="hero-copy">
-          <h1 id="hero-titre" className="hero-title font-semibold !text-white">
+          {/* Téléphone et tablette : rangée de cercles autour du médaillon */}
+          <div className="hero-strip" aria-hidden="true">
+            {[0, 1].map((i) => (
+              <span key={i} className={`hero-strip-item is-${i === 0 ? 'far' : 'near'} tone-${i === 0 ? 'gold' : 'flame'}`} style={{ ['--d' as string]: `${300 + i * 150}ms` }}>
+                {photos[i] ? <img src={photos[i]} alt="" /> : <Silhouette />}
+              </span>
+            ))}
+            <span className="hero-strip-item is-center" style={{ ['--d' as string]: '100ms' }}>
+              <MottoMedallion motto={motto} className="size-full" />
+            </span>
+            {[2, 3].map((i) => (
+              <span key={i} className={`hero-strip-item is-${i === 2 ? 'near' : 'far'} tone-${i === 2 ? 'aqua' : 'gold'}`} style={{ ['--d' as string]: `${450 + i * 150}ms` }}>
+                {photos[i] ? <img src={photos[i]} alt="" /> : <Silhouette />}
+              </span>
+            ))}
+          </div>
+
+          <h1 id="hero-titre" className="hero-title hero-rise font-semibold !text-white" style={{ ['--d' as string]: '0ms' }}>
             {h.title}{' '}
             <span className="block text-gold-300">{h.titleAccent}</span>
           </h1>
-          <p className="hero-lead hero-gap text-cream/85">{h.mission}</p>
-          <p className="hero-lead mt-2 text-white"><strong className="font-semibold text-gold-300">{h.approachLabel}</strong> {h.approach}</p>
-          <div className="hero-gap grid grid-cols-2 gap-2.5 sm:flex sm:justify-center sm:gap-3 lg:justify-start">
-            <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg"><HeartIcon /> {h.donate}</ButtonLink>
-            <ButtonLink to="/devenir-membre" variant="outlineLight" size="lg" className="!h-12 !px-3 !text-base min-[360px]:!px-4 sm:!h-14 sm:!px-8 sm:!text-lg">{h.join}</ButtonLink>
+          <p className="hero-lead hero-gap hero-rise text-cream/85" style={{ ['--d' as string]: '150ms' }}>{h.mission}</p>
+          <p className="hero-lead hero-rise mt-2 text-white" style={{ ['--d' as string]: '250ms' }}>
+            <strong className="font-semibold text-gold-300">{h.approachLabel}</strong> {h.approach}
+          </p>
+          <div className="hero-gap hero-rise flex justify-center gap-2.5 sm:gap-3" style={{ ['--d' as string]: '350ms' }}>
+            <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="hero-btn"><HeartIcon /> {h.donate}</ButtonLink>
+            <ButtonLink to="/devenir-membre" variant="outlineLight" size="lg" className="hero-btn">{h.join}</ButtonLink>
           </div>
-          <p className="hero-partner mt-4 sm:mt-5">
+          <p className="hero-partner hero-rise mt-4" style={{ ['--d' as string]: '450ms' }}>
             <Link to="/contact" hash="partenariat" className="font-semibold text-gold-300 hover:underline">
               {h.partner} <ArrowIcon className="ml-1 inline-block size-3.5 align-[-0.1em]" />
             </Link>
           </p>
-          <p className="hero-trust mt-2.5 items-center justify-center gap-2 text-cream/75 lg:justify-start">
+          <p className="hero-trust hero-rise mt-2 items-center justify-center gap-2 text-cream/75" style={{ ['--d' as string]: '500ms' }}>
             <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-gold-300" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
             {h.trust}
           </p>
+        </div>
+
+        <ul className="hero-cluster is-right" aria-hidden="true">
+          {RIGHT.map((b, i) => <Bubble key={i} spec={b} photos={photos} motto={motto} alt="" />)}
+        </ul>
+      </div>
+
+      {/* Bandeau défilant */}
+      <div className="hero-ticker">
+        <div className="hero-ticker-track">
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="hero-ticker-list" aria-label={copy === 0 ? h.tickerLabel : undefined} aria-hidden={copy === 1 ? true : undefined}>
+              {ticker.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          ))}
         </div>
       </div>
     </section>

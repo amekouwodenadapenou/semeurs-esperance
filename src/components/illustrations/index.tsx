@@ -66,6 +66,15 @@ function Seed({ x, y, r = 0, color = c.seed }: { x: number; y: number; r?: numbe
   return <ellipse cx={x} cy={y} rx="7" ry="4.5" transform={`rotate(${r} ${x} ${y})`} fill={color} />
 }
 
+/** Médaillon seul (symbole adinkra + devise), pour les petits écrans. */
+export function MottoMedallion({ motto = [], ...props }: P & { motto?: string[] }) {
+  return (
+    <Svg viewBox="-124 -124 248 248" {...props}>
+      <Medallion cx={0} cy={0} motto={motto} />
+    </Svg>
+  )
+}
+
 /* ------------------------------------------------------------------------ */
 /* Visuel principal de la page d'accueil                                     */
 /* ------------------------------------------------------------------------ */

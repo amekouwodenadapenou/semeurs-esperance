@@ -288,8 +288,8 @@
     "choose": "Choisir dans la bibliothèque",
     "remove": "Retirer l'image",
     "pick": "Choisir",
-    "heroTitle": "Photos du cercle d'accueil",
-    "heroLead": "Les 5 photos rondes placées autour de l'illustration de la page d'accueil. Utilisez des images carrées, avec l'accord des personnes photographiées.",
+    "heroTitle": "Photos rondes de la page d'accueil",
+    "heroLead": "Les 5 photos rondes qui entourent le titre de la page d'accueil (sur téléphone : 4 d'entre elles, autour du médaillon). Utilisez des images carrées, avec l'accord écrit des personnes photographiées (et des parents pour un enfant).",
     "heroSlot": "Photo {n}",
     "saved": "Enregistré"
   },
