@@ -118,9 +118,9 @@ function Hero() {
             {h.title}{' '}
             <em className="block font-light italic text-gold-300">{h.titleAccent}</em>
           </h1>
-          <p className="hero-lead hero-gap hero-rise text-cream/85" style={{ ['--d' as string]: '150ms' }}>{h.mission}</p>
-          <p className="hero-lead hero-rise mt-2 text-white" style={{ ['--d' as string]: '250ms' }}>
-            <strong className="font-semibold text-gold-300">{h.approachLabel}</strong> {h.approach}
+          <p className="hero-lead hero-gap hero-rise font-medium text-white" style={{ ['--d' as string]: '150ms' }}>{h.mission}</p>
+          <p className="hero-approach hero-rise mt-3 italic text-cream/75" style={{ ['--d' as string]: '250ms' }}>
+            <span className="font-medium not-italic text-gold-300">{h.approachLabel}</span> {h.approach}
           </p>
           <div className="hero-gap hero-rise flex justify-center gap-2.5 sm:gap-3" style={{ ['--d' as string]: '350ms' }}>
             <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="hero-btn"><HeartIcon /> {h.donate}</ButtonLink>
