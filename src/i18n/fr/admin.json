@@ -291,7 +291,11 @@
     "heroTitle": "Photos rondes de la page d'accueil",
     "heroLead": "Les 5 photos rondes, façon photo de profil, autour du titre de la page d'accueil. Utilisez des images carrées avec le visage au centre, et l'accord écrit des personnes photographiées (et des parents pour un enfant).",
     "heroSlot": "Photo {n}",
-    "saved": "Enregistré"
+    "saved": "Enregistré",
+    "videoTitle": "Vidéo d'arrière-plan de la page d'accueil",
+    "videoLead": "Facultatif. Collez le lien d'une vidéo MP4 courte (10 à 20 secondes, sans son, moins de 5 Mo), par exemple tournée au Togo au lever ou au coucher du soleil. Elle remplace l'animation de savane, sauf pour les visiteurs qui ont demandé moins d'animations ou dont la connexion est en mode économie de données. Laissez vide pour garder l'animation.",
+    "videoLabel": "Lien de la vidéo (.mp4)",
+    "videoSave": "Enregistrer"
   },
   "payments": {
     "title": "Dons & cotisations",

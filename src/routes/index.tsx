@@ -1,3 +1,4 @@
+import { AfricanDawn } from '~/components/illustrations/AfricanDawn'
 import { rnd } from '~/components/illustrations'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useT } from '~/i18n'
@@ -94,7 +95,8 @@ function Hero() {
   const h = t.home.hero
   const photos = Object.values(t.home.heroPhotos) as string[]
   return (
-    <section className="hero hero-green" aria-labelledby="hero-titre">
+    <section className="hero hero-scene" aria-labelledby="hero-titre">
+      <AfricanDawn videoUrl={t.home.heroVideo.url || undefined} />
       <div className="hero-stage">
         <ul className="hero-circles" aria-label={h.photosLabel}>
           {PROFILES.map((c, i) => (
@@ -112,9 +114,9 @@ function Hero() {
             ))}
           </ul>
 
-          <h1 id="hero-titre" className="hero-title hero-rise font-semibold !text-white" style={{ ['--d' as string]: '0ms' }}>
+          <h1 id="hero-titre" className="hero-title hero-rise !text-white" style={{ ['--d' as string]: '0ms' }}>
             {h.title}{' '}
-            <span className="block text-gold-300">{h.titleAccent}</span>
+            <em className="block font-light italic text-gold-300">{h.titleAccent}</em>
           </h1>
           <p className="hero-lead hero-gap hero-rise text-cream/85" style={{ ['--d' as string]: '150ms' }}>{h.mission}</p>
           <p className="hero-lead hero-rise mt-2 text-white" style={{ ['--d' as string]: '250ms' }}>

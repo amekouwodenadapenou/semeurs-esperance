@@ -38,7 +38,7 @@ function ArticlePage() {
           <time dateTime={date} className="text-fg-muted">{formatDateFr(date)}</time>
           {item.location && <span className="text-fg-muted">· {item.location}</span>}
         </p>
-        <h1 className="mt-4 text-4xl font-semibold sm:text-5xl">{item.title}</h1>
+        <h1 className="mt-4 text-4xl font-medium sm:text-5xl">{item.title}</h1>
         <p className="mt-6 text-xl text-fg-muted">{withPlaceholders(item.excerpt)}</p>
         <div className="mt-10 overflow-hidden rounded-[var(--radius-card)]">
           <Visual imageUrl={item.image_url} illustration={item.illustration} alt="" className="aspect-[16/9] w-full" />

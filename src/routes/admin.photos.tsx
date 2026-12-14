@@ -57,6 +57,10 @@ function HeroPhotos() {
     setOverrides((o) => { const c = { ...o }; if (url) c[key] = url; else delete c[key]; return c })
   }
 
+  const videoKey = 'home.heroVideo.url'
+  const [video, setVideo] = useState<string | null>(null)
+  const videoValue = video ?? overrides[videoKey] ?? ''
+
   return (
     <section className="mb-10 rounded-xl border border-line bg-surface p-5">
       <h2 className="text-xl font-semibold">{m.heroTitle}</h2>
@@ -72,6 +76,18 @@ function HeroPhotos() {
           ))}
         </ul>
       )}
+      <div className="mt-8 border-t border-line pt-6">
+        <h3 className="text-lg font-semibold">{m.videoTitle}</h3>
+        <p className="mt-1 max-w-2xl text-sm text-fg-muted">{m.videoLead}</p>
+        <form
+          className="mt-3 flex max-w-2xl flex-col gap-2 sm:flex-row"
+          onSubmit={(e) => { e.preventDefault(); const v = videoValue.trim(); save(videoKey, v && /^https:\/\/.+/i.test(v) ? v : null) }}
+        >
+          <label className="sr-only" htmlFor="hero-video">{m.videoLabel}</label>
+          <input id="hero-video" type="url" inputMode="url" placeholder="https://…/video.mp4" value={videoValue} onChange={(e) => setVideo(e.target.value)} className="min-w-0 flex-1 rounded-lg border border-line bg-bg px-3 py-2" />
+          <button type="submit" className="rounded-lg bg-primary px-4 py-2 font-semibold text-white">{m.videoSave}</button>
+        </form>
+      </div>
     </section>
   )
 }

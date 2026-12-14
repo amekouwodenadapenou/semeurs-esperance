@@ -20,7 +20,7 @@ export function PageHero({ eyebrow, title, lead, aside }: { eyebrow: string; tit
       <div className={`container-page grid items-center gap-10 py-10 sm:py-14 ${aside ? 'lg:grid-cols-[1.2fr_1fr]' : ''}`}>
         <div>
           <p className="eyebrow">{eyebrow}</p>
-          <h1 className="mt-4 text-[2.5rem] font-semibold sm:text-6xl">{title}</h1>
+          <h1 className="mt-4 text-[2.75rem] font-medium sm:text-6xl">{title}</h1>
           {lead && <p className="mt-6 max-w-2xl text-lg text-fg-muted sm:text-xl">{lead}</p>}
         </div>
         {aside && <div className="mx-auto w-full max-w-md">{aside}</div>}
