@@ -44,7 +44,28 @@
     "privacy": "Politique de confidentialité",
     "admin": "Espace administrateur",
     "rights": "Tous droits réservés.",
-    "registration": "Récépissé de déclaration n°"
+    "registration": "Récépissé de déclaration n°",
+    "ctaTitle": "Prêts à semer l'espérance avec nous ?",
+    "ctaText": "Un don, un peu de votre temps ou un partenariat : chaque geste fait germer nos projets d'éducation et d'eau potable.",
+    "actions": "Nos actions",
+    "newsletter": {
+      "title": "Restez informés",
+      "text": "Nos projets et nos actualités, de temps en temps. Jamais de publicité.",
+      "label": "Votre adresse e-mail",
+      "placeholder": "Votre e-mail",
+      "submit": "S'abonner",
+      "sending": "Envoi…",
+      "ok": "Merci ! Votre inscription est bien enregistrée.",
+      "invalid": "Vérifiez votre adresse e-mail.",
+      "error": "L'inscription n'a pas pu être enregistrée. Réessayez plus tard.",
+      "subject": "Inscription à la lettre d'information",
+      "message": "Merci de m'inscrire à la lettre d'information de Semeurs d'Espérance."
+    },
+    "actionLinks": {
+      "education": "Éducation",
+      "water": "Eau potable",
+      "advocacy": "Sensibilisation"
+    }
   },
   "notFound": {
     "title": "Page introuvable",

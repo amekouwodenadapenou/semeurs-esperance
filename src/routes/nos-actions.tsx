@@ -5,7 +5,6 @@ import { getActions } from '~/lib/content'
 import { PageHero } from '~/components/ui/Section'
 import { Value, withPlaceholders } from '~/components/ui/Placeholder'
 import { ButtonLink, HeartIcon } from '~/components/ui/Button'
-import { SupportBand } from '~/components/layout/SupportBand'
 import { Visual } from '~/components/ActionVisual'
 import { WaterIllustration } from '~/components/illustrations'
 
@@ -89,7 +88,6 @@ function ActionsPage() {
           ))}
         </ul>
       </section>
-      <SupportBand />
     </>
   )
 }

@@ -4,7 +4,6 @@ import { pageHead } from '~/lib/seo'
 import { getTeam } from '~/lib/content'
 import { PageHero, SectionHeader } from '~/components/ui/Section'
 import { Value, withPlaceholders } from '~/components/ui/Placeholder'
-import { SupportBand } from '~/components/layout/SupportBand'
 import { HopeIllustration } from '~/components/illustrations'
 
 export const Route = createFileRoute('/a-propos')({
@@ -129,7 +128,6 @@ function AboutPage() {
           </ul>
         </div>
       </section>
-      <div className="pt-20 sm:pt-28"><SupportBand /></div>
     </>
   )
 }

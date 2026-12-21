@@ -2,7 +2,6 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useT } from '~/i18n'
 import { pageHead } from '~/lib/seo'
 import { PageHero, SectionHeader } from '~/components/ui/Section'
-import { SupportBand } from '~/components/layout/SupportBand'
 import { CommunityIllustration } from '~/components/illustrations'
 
 export const Route = createFileRoute('/nos-valeurs')({
@@ -70,7 +69,6 @@ function ValuesPage() {
           <p className="mt-3 max-w-3xl text-lg text-fg-muted">{v.openness.text}</p>
         </div>
       </section>
-      <SupportBand />
     </>
   )
 }

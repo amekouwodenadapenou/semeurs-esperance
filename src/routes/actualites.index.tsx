@@ -6,7 +6,6 @@ import { nextGeneralAssembly, formatDateFr } from '~/lib/dates'
 import { PageHero } from '~/components/ui/Section'
 import { Value } from '~/components/ui/Placeholder'
 import { NewsCard } from '~/components/NewsCard'
-import { SupportBand } from '~/components/layout/SupportBand'
 import { CommunityIllustration } from '~/components/illustrations'
 
 export const Route = createFileRoute('/actualites/')({
@@ -50,7 +49,6 @@ function NewsPage() {
           </ul>
         )}
       </section>
-      <SupportBand />
     </>
   )
 }

@@ -118,9 +118,7 @@ function Hero() {
                 <li key={i} className="hero-strip-item profile" style={{ ['--d' as string]: `${120 + i * 110}ms` }}><Profile src={src} /></li>
               ))}
             </ul>
-
-            <p className="hero-badge hero-rise" style={{ ['--d' as string]: '0ms' }}>{h.badge}</p>
-            <h1 id="hero-titre" className="hero-title hero-rise" style={{ ['--d' as string]: '80ms' }}>
+            <h1 id="hero-titre" className="hero-title hero-rise" style={{ ['--d' as string]: '0ms' }}>
               <span className="text-primary">{h.title}</span><span className="text-flame-500">{h.titleAccent}</span>
             </h1>
             <p className="hero-subtitle hero-rise" style={{ ['--d' as string]: '160ms' }}>{h.subtitle}</p>

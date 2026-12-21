@@ -6,7 +6,6 @@ import { formatDateFr } from '~/lib/dates'
 import { Visual } from '~/components/ActionVisual'
 import { ArrowIcon } from '~/components/ui/Button'
 import { withPlaceholders } from '~/components/ui/Placeholder'
-import { SupportBand } from '~/components/layout/SupportBand'
 
 export const Route = createFileRoute('/actualites/$slug')({
   loader: async ({ params }) => {
@@ -47,7 +46,6 @@ function ArticlePage() {
           {item.body.split(/\n{2,}/).map((p, i) => <p key={i} className="whitespace-pre-line">{withPlaceholders(p)}</p>)}
         </div>
       </article>
-      <SupportBand />
     </>
   )
 }

@@ -31,6 +31,26 @@ export const submitContact = createServerFn({ method: 'POST' })
     return error ? { ok: false, error: 'server' } : { ok: true }
   })
 
+/**
+ * Inscription à la lettre d'information (pied de page) : enregistrée comme
+ * un message, pour apparaître dans l'administration avec les autres messages.
+ */
+export const submitNewsletter = createServerFn({ method: 'POST' })
+  .validator((d: { email: string; subject: string; message: string; website?: string }) => d)
+  .handler(async ({ data }): Promise<FormResult> => {
+    if (clean(data.website)) return { ok: true }
+    const email = clean(data.email, 200).toLowerCase()
+    if (!EMAIL.test(email)) return { ok: false, error: 'invalid', fields: ['email'] }
+    if (!supabase) return { ok: false, error: 'notConfigured' }
+    const { error } = await supabase.from('messages').insert({
+      name: email,
+      email,
+      subject: clean(data.subject, 200),
+      message: clean(data.message, 500),
+    })
+    return error ? { ok: false, error: 'server' } : { ok: true }
+  })
+
 export type ApplicationInput = {
   kind: 'benevole' | 'membre'
   category?: 'actif' | 'bienfaiteur' | ''

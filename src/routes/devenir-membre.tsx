@@ -6,7 +6,6 @@ import { submitApplication, type ApplicationInput } from '~/lib/forms'
 import { PageHero, SectionHeader } from '~/components/ui/Section'
 import { Value } from '~/components/ui/Placeholder'
 import { Alert, Field, Honeypot, Input, Select, Textarea, submitClasses } from '~/components/ui/Form'
-import { SupportBand } from '~/components/layout/SupportBand'
 import { AdvocacyIllustration } from '~/components/illustrations'
 
 export const Route = createFileRoute('/devenir-membre')({
@@ -59,7 +58,6 @@ function JoinPage() {
           <JoinForm />
         </div>
       </section>
-      <SupportBand />
     </>
   )
 }
