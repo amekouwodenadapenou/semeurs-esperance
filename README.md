@@ -1,7 +1,7 @@
 # Semeurs d'Espérance — site web
 
 Site vitrine multi-pages + espace administrateur privé.
-Stack : TanStack Start · React 19 · TypeScript · Tailwind CSS v4 · Supabase · Netlify.
+Stack : TanStack Start · React 19 · TypeScript · Tailwind CSS v4 · Supabase · Vercel (Netlify reste possible).
 
 **Mise en ligne : voir [DEPLOIEMENT.md](./DEPLOIEMENT.md).**
 

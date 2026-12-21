@@ -1,7 +1,7 @@
 # Mettre le site en ligne — guide pas à pas
 
 Durée : environ 1 heure, sans compétence technique particulière.
-Coût : 0 € avec les offres gratuites de GitHub, Supabase, Netlify et Resend.
+Coût : 0 € avec les offres gratuites de GitHub, Supabase, Vercel et Resend.
 
 Vous allez créer 4 comptes :
 
@@ -9,15 +9,15 @@ Vous allez créer 4 comptes :
 | --- | --- |
 | **GitHub** | conserve le code du site |
 | **Supabase** | base de données, connexion admin, photos, reçus |
-| **Netlify** | héberge le site et le met à jour automatiquement |
+| **Vercel** | héberge le site et le met à jour automatiquement à chaque envoi sur GitHub |
 | **Resend** | envoie les reçus par e-mail (facultatif au début) |
 
 ---
 
 ## Étape 1 — Mettre le code sur GitHub
 
-1. Créez un compte sur https://github.com, puis un dépôt **privé** nommé `semeurs-esperance`.
-2. Envoyez-y le dossier du projet (GitHub Desktop le fait en quelques clics, ou demandez-moi de le pousser).
+C'est fait : le code est dans le dépôt `amekouwodenadapenou/semeurs-esperance`, branche `main`.
+Chaque modification envoyée sur cette branche est mise en ligne automatiquement par Vercel (étape 3).
 
 ## Étape 2 — Créer la base Supabase
 
@@ -49,32 +49,33 @@ Vous allez créer 4 comptes :
 Répétez ces deux étapes pour chaque administrateur. Pour retirer un accès :
 `delete from public.admins where user_id = (select id from auth.users where email = '…');`
 
-## Étape 3 — Déployer sur Netlify
+## Étape 3 — Déployer sur Vercel
 
-1. Créez un compte sur https://netlify.com avec votre compte GitHub.
-2. **Add new project → Import an existing project → GitHub** → choisissez `semeurs-esperance`.
-   Les réglages de build sont lus automatiquement dans `netlify.toml`.
-3. Avant de lancer le déploiement, ouvrez **Environment variables** et ajoutez :
+1. Créez un compte sur https://vercel.com avec votre compte GitHub (**Continue with GitHub**).
+2. **Add New… → Project** → importez le dépôt `semeurs-esperance`.
+   Vercel reconnaît le projet (TanStack Start) : ne changez pas les réglages de build.
+3. Avant de cliquer **Deploy**, ouvrez **Environment Variables** et ajoutez :
 
    | Nom | Valeur |
    | --- | --- |
    | `VITE_SUPABASE_URL` | l'URL du projet Supabase |
    | `VITE_SUPABASE_ANON_KEY` | la clé anon / publishable |
-   | `SUPABASE_SERVICE_ROLE_KEY` | la clé service_role / secret (cochez « secret ») |
-   | `VITE_SITE_URL` | l'adresse du site, ex. `https://semeurs-esperance.netlify.app` |
+   | `SUPABASE_SERVICE_ROLE_KEY` | la clé service_role / secret (type **Sensitive**) |
+   | `VITE_SITE_URL` | l'adresse du site, ex. `https://semeurs-esperance.vercel.app` |
    | `RESEND_API_KEY` | voir étape 5 (facultatif au début) |
    | `RECEIPT_FROM_EMAIL` | voir étape 5 |
 
-4. Cliquez **Deploy**. Au bout de 2 à 3 minutes, le site est en ligne à une adresse du type `https://semeurs-esperance.netlify.app` (modifiable dans **Site configuration → Change site name**).
+4. Cliquez **Deploy**. Au bout de 1 à 2 minutes, le site est en ligne à une adresse du type `https://semeurs-esperance.vercel.app`.
 
-> Après toute modification d'une variable commençant par `VITE_`, relancez un déploiement (**Deploys → Trigger deploy**) : ces valeurs sont intégrées au site au moment du build.
+> Sans les variables Supabase, le site s'affiche quand même (textes par défaut), mais l'administration et les formulaires restent inactifs.
+> Après toute modification d'une variable commençant par `VITE_`, relancez un déploiement (**Deployments → … → Redeploy**) : ces valeurs sont intégrées au site au moment du build.
 
 ## Étape 4 — Relier Supabase à l'adresse du site
 
 Dans Supabase, **Authentication → URL Configuration** :
 
-- **Site URL** : l'adresse du site (ex. `https://semeurs-esperance.netlify.app`) ;
-- **Redirect URLs** : ajoutez `https://semeurs-esperance.netlify.app/admin/mot-de-passe`.
+- **Site URL** : l'adresse du site (ex. `https://semeurs-esperance.vercel.app`) ;
+- **Redirect URLs** : ajoutez `https://semeurs-esperance.vercel.app/admin/mot-de-passe`.
 
 C'est ce qui fait fonctionner le lien « Mot de passe oublié ».
 
@@ -84,7 +85,7 @@ Connectez-vous ensuite sur `https://…/admin`.
 
 Les reçus PDF sont **toujours** générés et téléchargeables dans l'administration. L'envoi par e-mail est un plus.
 
-1. Créez un compte sur https://resend.com → **API Keys → Create API key** → copiez-la dans `RESEND_API_KEY` sur Netlify.
+1. Créez un compte sur https://resend.com → **API Keys → Create API key** → copiez-la dans `RESEND_API_KEY` sur Vercel (**Settings → Environment Variables**).
 2. Pour écrire aux donateurs, Resend exige un **nom de domaine vérifié** (ex. `semeursesperance.org`) :
    **Domains → Add domain**, puis ajoutez chez votre registraire les enregistrements DNS indiqués.
 3. Renseignez `RECEIPT_FROM_EMAIL`, par exemple : `Semeurs d'Espérance <recus@semeursesperance.org>`.
@@ -93,8 +94,8 @@ Tant qu'aucun domaine n'est vérifié, Resend n'autorise que les envois vers l'a
 
 ## Étape 6 — Nom de domaine (quand vous l'aurez)
 
-1. Achetez le domaine (ex. chez OVH, Gandi, Namecheap ou directement dans Netlify).
-2. Netlify : **Domain management → Add a domain**, suivez les instructions DNS. Le certificat HTTPS est automatique.
+1. Achetez le domaine (ex. chez OVH, Gandi, Namecheap ou directement dans Vercel).
+2. Vercel : **Settings → Domains → Add**, suivez les instructions DNS. Le certificat HTTPS est automatique.
 3. Mettez à jour `VITE_SITE_URL` (puis redéployez) et les URL de l'étape 4.
 
 ## Étape 7 — Premiers réglages dans l'administration
