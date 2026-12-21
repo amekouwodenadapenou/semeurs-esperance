@@ -7,8 +7,6 @@
     "title": "Semer l'espérance,",
     "titleAccent": "relever les vies",
     "mission": "Nous semons l'espérance par des actions concrètes auprès des jeunes et des communautés défavorisées.",
-    "approachLabel": "Notre approche :",
-    "approach": "accompagner durablement plutôt que dépanner ponctuellement, et faire avec les personnes plutôt que pour elles.",
     "donate": "Faire un don",
     "join": "Nous rejoindre",
     "partner": "Entreprise, école ou fondation ? Devenez partenaire",
@@ -82,7 +80,7 @@
     "article": "Article"
   },
   "heroPhotos": {
-    "p1": "",
+    "p1": "/photos/hero-1.webp",
     "p2": "",
     "p3": "",
     "p4": "",

@@ -146,18 +146,6 @@
     position: absolute; right: -15%; bottom: -35%; width: 70%; aspect-ratio: 1;
     background: radial-gradient(circle, color-mix(in oklab, var(--color-flame-500) 16%, transparent) 0%, transparent 62%);
   }
-  .bd-branch { position: absolute; overflow: visible; }
-  .bd-branch.is-tl { left: -2%; top: -3%; width: clamp(14rem, 34vw, 31rem); }
-  .bd-branch.is-br { right: -2%; bottom: -3%; width: clamp(14rem, 34vw, 31rem); }
-  .bd-branch.is-bl { left: 4%; bottom: -1%; width: clamp(5.5rem, 10vw, 9.5rem); }
-  .bd-stem { fill: none; stroke: rgb(255 255 255 / 0.2); stroke-width: 2.4; stroke-linecap: round; }
-  .bd-leaf { fill: rgb(255 255 255 / 0.11); stroke: rgb(255 255 255 / 0.22); stroke-width: 0.9; }
-  .bd-leaf.is-accent { fill: color-mix(in oklab, var(--color-flame-500) 80%, transparent); stroke: none; }
-  .bd-vein { stroke: rgb(255 255 255 / 0.16); stroke-width: 0.8; }
-  .bd-sway { transform-box: view-box; transform-origin: 0 0; animation: bdSway 11s ease-in-out infinite alternate; }
-  .is-br .bd-sway { transform-origin: 100% 100%; }
-  .is-bl .bd-sway { transform-origin: 50% 100%; }
-  .bd-sway.is-slow { animation-duration: 14s; }
   .bd-seed {
     position: absolute; border-radius: 50% 50% 50% 0; rotate: 45deg;
     background: var(--color-flame-500); opacity: 0.7;
@@ -173,12 +161,6 @@
   .bd-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
   .bd-video ~ .bd-veil { background: color-mix(in oklab, var(--color-forest-850) 55%, transparent); }
   @media (prefers-reduced-motion: reduce) { .bd-video { display: none; } }
-  @media (max-width: 1023px) {
-    /* les rameaux restent dans les coins, loin du texte */
-    .bd-branch.is-tl { width: clamp(10rem, 44vw, 22rem); left: -6%; top: -4%; }
-    .bd-branch.is-br { width: clamp(10rem, 44vw, 22rem); right: -6%; bottom: -4%; }
-    .bd-branch.is-bl { display: none; }
-  }
 
   .hero-stage {
     flex: 1;
@@ -190,8 +172,6 @@
   .hero-copy { position: relative; z-index: 2; text-align: center; max-width: 44rem; margin-inline: auto; }
   .hero-title { font-size: clamp(2.3rem, min(calc((100vw - 2.5rem) / 7.6), 7.2svh), 3.9rem); line-height: 0.98; letter-spacing: 0.01em; font-weight: 400; text-shadow: 0 2px 30px rgb(0 0 0 / 0.35); }
   .hero-lead { font-size: clamp(1.02rem, min(4.6vw, 2.5svh), 1.35rem); line-height: 1.5; }
-  /* « Notre approche » : plus petite et en italique, pour laisser ressortir le titre et la phrase de mission */
-  .hero-approach { font-size: clamp(0.88rem, min(3.8vw, 2.05svh), 1.05rem); line-height: 1.55; max-width: 36rem; margin-inline: auto; }
   .hero-gap { margin-top: clamp(0.65rem, 2.6svh, 2rem); }
   .hero-btn { height: 3rem !important; padding-inline: 0.6rem !important; font-size: clamp(0.92rem, 4.2vw, 1rem) !important; flex: 1 1 0; max-width: 15rem; white-space: nowrap; }
   .hero-partner { font-size: clamp(0.95rem, min(4.1vw, 2.2svh), 1.15rem); }
@@ -329,8 +309,7 @@
   @media (min-width: 640px) {
     .hero-title { font-size: clamp(2.6rem, min(calc((100vw - 5rem) / 7.6), 8.2svh), 5.2rem); }
     .hero-lead { font-size: clamp(1.1rem, min(4.6vw, 2.7svh), 1.45rem); line-height: 1.5; }
-    .hero-approach { font-size: clamp(0.95rem, min(3.8vw, 2.1svh), 1.1rem); }
-    .hero-btn { height: 3.5rem !important; padding-inline: 2rem !important; font-size: 1.1rem !important; flex: none; max-width: none; }
+      .hero-btn { height: 3.5rem !important; padding-inline: 2rem !important; font-size: 1.1rem !important; flex: none; max-width: none; }
   }
   @media (min-width: 1024px) {
     /* la barre flottante remplace l'en-tête : le visuel occupe l'écran moins la barre */
@@ -352,11 +331,11 @@
     .hero-partner { display: none; }
   }
   @media (max-height: 560px) {
-    .hero-strip, .hero-approach, .hero-partner { display: none; }
+    .hero-strip, .hero-partner { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-rise, .hero-circle-in, .hero-strip-item, .home-ticker-track, .partner-arrow, .trust-badge::after, .bd-light, .bd-sway, .bd-seed { animation: none !important; }
+    .hero-rise, .hero-circle-in, .hero-strip-item, .home-ticker-track, .partner-arrow, .trust-badge::after, .bd-light, .bd-seed { animation: none !important; }
     .trust-check { animation: none !important; stroke-dashoffset: 0; }
   }
 }
@@ -369,6 +348,5 @@
 @keyframes trustDraw { to { stroke-dashoffset: 0; } }
 @keyframes trustHalo { 0% { opacity: 0.7; transform: scale(1); } 45%, 100% { opacity: 0; transform: scale(1.55); } }
 @keyframes bdBreathe { from { opacity: 0.75; } to { opacity: 1; } }
-@keyframes bdSway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
 @keyframes bdFloat { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(10px, -26px, 0); } }
 @keyframes heroTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
