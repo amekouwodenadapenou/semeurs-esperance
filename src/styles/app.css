@@ -18,6 +18,8 @@
   --color-forest-300: #8cc29b;
   --color-forest-500: #0e7a2a;
   --color-forest-700: #075b1b; /* Vert Espérance */
+  --color-forest-800: #064719; /* vert forêt profond (dégradé du visuel d'accueil) */
+  --color-forest-850: #053d15;
   --color-forest-900: #043d12;
 
   --color-flame-50: #fff3eb;
@@ -34,10 +36,6 @@
   --color-cream-deep: #e2ebe4; /* filets et bordures */
   --color-paper: #ffffff;
 
-  /* --- Scène du visuel d'accueil : terre de latérite --- */
-  --color-laterite: #8a3d1f; /* terre rouge du Togo */
-  --color-laterite-dark: #4d2414;
-  --color-laterite-deep: #2e140b;
 
   /* --- Typographie --- */
   /* Texte : Mona Sans (sans-serif nette) ; titres : Cormorant Garamond
@@ -126,86 +124,60 @@
     overflow: hidden;
     position: relative;
   }
+  /* --- Visuel d'accueil : vert profond, lumière douce, rameaux discrets --- */
   .hero-scene {
-    background:
-      radial-gradient(ellipse 55% 65% at 50% 45%, color-mix(in oklab, var(--color-forest-500) 55%, transparent) 0%, transparent 70%),
-      linear-gradient(160deg, var(--color-forest-700) 0%, var(--color-forest-900) 100%);
+    background: linear-gradient(165deg, var(--color-forest-700) 0%, var(--color-forest-800) 62%, var(--color-forest-850) 100%);
     color: var(--color-cream);
     isolation: isolate;
   }
   .hero-stage { z-index: 1; }
 
-  /* --- Scène animée : la main qui sème, la terre, l'horizon africain --- */
-  .scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-  .scene-cam { position: absolute; inset: -3%; animation: sceneCam 40s ease-in-out infinite alternate; will-change: transform; }
-  .scene-layer { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
-  .scene-far { animation: sceneDriftFar 40s ease-in-out infinite alternate; }
-  .scene-mid { animation: sceneDriftMid 40s ease-in-out infinite alternate; }
-  .scene-near { animation: sceneDriftNear 40s ease-in-out infinite alternate; }
-  .scene-rays { mix-blend-mode: screen; transform-origin: 66.25% 71%; animation: sceneRays 24s ease-in-out infinite alternate; }
-  .sw-rays { fill: var(--color-flame-300); opacity: 0.09; }
-  .sw-stop-sun-core { stop-color: var(--color-flame-300); }
-  .sw-stop-sun { stop-color: var(--color-flame-500); }
-  .sw-sun-glow { animation: sunBreathe 8s ease-in-out infinite alternate; transform-origin: 66% 71%; }
-  .sw-sun-disc { fill: var(--color-flame-300); }
-  .sw-hill-far { fill: color-mix(in oklab, var(--color-forest-700) 70%, var(--color-flame-500)); opacity: 0.55; }
-  .sw-silhouette-far { fill: color-mix(in oklab, var(--color-forest-900) 70%, var(--color-forest-700)); stroke: color-mix(in oklab, var(--color-forest-900) 70%, var(--color-forest-700)); }
-  .sw-ground { fill: var(--color-forest-900); }
-  .sw-silhouette { fill: color-mix(in oklab, var(--color-forest-900) 80%, black); stroke: color-mix(in oklab, var(--color-forest-900) 80%, black); }
-  .sw-silhouette path:not(.scene-stroke), .sw-silhouette ellipse, .sw-silhouette rect, .sw-silhouette-far path:not(.scene-stroke) { stroke: none; }
-  .sw-silhouette .scene-stroke, .sw-silhouette-far .scene-stroke { fill: none; }
-  .scene-window { fill: var(--color-flame-300); animation: sceneWindow 6s ease-in-out infinite alternate; }
-  .sw-stop-earth-horizon { stop-color: color-mix(in oklab, var(--color-forest-900) 70%, var(--color-laterite-dark)); }
-  .sw-stop-earth-far { stop-color: var(--color-laterite-dark); }
-  .sw-stop-earth-near { stop-color: var(--color-laterite); }
-  .sw-furrows line { stroke: var(--color-laterite-deep); stroke-width: 6; opacity: 0.5; }
-  .sprout { transform-box: fill-box; transform-origin: 50% 100%; animation: sproutGrow 9s ease-out infinite; }
-  .sprout-stem { fill: none; stroke: var(--color-forest-500); stroke-width: 2.5; stroke-linecap: round; }
-  .sprout-leaf { fill: var(--color-forest-500); }
-  .sprout-leaf:last-child { fill: color-mix(in oklab, var(--color-forest-500) 70%, var(--color-flame-300)); }
-
-  /* la main du logo, en grand, qui sème des graines dorées */
-  .sower {
-    --hw: clamp(13rem, min(28vw, 44svh), 30rem);
-    position: absolute; left: -1%; top: 7%;
-    width: var(--hw); aspect-ratio: 511 / 406;
-  }
-  .sower-art { position: absolute; inset: 0; transform-origin: 8% 55%; animation: sowerTilt 7s ease-in-out infinite alternate; }
-  .sower-hand, .sower-seeds {
-    position: absolute; inset: 0;
-    -webkit-mask: url(/brand/sower-hand.webp) center / 100% 100% no-repeat;
-    mask: url(/brand/sower-hand.webp) center / 100% 100% no-repeat;
-    background: var(--color-cream); opacity: 0.16;
-  }
-  .sower-seeds {
-    -webkit-mask-image: url(/brand/sower-seeds.webp); mask-image: url(/brand/sower-seeds.webp);
-    background: var(--color-flame-300); opacity: 0.55;
-  }
-  .sower-seed {
-    position: absolute; left: calc(88% + var(--ox, 0%)); top: 70%;
-    width: calc(0.7rem * var(--sz, 1)); height: calc(0.42rem * var(--sz, 1));
-    border-radius: 50%; background: var(--color-flame-500);
-    box-shadow: 0 0 8px color-mix(in oklab, var(--color-flame-300) 70%, transparent);
-    opacity: 0; animation-name: seedFall; animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.6); animation-iteration-count: infinite;
-  }
-
-  .scene-grain { position: absolute; inset: -50%; opacity: 0.07; mix-blend-mode: overlay; background-size: 180px 180px; animation: sceneGrain 1.2s steps(4) infinite; }
-  /* voile vert sombre : le texte reste lisible par-dessus l'animation */
-  .scene-veil {
+  .bd { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  /* lumière douce derrière le titre, comme un lever de jour */
+  .bd-light {
     position: absolute; inset: 0;
     background:
-      radial-gradient(ellipse 55% 50% at 50% 50%, color-mix(in oklab, var(--color-forest-900) 55%, transparent) 0%, transparent 75%),
-      linear-gradient(180deg,
-        color-mix(in oklab, var(--color-forest-900) 35%, transparent) 0%,
-        transparent 40%,
-        color-mix(in oklab, var(--color-forest-900) 15%, transparent) 75%,
-        color-mix(in oklab, var(--color-forest-900) 70%, transparent) 100%);
+      radial-gradient(ellipse 48% 42% at 50% 40%, rgb(255 255 255 / 0.09) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgb(255 255 255 / 0.05) 0%, transparent 70%);
+    animation: bdBreathe 10s ease-in-out infinite alternate;
   }
-  .scene-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  @media (prefers-reduced-motion: reduce) { .scene-video { display: none; } }
+  /* une touche de chaleur orange, très diffuse, en bas à droite */
+  .bd-warm {
+    position: absolute; right: -15%; bottom: -35%; width: 70%; aspect-ratio: 1;
+    background: radial-gradient(circle, color-mix(in oklab, var(--color-flame-500) 16%, transparent) 0%, transparent 62%);
+  }
+  .bd-branch { position: absolute; overflow: visible; }
+  .bd-branch.is-tl { left: -2%; top: -3%; width: clamp(13rem, 30vw, 27rem); }
+  .bd-branch.is-br { right: -2%; bottom: -3%; width: clamp(13rem, 30vw, 27rem); }
+  .bd-branch.is-bl { left: 4%; bottom: -1%; width: clamp(5rem, 9vw, 8.5rem); opacity: 0.8; }
+  .bd-stem { fill: none; stroke: rgb(255 255 255 / 0.1); stroke-width: 2; stroke-linecap: round; }
+  .bd-leaf { fill: rgb(255 255 255 / 0.055); stroke: rgb(255 255 255 / 0.11); stroke-width: 0.8; }
+  .bd-leaf.is-accent { fill: color-mix(in oklab, var(--color-flame-500) 55%, transparent); stroke: none; }
+  .bd-vein { stroke: rgb(255 255 255 / 0.08); stroke-width: 0.8; }
+  .bd-sway { transform-box: view-box; transform-origin: 0 0; animation: bdSway 11s ease-in-out infinite alternate; }
+  .is-br .bd-sway { transform-origin: 100% 100%; }
+  .is-bl .bd-sway { transform-origin: 50% 100%; }
+  .bd-sway.is-slow { animation-duration: 14s; }
+  .bd-seed {
+    position: absolute; border-radius: 50% 50% 50% 0; rotate: 45deg;
+    background: var(--color-flame-500); opacity: 0.7;
+    box-shadow: 0 0 12px color-mix(in oklab, var(--color-flame-500) 60%, transparent);
+    animation: bdFloat 15s ease-in-out infinite alternate;
+  }
+  .bd-grain { position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: overlay; background-size: 180px 180px; }
+  /* voile : garantit le contraste du texte blanc, surtout au-dessus d'une vidéo */
+  .bd-veil {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 55% 50% at 50% 48%, color-mix(in oklab, var(--color-forest-850) 30%, transparent) 0%, transparent 75%);
+  }
+  .bd-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
+  .bd-video ~ .bd-veil { background: color-mix(in oklab, var(--color-forest-850) 55%, transparent); }
+  @media (prefers-reduced-motion: reduce) { .bd-video { display: none; } }
   @media (max-width: 1023px) {
-    .sower { --hw: clamp(9rem, 44vw, 20rem); left: -8%; top: 4%; }
-    .sower-hand { opacity: 0.12; }
+    /* les rameaux restent dans les coins, loin du texte */
+    .bd-branch.is-tl { width: clamp(9rem, 38vw, 17rem); left: -8%; top: -6%; opacity: 0.8; }
+    .bd-branch.is-br { width: clamp(9rem, 38vw, 17rem); right: -8%; bottom: -6%; opacity: 0.8; }
+    .bd-branch.is-bl { display: none; }
   }
 
   .hero-stage {
@@ -384,8 +356,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-rise, .hero-circle-in, .hero-strip-item, .home-ticker-track, .partner-arrow, .trust-badge::after, .scene-cam, .scene-layer, .scene-window, .scene-grain, .sw-sun-glow, .sower-art, .sower-seed, .sprout { animation: none !important; }
-    .sower-seed { display: none; }
+    .hero-rise, .hero-circle-in, .hero-strip-item, .home-ticker-track, .partner-arrow, .trust-badge::after, .bd-light, .bd-sway, .bd-seed { animation: none !important; }
     .trust-check { animation: none !important; stroke-dashoffset: 0; }
   }
 }
@@ -397,15 +368,7 @@
 @keyframes partnerNudge { 0%, 70%, 100% { translate: 0 0; } 78% { translate: 4px 0; } 86% { translate: 0 0; } 92% { translate: 3px 0; } }
 @keyframes trustDraw { to { stroke-dashoffset: 0; } }
 @keyframes trustHalo { 0% { opacity: 0.7; transform: scale(1); } 45%, 100% { opacity: 0; transform: scale(1.55); } }
-@keyframes sceneCam { from { transform: scale(1.07) translate3d(-0.8%, 0.4%, 0); } to { transform: scale(1.01) translate3d(0.8%, -0.3%, 0); } }
-@keyframes sunBreathe { from { opacity: 0.85; } to { opacity: 1; } }
-@keyframes sowerTilt { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
-@keyframes seedFall { 0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); } 8% { opacity: 1; } 80% { opacity: 0.9; } 100% { opacity: 0; transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)); } }
-@keyframes sproutGrow { 0%, 12% { transform: scale(0); opacity: 0; } 40% { transform: scale(1); opacity: 1; } 85% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.02); opacity: 0; } }
-@keyframes sceneDriftFar { from { transform: translate3d(0.4%, 0, 0); } to { transform: translate3d(-0.4%, 0, 0); } }
-@keyframes sceneDriftMid { from { transform: translate3d(1%, 0, 0); } to { transform: translate3d(-1%, 0, 0); } }
-@keyframes sceneDriftNear { from { transform: translate3d(1.6%, 0, 0); } to { transform: translate3d(-1.6%, 0, 0); } }
-@keyframes sceneRays { from { transform: rotate(-2.5deg); opacity: 0.4; } to { transform: rotate(2.5deg); opacity: 0.7; } }
-@keyframes sceneWindow { from { opacity: 0.65; } to { opacity: 1; } }
-@keyframes sceneGrain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } 100% { transform: translate(0, 0); } }
+@keyframes bdBreathe { from { opacity: 0.75; } to { opacity: 1; } }
+@keyframes bdSway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@keyframes bdFloat { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(10px, -26px, 0); } }
 @keyframes heroTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }

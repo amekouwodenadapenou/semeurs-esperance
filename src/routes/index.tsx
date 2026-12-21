@@ -1,4 +1,4 @@
-import { SowerScene } from '~/components/illustrations/SowerScene'
+import { HeroBackdrop } from '~/components/illustrations/HeroBackdrop'
 import { rnd } from '~/components/illustrations'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useT } from '~/i18n'
@@ -96,7 +96,7 @@ function Hero() {
   const photos = Object.values(t.home.heroPhotos) as string[]
   return (
     <section className="hero hero-scene" aria-labelledby="hero-titre">
-      <SowerScene videoUrl={t.home.heroVideo.url || undefined} />
+      <HeroBackdrop videoUrl={t.home.heroVideo.url || undefined} />
       <div className="hero-stage">
         <ul className="hero-circles" aria-label={h.photosLabel}>
           {PROFILES.map((c, i) => (
