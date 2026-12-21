@@ -127,7 +127,7 @@ export async function buildReceiptPdf(payment: Payment, overrides: Record<string
   draw(issued, width - M - sans.widthOfTextAtSize(issued, 9), height - 97, 9, sans, brand.inkSoft)
 
   y = Math.min(y, height - 128) - 6
-  page.drawLine({ start: { x: M, y }, end: { x: width - M, y }, thickness: 1.5, color: color(brand.gold) })
+  page.drawLine({ start: { x: M, y }, end: { x: width - M, y }, thickness: 1.5, color: color(brand.flame) })
   y -= 34
 
   // Corps
@@ -146,7 +146,7 @@ export async function buildReceiptPdf(payment: Payment, overrides: Record<string
 
   // Encadré du montant
   const boxH = 58
-  page.drawRectangle({ x: M, y: y - boxH + 16, width: width - 2 * M, height: boxH, color: color(brand.cream), borderColor: color(brand.seed), borderWidth: 0.8 })
+  page.drawRectangle({ x: M, y: y - boxH + 16, width: width - 2 * M, height: boxH, color: color(brand.cream), borderColor: color(brand.forest), borderWidth: 0.8 })
   draw(r.amount, M + 14, y - 17, 9.5, sansBold, brand.inkSoft)
   draw(money(Number(payment.amount), payment.currency), M + labelW, y - 21, 22, sansBold, brand.forestDark)
   y -= boxH + 14
@@ -170,7 +170,7 @@ export async function buildReceiptPdf(payment: Payment, overrides: Record<string
   const foot = `${t.common.org.name} — ${r.footer}`
   for (const [i, l] of wrap(pdfSafe(foot), sans, 7.5, width - 2 * M).entries())
     draw(l, (width - sans.widthOfTextAtSize(l, 7.5)) / 2, 48 - i * 10, 7.5, sans, brand.inkSoft)
-  page.drawRectangle({ x: 0, y: 0, width, height: 6, color: color(brand.gold) })
+  page.drawRectangle({ x: 0, y: 0, width, height: 6, color: color(brand.flame) })
 
   return pdf.save()
 }

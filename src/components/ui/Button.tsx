@@ -6,7 +6,7 @@ const base =
   'inline-flex items-center justify-center gap-2 rounded-[var(--radius-pill)] font-semibold transition-colors duration-150 whitespace-nowrap'
 const sizes = { md: 'h-11 px-5 text-[0.95rem]', lg: 'h-13 px-7 text-base' }
 const variants: Record<Variant, string> = {
-  donate: 'bg-accent text-white hover:bg-flame-700 shadow-[var(--shadow-card)]',
+  donate: 'bg-accent text-fg font-bold hover:bg-flame-600 shadow-[var(--shadow-card)]',
   primary: 'bg-primary text-white hover:bg-forest-900',
   outline: 'border-2 border-fg/15 text-fg hover:border-primary hover:text-primary bg-surface',
   ghost: 'text-fg hover:text-primary',

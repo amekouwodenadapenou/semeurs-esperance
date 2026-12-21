@@ -255,7 +255,7 @@ function FieldInput({ field: f, value, onChange, disabled }: { field: FieldDef; 
   }
   return (
     <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold">{f.label}{f.required && <span className="text-accent"> *</span>}</label>
+      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold">{f.label}{f.required && <span className="text-flame-700"> *</span>}</label>
       {control}
       {f.help && <p className="mt-1 text-xs text-fg-muted">{f.help}</p>}
     </div>

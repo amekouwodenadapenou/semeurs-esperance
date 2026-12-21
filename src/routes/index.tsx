@@ -116,11 +116,11 @@ function Hero() {
 
           <h1 id="hero-titre" className="hero-title hero-rise !text-white" style={{ ['--d' as string]: '0ms' }}>
             {h.title}{' '}
-            <em className="block font-light italic text-gold-300">{h.titleAccent}</em>
+            <em className="block font-light italic text-flame-300">{h.titleAccent}</em>
           </h1>
           <p className="hero-lead hero-gap hero-rise font-medium text-white" style={{ ['--d' as string]: '150ms' }}>{h.mission}</p>
           <p className="hero-approach hero-rise mt-3 italic text-cream/75" style={{ ['--d' as string]: '250ms' }}>
-            <span className="font-medium not-italic text-gold-300">{h.approachLabel}</span> {h.approach}
+            <span className="font-medium not-italic text-flame-300">{h.approachLabel}</span> {h.approach}
           </p>
           <div className="hero-gap hero-rise flex justify-center gap-2.5 sm:gap-3" style={{ ['--d' as string]: '350ms' }}>
             <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="hero-btn"><HeartIcon /> {h.donate}</ButtonLink>
@@ -177,7 +177,7 @@ function Intro() {
 
 function Actions({ items }: { items: ActionItem[] }) {
   const a = useT().home.actions
-  const chip = { education: 'bg-flame-50 text-flame-700', water: 'bg-aqua-50 text-aqua-700', advocacy: 'bg-forest-50 text-forest-700' }
+  const chip = { education: 'bg-flame-50 text-flame-700', water: 'bg-forest-50 text-forest-700', advocacy: 'bg-forest-50 text-forest-700' }
   return (
     <section aria-labelledby="actions-titre" className="container-page section">
       <SectionHeader id="actions-titre" eyebrow={a.eyebrow} title={a.title} text={a.text} />
@@ -206,14 +206,14 @@ function ValueIcon({ name }: { name: 'faith' | 'hope' | 'charity' }) {
   if (name === 'faith')
     return (
       <svg {...common}>
-        <circle cx="24" cy="24" r="24" fill="var(--color-gold-300)" />
+        <circle cx="24" cy="24" r="24" fill="var(--color-flame-300)" />
         <path d="M24 10v28M16 19h16" stroke="var(--color-ink)" strokeWidth="3.5" strokeLinecap="round" />
       </svg>
     )
   if (name === 'hope')
     return (
       <svg {...common}>
-        <circle cx="24" cy="24" r="24" fill="var(--color-aqua-100)" />
+        <circle cx="24" cy="24" r="24" fill="var(--color-forest-100)" />
         <path d="M12 31h24" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" />
         <path d="M17 31a7 7 0 0 1 14 0" fill="var(--color-flame-500)" />
         <path d="M24 13v5M14 18l3 3M34 18l-3 3" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" />
@@ -237,12 +237,12 @@ function Values() {
     { k: 'charity', d: v.charity },
   ] as const
   return (
-    <section aria-labelledby="valeurs-titre" className="bg-aqua-50">
+    <section aria-labelledby="valeurs-titre" className="bg-forest-50">
       <div className="container-page section">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
           <SectionHeader id="valeurs-titre" eyebrow={v.eyebrow} title={v.title} text={v.text} />
-          <div className="rounded-[var(--radius-card)] bg-ink p-8 text-cream lg:justify-self-end">
-            <p className="text-lg font-bold uppercase tracking-[0.1em] text-gold-300 sm:text-xl">{v.motto}</p>
+          <div className="rounded-[var(--radius-card)] bg-forest-900 p-8 text-cream lg:justify-self-end">
+            <p className="text-lg font-bold uppercase tracking-[0.1em] text-flame-300 sm:text-xl">{v.motto}</p>
             <p className="mt-2 font-display text-3xl text-white sm:text-4xl">{t.common.org.motto}</p>
           </div>
         </div>
@@ -258,7 +258,7 @@ function Values() {
         <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <ul className="flex flex-wrap gap-2" aria-label={t.values.statutes.title}>
             {statutes.map((s) => (
-              <li key={s} className="rounded-full border border-aqua-300 bg-surface px-4 py-1.5 text-sm font-medium text-aqua-700">{s}</li>
+              <li key={s} className="rounded-full border border-forest-300 bg-surface px-4 py-1.5 text-sm font-medium text-forest-700">{s}</li>
             ))}
           </ul>
           <Link to="/nos-valeurs" className="inline-flex shrink-0 items-center gap-2 font-semibold text-primary hover:underline">
@@ -276,15 +276,15 @@ function Engage() {
     <section aria-labelledby="engagement-titre" className="container-page section">
       <SectionHeader id="engagement-titre" eyebrow={e.eyebrow} title={e.title} />
       <div className="mt-8 sm:mt-10 grid gap-6 lg:grid-cols-[1.3fr_1fr_1fr]">
-        <article className="relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-flame-600 p-8 text-white sm:p-10">
+        <article className="relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-flame-700 p-8 text-white sm:p-10">
           <svg viewBox="0 0 200 200" className="pointer-events-none absolute -bottom-28 -right-20 size-64 opacity-20" aria-hidden="true">
             {Array.from({ length: 14 }).map((_, i) => {
               const a = Math.PI + (i / 13) * Math.PI
-              return <line key={i} x1={rnd(100 + 46 * Math.cos(a))} y1={rnd(100 + 46 * Math.sin(a))} x2={rnd(100 + 96 * Math.cos(a))} y2={rnd(100 + 96 * Math.sin(a))} stroke="var(--color-gold-300)" strokeWidth="4" strokeLinecap="round" />
+              return <line key={i} x1={rnd(100 + 46 * Math.cos(a))} y1={rnd(100 + 46 * Math.sin(a))} x2={rnd(100 + 96 * Math.cos(a))} y2={rnd(100 + 96 * Math.sin(a))} stroke="var(--color-flame-300)" strokeWidth="4" strokeLinecap="round" />
             })}
-            <circle cx="100" cy="100" r="38" fill="var(--color-gold-300)" />
+            <circle cx="100" cy="100" r="38" fill="var(--color-flame-300)" />
           </svg>
-          <HeartIcon className="size-9 text-gold-300" />
+          <HeartIcon className="size-9 text-flame-300" />
           <h3 className="mt-6 text-3xl !text-white">{e.donate.title}</h3>
           <p className="relative mt-3 flex-1 text-white/90">{e.donate.text}</p>
           <ButtonLink to="/faire-un-don" variant="light" size="lg" className="relative mt-8 w-fit">{e.donate.cta} <ArrowIcon /></ButtonLink>
@@ -292,7 +292,7 @@ function Engage() {
         <article className="card flex flex-col p-8">
           <h3 className="text-2xl">{e.volunteer.title}</h3>
           <p className="mt-3 flex-1 text-fg-muted">{e.volunteer.text}</p>
-          <ButtonLink to="/devenir-membre" variant="primary" className="mt-8 w-fit">{e.volunteer.cta} <ArrowIcon /></ButtonLink>
+          <ButtonLink to="/devenir-membre" variant="donate" className="mt-8 w-fit">{e.volunteer.cta} <ArrowIcon /></ButtonLink>
         </article>
         <article className="card flex flex-col p-8">
           <h3 className="text-2xl">{e.partner.title}</h3>

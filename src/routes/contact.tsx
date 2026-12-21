@@ -47,7 +47,7 @@ function ContactPage() {
               </div>
             </dl>
           </div>
-          <div className="rounded-[var(--radius-card)] bg-flame-600 p-8 text-white">
+          <div className="rounded-[var(--radius-card)] bg-flame-700 p-8 text-white">
             <p className="font-display text-2xl">{t.common.cta.title}</p>
             <ButtonLink to="/faire-un-don" variant="light" className="mt-6"><HeartIcon /> {t.common.cta.donate}</ButtonLink>
           </div>
@@ -57,7 +57,7 @@ function ContactPage() {
       <section id="partenariat" aria-labelledby="partenariat-titre" className="scroll-mt-20 bg-forest-700 text-white">
         <div className="container-page section grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <p className="eyebrow !text-gold-300">{c.partnership.eyebrow}</p>
+            <p className="eyebrow !text-flame-300">{c.partnership.eyebrow}</p>
             <h2 id="partenariat-titre" className="mt-3 text-4xl !text-white sm:text-5xl">{c.partnership.title}</h2>
             <p className="mt-5 text-lg text-white/85">{c.partnership.text}</p>
             <Link to="/contact" search={{ sujet: 'Partenariat' }} hash="formulaire" className="mt-8 inline-flex h-13 items-center rounded-full bg-surface px-7 font-semibold text-fg hover:bg-cream">{c.partnership.cta}</Link>
@@ -65,7 +65,7 @@ function ContactPage() {
           <ul className="space-y-3">
             {c.partnership.items.map((it) => (
               <li key={it} className="flex items-start gap-3 rounded-2xl bg-white/8 p-5 ring-1 ring-white/15">
-                <span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-gold-500" aria-hidden="true" />
+                <span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-flame-500" aria-hidden="true" />
                 <span>{it}</span>
               </li>
             ))}

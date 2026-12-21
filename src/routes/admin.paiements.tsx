@@ -82,7 +82,7 @@ function Page() {
 
   return (
     <>
-      {note && <div className="mb-4 rounded-lg bg-aqua-50 px-4 py-3 text-sm font-medium text-aqua-700" role="status">{note}</div>}
+      {note && <div className="mb-4 rounded-lg bg-forest-50 px-4 py-3 text-sm font-medium text-forest-700" role="status">{note}</div>}
       <CrudManager
         table="payments" title={p.title} lead={p.lead} createLabel={p.new}
         orderBy={{ column: 'receipt_number', ascending: false }}

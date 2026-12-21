@@ -17,7 +17,7 @@ export const Route = createFileRoute('/nos-actions')({
 
 const tone = {
   education: 'bg-flame-50 text-flame-700',
-  water: 'bg-aqua-50 text-aqua-700',
+  water: 'bg-forest-50 text-forest-700',
   advocacy: 'bg-forest-50 text-forest-700',
 } as const
 
@@ -66,7 +66,7 @@ function ActionsPage() {
                 <p className="mt-2 text-fg-muted">{a.sdg.odd4Text}</p>
               </div>
               <div className="card p-7">
-                <p className="font-display text-xl text-aqua-700">{a.sdg.odd6}</p>
+                <p className="font-display text-xl text-forest-700">{a.sdg.odd6}</p>
                 <p className="mt-2 text-fg-muted">{a.sdg.odd6Text}</p>
               </div>
             </div>

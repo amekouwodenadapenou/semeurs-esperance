@@ -32,12 +32,12 @@ export function PageTitle({ title, lead, actions }: { title: string; lead?: stri
 }
 
 export function Badge({ children, tone = 'neutral' }: { children: ReactNode; tone?: 'neutral' | 'green' | 'orange' | 'aqua' }) {
-  const t = { neutral: 'bg-muted text-fg-muted', green: 'bg-forest-50 text-forest-700', orange: 'bg-flame-50 text-flame-700', aqua: 'bg-aqua-50 text-aqua-700' }
+  const t = { neutral: 'bg-muted text-fg-muted', green: 'bg-forest-50 text-forest-700', orange: 'bg-flame-50 text-flame-700', aqua: 'bg-forest-50 text-forest-700' }
   return <span className={`inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold ${t[tone]}`}>{children}</span>
 }
 
 export function Notice({ tone = 'info', children }: { tone?: 'info' | 'error' | 'success'; children: ReactNode }) {
-  const t = { info: 'bg-aqua-50 text-aqua-700', error: 'bg-flame-50 text-flame-700', success: 'bg-forest-50 text-forest-900' }
+  const t = { info: 'bg-forest-50 text-forest-700', error: 'bg-flame-50 text-flame-700', success: 'bg-forest-50 text-forest-900' }
   return <div role={tone === 'error' ? 'alert' : 'status'} className={`rounded-lg px-4 py-3 text-sm font-medium ${t[tone]}`}>{children}</div>
 }
 

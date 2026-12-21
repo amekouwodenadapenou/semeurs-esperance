@@ -10,7 +10,7 @@ export function Field({ label, htmlFor, required, optionalLabel, error, help, ch
     <div>
       <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-fg">
         {label}
-        {required ? <span className="text-accent" aria-hidden="true"> *</span> : optionalLabel ? <span className="font-normal text-fg-muted"> ({optionalLabel})</span> : null}
+        {required ? <span className="text-flame-700" aria-hidden="true"> *</span> : optionalLabel ? <span className="font-normal text-fg-muted"> ({optionalLabel})</span> : null}
       </label>
       {children}
       {help && !error && <p className="mt-1.5 text-sm text-fg-muted">{help}</p>}

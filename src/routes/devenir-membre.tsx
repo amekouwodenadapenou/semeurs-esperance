@@ -24,7 +24,7 @@ function JoinPage() {
 
       <section className="container-page section grid gap-6 md:grid-cols-2">
         {[j.ways.volunteer, j.ways.member].map((w, i) => (
-          <article key={w.title} className={`rounded-[var(--radius-card)] p-8 sm:p-10 ${i === 0 ? 'bg-aqua-50' : 'bg-forest-50'}`}>
+          <article key={w.title} className={`rounded-[var(--radius-card)] p-8 sm:p-10 ${i === 0 ? 'bg-forest-50' : 'bg-forest-50'}`}>
             <h2 className="text-3xl">{w.title}</h2>
             <p className="mt-3 text-lg text-fg-muted">{w.text}</p>
           </article>

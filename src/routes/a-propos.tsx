@@ -48,10 +48,10 @@ function AboutPage() {
         </div>
         <div>
           <h3 className="text-2xl">{a.timeline.title}</h3>
-          <ol className="mt-8 space-y-0 border-l-2 border-gold-300 pl-8">
+          <ol className="mt-8 space-y-0 border-l-2 border-flame-300 pl-8">
             {a.timeline.items.map((it) => (
               <li key={it.date} className="relative pb-10 last:pb-0">
-                <span className="absolute -left-[2.6rem] top-1 size-5 rounded-full border-4 border-bg bg-gold-500" aria-hidden="true" />
+                <span className="absolute -left-[2.6rem] top-1 size-5 rounded-full border-4 border-bg bg-flame-500" aria-hidden="true" />
                 <p className="text-sm font-semibold uppercase tracking-wider text-primary">{it.date}</p>
                 <p className="mt-1 font-display text-xl">{it.title}</p>
                 <p className="mt-1 text-fg-muted">{it.text}</p>
@@ -62,12 +62,12 @@ function AboutPage() {
       </section>
 
       {/* Vision */}
-      <section className="bg-ink text-cream">
+      <section className="bg-forest-900 text-cream">
         <div className="container-page section grid gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
-            <p className="eyebrow !text-gold-300">{a.vision.eyebrow}</p>
+            <p className="eyebrow !text-flame-300">{a.vision.eyebrow}</p>
             <h2 className="mt-3 text-4xl !text-white sm:text-5xl">{a.vision.title}</h2>
-            <blockquote className="mt-8 border-l-4 border-gold-500 pl-6">
+            <blockquote className="mt-8 border-l-4 border-flame-500 pl-6">
               <p className="font-display text-2xl text-white sm:text-3xl">{a.vision.quote}</p>
               <footer className="mt-3 text-cream/70">— {a.vision.ref}</footer>
             </blockquote>
@@ -92,12 +92,12 @@ function AboutPage() {
             ))}
           </dl>
         </div>
-        <div className="rounded-[var(--radius-card)] bg-aqua-50 p-8 sm:p-10">
+        <div className="rounded-[var(--radius-card)] bg-forest-50 p-8 sm:p-10">
           <h2 className="text-3xl">{a.figures.title}</h2>
           <ul className="mt-6 space-y-6">
             {a.figures.items.map((f, i) => (
               <li key={i}>
-                <p className="font-display text-3xl text-aqua-700">{withPlaceholders(f.value)}</p>
+                <p className="font-display text-3xl text-forest-700">{withPlaceholders(f.value)}</p>
                 <p className="mt-1 text-fg-muted">{withPlaceholders(f.label)}</p>
               </li>
             ))}

@@ -9,36 +9,30 @@
    n'est écrite en dur dans les composants.
    ========================================================================== */
 @theme {
-  /* --- Couleurs de marque (cahier des charges) --- */
-  --color-forest-50: #eef7ee;
-  --color-forest-100: #d5ecd5;
-  --color-forest-500: #228b22; /* vert profond */
-  --color-forest-700: #1a6b1a; /* texte / boutons (contraste AA) */
-  --color-forest-900: #0f3d10;
+  /* --- Palette officielle de Semeurs d'Espérance ---
+     Vert Espérance #075B1B (identité), Orange vif #FE6301 (actions),
+     blanc #FFFFFF (fonds), noir doux #222222 (textes).
+     Les nuances claires et foncées sont dérivées de ces deux couleurs. */
+  --color-forest-50: #eef6f0;
+  --color-forest-100: #d4e9da;
+  --color-forest-300: #8cc29b;
+  --color-forest-500: #0e7a2a;
+  --color-forest-700: #075b1b; /* Vert Espérance */
+  --color-forest-900: #043d12;
 
-  --color-flame-50: #fff1ea;
-  --color-flame-100: #ffdcc8;
-  --color-flame-500: #f45500; /* orange */
-  --color-flame-600: #c44400; /* boutons avec texte blanc (contraste AA) */
-  --color-flame-700: #9e3700;
+  --color-flame-50: #fff3eb;
+  --color-flame-100: #ffe0cc;
+  --color-flame-300: #ffb98a; /* orange clair, lisible sur fond vert */
+  --color-flame-500: #fe6301; /* Orange vif */
+  --color-flame-600: #e55700; /* survol des boutons */
+  --color-flame-700: #b84000; /* texte orange sur blanc (contraste AA) */
 
-  --color-gold-300: #ead690;
-  --color-gold-500: #d4af37; /* or */
-
-  /* --- Couleurs du logo --- */
-  --color-ink: #1e292b; /* anthracite */
-  --color-ink-soft: #44524f;
-  --color-seed: #c9a04f; /* or du logo */
-  --color-cream: #f0efeb; /* fond crème */
-  --color-cream-deep: #e6e3da;
-  --color-paper: #fbfaf7;
-
-  /* --- Tons aquatiques --- */
-  --color-aqua-50: #ecf7f7;
-  --color-aqua-100: #cdeceb;
-  --color-aqua-300: #7cc8c6;
-  --color-aqua-500: #1f8a8a;
-  --color-aqua-700: #12605f;
+  /* --- Neutres --- */
+  --color-ink: #222222; /* noir doux */
+  --color-ink-soft: #555555;
+  --color-cream: #f4f8f5; /* fond secondaire, très légèrement vert */
+  --color-cream-deep: #e2ebe4; /* filets et bordures */
+  --color-paper: #ffffff;
 
   /* --- Scène du visuel d'accueil : terre de latérite --- */
   --color-laterite: #8a3d1f; /* terre rouge du Togo */
@@ -55,19 +49,19 @@
   --header-h: calc(4.5rem + 1px);
   --radius-card: 1.5rem;
   --radius-pill: 999px;
-  --shadow-card: 0 1px 2px rgb(30 41 43 / 0.04), 0 8px 24px -12px rgb(30 41 43 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(30 41 43 / 0.05), 0 18px 40px -16px rgb(30 41 43 / 0.22);
+  --shadow-card: 0 1px 2px rgb(34 34 34 / 0.04), 0 8px 24px -12px rgb(34 34 34 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(34 34 34 / 0.05), 0 18px 40px -16px rgb(34 34 34 / 0.22);
 }
 
 /* Rôles sémantiques : les composants utilisent ces noms, pas les teintes. */
 @theme inline {
   --color-bg: var(--color-paper);
-  --color-surface: #ffffff;
+  --color-surface: var(--color-paper);
   --color-muted: var(--color-cream);
   --color-fg: var(--color-ink);
   --color-fg-muted: var(--color-ink-soft);
   --color-primary: var(--color-forest-700);
-  --color-accent: var(--color-flame-600);
+  --color-accent: var(--color-flame-500);
   --color-line: var(--color-cream-deep);
 }
 
@@ -83,7 +77,7 @@
     line-height: 1.65;
   }
   h1, h2, h3, h4 {
-    @apply font-display text-fg;
+    @apply font-display text-primary;
     font-weight: 500;
     letter-spacing: 0.005em;
     line-height: 1.08;
@@ -93,7 +87,7 @@
   h3, h4 { font-weight: 600; }
   p { text-wrap: pretty; }
   :focus-visible {
-    outline: 3px solid var(--color-gold-500);
+    outline: 3px solid var(--color-flame-500);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -149,18 +143,18 @@
   .scene-mid { animation: sceneDriftMid 40s ease-in-out infinite alternate; }
   .scene-near { animation: sceneDriftNear 40s ease-in-out infinite alternate; }
   .scene-rays { mix-blend-mode: screen; transform-origin: 66.25% 71%; animation: sceneRays 24s ease-in-out infinite alternate; }
-  .sw-rays { fill: var(--color-gold-300); opacity: 0.09; }
-  .sw-stop-sun-core { stop-color: var(--color-gold-300); }
-  .sw-stop-sun { stop-color: var(--color-gold-500); }
+  .sw-rays { fill: var(--color-flame-300); opacity: 0.09; }
+  .sw-stop-sun-core { stop-color: var(--color-flame-300); }
+  .sw-stop-sun { stop-color: var(--color-flame-500); }
   .sw-sun-glow { animation: sunBreathe 8s ease-in-out infinite alternate; transform-origin: 66% 71%; }
-  .sw-sun-disc { fill: var(--color-gold-300); }
-  .sw-hill-far { fill: color-mix(in oklab, var(--color-forest-700) 70%, var(--color-gold-500)); opacity: 0.55; }
+  .sw-sun-disc { fill: var(--color-flame-300); }
+  .sw-hill-far { fill: color-mix(in oklab, var(--color-forest-700) 70%, var(--color-flame-500)); opacity: 0.55; }
   .sw-silhouette-far { fill: color-mix(in oklab, var(--color-forest-900) 70%, var(--color-forest-700)); stroke: color-mix(in oklab, var(--color-forest-900) 70%, var(--color-forest-700)); }
   .sw-ground { fill: var(--color-forest-900); }
   .sw-silhouette { fill: color-mix(in oklab, var(--color-forest-900) 80%, black); stroke: color-mix(in oklab, var(--color-forest-900) 80%, black); }
   .sw-silhouette path:not(.scene-stroke), .sw-silhouette ellipse, .sw-silhouette rect, .sw-silhouette-far path:not(.scene-stroke) { stroke: none; }
   .sw-silhouette .scene-stroke, .sw-silhouette-far .scene-stroke { fill: none; }
-  .scene-window { fill: var(--color-gold-300); animation: sceneWindow 6s ease-in-out infinite alternate; }
+  .scene-window { fill: var(--color-flame-300); animation: sceneWindow 6s ease-in-out infinite alternate; }
   .sw-stop-earth-horizon { stop-color: color-mix(in oklab, var(--color-forest-900) 70%, var(--color-laterite-dark)); }
   .sw-stop-earth-far { stop-color: var(--color-laterite-dark); }
   .sw-stop-earth-near { stop-color: var(--color-laterite); }
@@ -168,7 +162,7 @@
   .sprout { transform-box: fill-box; transform-origin: 50% 100%; animation: sproutGrow 9s ease-out infinite; }
   .sprout-stem { fill: none; stroke: var(--color-forest-500); stroke-width: 2.5; stroke-linecap: round; }
   .sprout-leaf { fill: var(--color-forest-500); }
-  .sprout-leaf:last-child { fill: color-mix(in oklab, var(--color-forest-500) 70%, var(--color-gold-300)); }
+  .sprout-leaf:last-child { fill: color-mix(in oklab, var(--color-forest-500) 70%, var(--color-flame-300)); }
 
   /* la main du logo, en grand, qui sème des graines dorées */
   .sower {
@@ -185,13 +179,13 @@
   }
   .sower-seeds {
     -webkit-mask-image: url(/brand/sower-seeds.webp); mask-image: url(/brand/sower-seeds.webp);
-    background: var(--color-gold-300); opacity: 0.55;
+    background: var(--color-flame-300); opacity: 0.55;
   }
   .sower-seed {
     position: absolute; left: calc(88% + var(--ox, 0%)); top: 70%;
     width: calc(0.7rem * var(--sz, 1)); height: calc(0.42rem * var(--sz, 1));
-    border-radius: 50%; background: var(--color-gold-500);
-    box-shadow: 0 0 8px color-mix(in oklab, var(--color-gold-300) 70%, transparent);
+    border-radius: 50%; background: var(--color-flame-500);
+    box-shadow: 0 0 8px color-mix(in oklab, var(--color-flame-300) 70%, transparent);
     opacity: 0; animation-name: seedFall; animation-timing-function: cubic-bezier(0.45, 0, 0.9, 0.6); animation-iteration-count: infinite;
   }
 
@@ -233,20 +227,20 @@
   .partner-pill {
     display: inline-flex; align-items: center; gap: 0.6rem;
     padding: 0.5em 0.6em 0.5em 1.15em;
-    border: 1.5px solid color-mix(in oklab, var(--color-gold-300) 55%, transparent);
+    border: 1.5px solid color-mix(in oklab, var(--color-flame-300) 55%, transparent);
     border-radius: 9999px;
-    font-weight: 600; color: var(--color-gold-300);
-    background: color-mix(in oklab, var(--color-gold-300) 8%, transparent);
+    font-weight: 600; color: var(--color-flame-300);
+    background: color-mix(in oklab, var(--color-flame-300) 8%, transparent);
     transition: background-color 0.25s, border-color 0.25s, color 0.25s;
   }
-  .partner-pill:hover, .partner-pill:focus-visible { background: var(--color-gold-300); border-color: var(--color-gold-300); color: var(--color-forest-900); }
+  .partner-pill:hover, .partner-pill:focus-visible { background: var(--color-flame-300); border-color: var(--color-flame-300); color: var(--color-forest-900); }
   .partner-arrow {
     display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 9999px;
-    background: var(--color-gold-300); color: var(--color-forest-900);
+    background: var(--color-flame-300); color: var(--color-forest-900);
     animation: partnerNudge 3.2s ease-in-out 2s infinite;
     transition: background-color 0.25s, color 0.25s;
   }
-  .partner-pill:hover .partner-arrow { background: var(--color-forest-900); color: var(--color-gold-300); animation: none; translate: 3px 0; }
+  .partner-pill:hover .partner-arrow { background: var(--color-forest-900); color: var(--color-flame-300); animation: none; translate: 3px 0; }
 
   /* garanties de confiance : bouclier dont la coche se trace, halo discret */
   .hero-trust {
@@ -259,13 +253,13 @@
   .trust-badge {
     position: relative; flex: none; display: grid; place-items: center;
     width: 2em; height: 2em; border-radius: 9999px;
-    background: color-mix(in oklab, var(--color-gold-300) 16%, transparent);
-    color: var(--color-gold-300);
+    background: color-mix(in oklab, var(--color-flame-300) 16%, transparent);
+    color: var(--color-flame-300);
   }
   .trust-badge svg { width: 1.2em; height: 1.2em; }
   .trust-badge::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit;
-    border: 1.5px solid var(--color-gold-300); opacity: 0;
+    border: 1.5px solid var(--color-flame-300); opacity: 0;
     animation: trustHalo 4s ease-out calc(1.6s + var(--i, 0) * 0.6s) infinite;
   }
   .trust-check {
@@ -274,9 +268,9 @@
   }
   .hero-silhouette { width: 100%; height: 100%; color: color-mix(in oklab, var(--color-cream) 55%, transparent); }
 
-  .tone-gold { --tone: var(--color-gold-500); }
+  .tone-gold { --tone: var(--color-flame-500); }
   .tone-flame { --tone: var(--color-flame-500); }
-  .tone-aqua { --tone: var(--color-aqua-500); }
+  .tone-aqua { --tone: var(--color-forest-500); }
   .tone-cream { --tone: var(--color-cream); }
 
   /* --- Photo ronde façon « profil WhatsApp » --- */
@@ -355,7 +349,7 @@
     font-size: clamp(1.05rem, 2.2vw, 1.5rem);
     color: var(--color-ink);
   }
-  .home-ticker-list li::after { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 9999px; background: var(--color-gold-500); }
+  .home-ticker-list li::after { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 9999px; background: var(--color-flame-500); }
 
   /* --- Entrée du texte --- */
   .hero-rise { animation: heroRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }

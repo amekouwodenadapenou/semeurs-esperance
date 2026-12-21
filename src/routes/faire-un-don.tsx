@@ -52,8 +52,8 @@ function DonatePage() {
 
       {/* Campagne en cours */}
       <section className="container-page pt-14">
-        <div className={`rounded-[var(--radius-card)] p-8 sm:p-10 ${hasCampaign ? 'bg-flame-600 text-white' : 'border-2 border-dashed border-line'}`}>
-          <span className={`text-sm font-semibold uppercase tracking-[0.14em] ${hasCampaign ? 'text-gold-300' : 'text-primary'}`}>{d.campaign.badge}</span>
+        <div className={`rounded-[var(--radius-card)] p-8 sm:p-10 ${hasCampaign ? 'bg-flame-700 text-white' : 'border-2 border-dashed border-line'}`}>
+          <span className={`text-sm font-semibold uppercase tracking-[0.14em] ${hasCampaign ? 'text-flame-300' : 'text-primary'}`}>{d.campaign.badge}</span>
           <h2 className={`mt-2 text-3xl ${hasCampaign ? '!text-white' : ''}`}><Value value={s.campaignTitle} /></h2>
           <p className={`mt-3 text-lg ${hasCampaign ? 'text-white/90' : 'text-fg-muted'}`}><Value value={s.campaignText} /></p>
         </div>
@@ -63,7 +63,7 @@ function DonatePage() {
       <section aria-labelledby="moyens" className="container-page section">
         <SectionHeader id="moyens" eyebrow={m.eyebrow} title={m.title} />
         <div className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-2">
-          <MeanCard title={m.tmoney.title} text={m.tmoney.text} accent="bg-gold-500">
+          <MeanCard title={m.tmoney.title} text={m.tmoney.text} accent="bg-flame-500">
             <Row label={m.number} value={s.tmoneyNumber} copy={copy} />
             <Row label={m.name} value={s.tmoneyName} />
           </MeanCard>
@@ -71,7 +71,7 @@ function DonatePage() {
             <Row label={m.number} value={s.floozNumber} copy={copy} />
             <Row label={m.name} value={s.floozName} />
           </MeanCard>
-          <MeanCard title={m.bank.title} text={m.bank.text} accent="bg-aqua-500">
+          <MeanCard title={m.bank.title} text={m.bank.text} accent="bg-forest-500">
             <Row label={m.bank.bank} value={s.bankName} />
             <Row label={m.bank.holder} value={s.bankHolder} />
             <Row label={m.bank.account} value={s.bankAccount} copy={copy} />
@@ -98,7 +98,7 @@ function DonatePage() {
           <ul className="mt-8 sm:mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {d.usage.items.map((it, i) => (
               <li key={it.title} className="card p-7">
-                <span className="font-display text-4xl text-gold-500">0{i + 1}</span>
+                <span className="font-display text-4xl text-flame-500">0{i + 1}</span>
                 <h3 className="mt-3 text-xl">{it.title}</h3>
                 <p className="mt-2 text-fg-muted">{it.text}</p>
               </li>
@@ -112,8 +112,8 @@ function DonatePage() {
         <SectionHeader id="transparence" eyebrow={d.transparency.eyebrow} title={d.transparency.title} />
         <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
           {d.transparency.items.map((it) => (
-            <li key={it.title} className="rounded-[var(--radius-card)] border border-aqua-300 bg-aqua-50 p-7">
-              <svg viewBox="0 0 24 24" className="size-8 text-aqua-700" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            <li key={it.title} className="rounded-[var(--radius-card)] border border-forest-300 bg-forest-50 p-7">
+              <svg viewBox="0 0 24 24" className="size-8 text-forest-700" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
               <h3 className="mt-4 text-xl">{it.title}</h3>
               <p className="mt-2 text-fg-muted">{it.text}</p>
             </li>

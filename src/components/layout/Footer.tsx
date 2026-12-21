@@ -15,7 +15,7 @@ function Icon({ name }: { name: 'pin' | 'phone' | 'mail' | 'share' }) {
     share: <><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4" /></>,
   }
   return (
-    <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-white/8 text-gold-300">
+    <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-white/8 text-flame-300">
       <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {paths[name]}
       </svg>
@@ -24,7 +24,7 @@ function Icon({ name }: { name: 'pin' | 'phone' | 'mail' | 'share' }) {
 }
 
 function ColumnTitle({ children }: { children: ReactNode }) {
-  return <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] !text-gold-300">{children}</h2>
+  return <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] !text-flame-300">{children}</h2>
 }
 
 export function Footer() {
@@ -38,7 +38,7 @@ export function Footer() {
   const linkCls = 'text-cream/75 transition-colors hover:text-white'
 
   return (
-    <footer className="bg-ink text-cream">
+    <footer className="bg-forest-900 text-cream">
       <div className="container-page grid grid-cols-2 gap-x-8 gap-y-8 py-12 lg:grid-cols-12 lg:gap-x-10 lg:py-14">
         {/* Présentation */}
         <div className="col-span-2 lg:col-span-4">
@@ -46,7 +46,7 @@ export function Footer() {
           <p className="mt-6 max-w-sm leading-relaxed text-cream/75">{f.about}</p>
           <ul className="mt-6 flex flex-wrap gap-2" aria-label={t.home.values.motto}>
             {motto.map((word) => (
-              <li key={word} className="rounded-full border border-gold-300/35 px-3.5 py-1 font-display text-sm text-gold-300">{word}</li>
+              <li key={word} className="rounded-full border border-flame-300/35 px-3.5 py-1 font-display text-sm text-flame-300">{word}</li>
             ))}
           </ul>
         </div>

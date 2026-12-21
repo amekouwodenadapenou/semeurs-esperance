@@ -3,15 +3,13 @@
  * theme-color). Ce sont les mêmes valeurs que les tokens de src/styles/app.css.
  */
 export const brand = {
-  forest: '#228B22',
-  forestDark: '#1A6B1A',
-  flame: '#F45500',
-  gold: '#D4AF37',
-  seed: '#C9A04F',
-  ink: '#1E292B',
-  inkSoft: '#44524F',
-  cream: '#F0EFEB',
-  aqua: '#1F8A8A',
+  forest: '#075B1B', // Vert Espérance
+  forestDark: '#043D12',
+  flame: '#FE6301', // Orange vif
+  ink: '#222222', // noir doux
+  inkSoft: '#555555',
+  cream: '#F4F8F5',
+  white: '#FFFFFF',
 } as const
 
 export function hexToRgb01(hex: string): [number, number, number] {

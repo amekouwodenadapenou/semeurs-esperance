@@ -15,13 +15,13 @@ const c = {
   forestLight: 'var(--color-forest-100)',
   flame: 'var(--color-flame-500)',
   flameLight: 'var(--color-flame-100)',
-  gold: 'var(--color-gold-500)',
-  goldLight: 'var(--color-gold-300)',
-  seed: 'var(--color-seed)',
-  aqua: 'var(--color-aqua-500)',
-  aquaDark: 'var(--color-aqua-700)',
-  aquaLight: 'var(--color-aqua-100)',
-  aquaMid: 'var(--color-aqua-300)',
+  gold: 'var(--color-flame-500)',
+  goldLight: 'var(--color-flame-300)',
+  seed: 'var(--color-flame-500)',
+  aqua: 'var(--color-forest-500)',
+  aquaDark: 'var(--color-forest-700)',
+  aquaLight: 'var(--color-forest-100)',
+  aquaMid: 'var(--color-forest-300)',
 }
 
 /** Arrondi : évite les écarts d'hydratation serveur/client sur les flottants. */
