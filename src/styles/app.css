@@ -3,7 +3,6 @@
 @import "@fontsource/poppins/400.css";
 @import "@fontsource/poppins/500.css";
 @import "@fontsource/poppins/600.css";
-@import "@fontsource/poppins/600-italic.css"; /* accent du titre d'accueil */
 @import "@fontsource/poppins/700.css";
 @import "@fontsource/poppins/800.css";
 
@@ -22,8 +21,6 @@
   --color-forest-300: #8cc29b;
   --color-forest-500: #0e7a2a;
   --color-forest-700: #075b1b; /* Vert Espérance */
-  --color-forest-800: #064719; /* vert forêt profond (dégradé du visuel d'accueil) */
-  --color-forest-850: #053d15;
   --color-forest-900: #043d12;
 
   --color-flame-50: #fff3eb;
@@ -159,61 +156,37 @@
     overflow: hidden;
     position: relative;
   }
-  /* --- Visuel d'accueil : vert profond, lumière douce, rameaux discrets --- */
+  /* --- Visuel d'accueil : fond blanc lumineux, halos vert et orange très doux --- */
   .hero-scene {
-    background: linear-gradient(165deg, var(--color-forest-700) 0%, var(--color-forest-800) 62%, var(--color-forest-850) 100%);
-    color: var(--color-cream);
+    background:
+      radial-gradient(ellipse 45% 55% at 78% 45%, var(--color-forest-50) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 45% at 8% 100%, var(--color-flame-50) 0%, transparent 70%),
+      var(--color-paper);
+    color: var(--color-ink);
     isolation: isolate;
   }
   .hero-stage { z-index: 1; }
 
   .bd { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-  /* lumière douce derrière le titre, comme un lever de jour */
-  .bd-light {
-    position: absolute; inset: 0;
-    background:
-      radial-gradient(ellipse 48% 42% at 50% 40%, rgb(255 255 255 / 0.09) 0%, transparent 70%),
-      radial-gradient(ellipse 80% 60% at 50% 0%, rgb(255 255 255 / 0.05) 0%, transparent 70%);
-    animation: bdBreathe 10s ease-in-out infinite alternate;
-  }
   /* une touche de chaleur orange, très diffuse, en bas à droite */
   .bd-warm {
     position: absolute; right: -15%; bottom: -35%; width: 70%; aspect-ratio: 1;
     background: radial-gradient(circle, color-mix(in oklab, var(--color-flame-500) 16%, transparent) 0%, transparent 62%);
   }
-  .bd-branch { position: absolute; overflow: visible; }
-  .bd-branch.is-tl { left: -2%; top: -3%; width: clamp(14rem, 34vw, 31rem); }
-  .bd-branch.is-br { right: -2%; bottom: -3%; width: clamp(14rem, 34vw, 31rem); }
-  .bd-branch.is-bl { left: 4%; bottom: -1%; width: clamp(5.5rem, 10vw, 9.5rem); }
-  .bd-stem { fill: none; stroke: rgb(255 255 255 / 0.2); stroke-width: 2.4; stroke-linecap: round; }
-  .bd-leaf { fill: rgb(255 255 255 / 0.11); stroke: rgb(255 255 255 / 0.22); stroke-width: 0.9; }
-  .bd-leaf.is-accent { fill: color-mix(in oklab, var(--color-flame-500) 80%, transparent); stroke: none; }
-  .bd-vein { stroke: rgb(255 255 255 / 0.16); stroke-width: 0.8; }
-  .bd-sway { transform-box: view-box; transform-origin: 0 0; animation: bdSway 11s ease-in-out infinite alternate; }
-  .is-br .bd-sway { transform-origin: 100% 100%; }
-  .is-bl .bd-sway { transform-origin: 50% 100%; }
-  .bd-sway.is-slow { animation-duration: 14s; }
   .bd-seed {
     position: absolute; border-radius: 50% 50% 50% 0; rotate: 45deg;
-    background: var(--color-flame-500); opacity: 0.7;
+    background: var(--color-flame-500); opacity: 0.55;
     box-shadow: 0 0 12px color-mix(in oklab, var(--color-flame-500) 60%, transparent);
     animation: bdFloat 15s ease-in-out infinite alternate;
   }
+  /* sur téléphone et tablette, pas de graines : elles passeraient sur le texte */
+  @media (max-width: 1023px) { .bd-seed { display: none; } }
   .bd-grain { position: absolute; inset: 0; opacity: 0.05; mix-blend-mode: overlay; background-size: 180px 180px; }
-  /* voile : garantit le contraste du texte blanc, surtout au-dessus d'une vidéo */
-  .bd-veil {
-    position: absolute; inset: 0;
-    background: radial-gradient(ellipse 55% 50% at 50% 48%, color-mix(in oklab, var(--color-forest-850) 30%, transparent) 0%, transparent 75%);
-  }
+  /* voile clair : garde le texte lisible au-dessus d'une vidéo */
+  .bd-veil { position: absolute; inset: 0; }
   .bd-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
-  .bd-video ~ .bd-veil { background: color-mix(in oklab, var(--color-forest-850) 55%, transparent); }
+  .bd-video ~ .bd-veil { background: color-mix(in oklab, var(--color-paper) 78%, transparent); }
   @media (prefers-reduced-motion: reduce) { .bd-video { display: none; } }
-  @media (max-width: 1023px) {
-    /* les rameaux restent dans les coins, loin du texte */
-    .bd-branch.is-tl { width: clamp(10rem, 44vw, 22rem); left: -6%; top: -4%; }
-    .bd-branch.is-br { width: clamp(10rem, 44vw, 22rem); right: -6%; bottom: -4%; }
-    .bd-branch.is-bl { display: none; }
-  }
 
   .hero-stage {
     flex: 1;
@@ -222,49 +195,67 @@
     position: relative;
     padding: clamp(0.75rem, 3svh, 2.5rem) 1.25rem;
   }
-  .hero-copy { position: relative; z-index: 2; text-align: center; max-width: 44rem; margin-inline: auto; }
-  .hero-title { font-size: clamp(2.3rem, min(calc((100vw - 2.5rem) / 7.6), 7.2svh), 3.9rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 700; text-shadow: 0 2px 30px rgb(0 0 0 / 0.35); }
-  .hero-lead { font-size: clamp(1.02rem, min(4.6vw, 2.5svh), 1.35rem); line-height: 1.5; }
-  .hero-gap { margin-top: clamp(0.65rem, 2.6svh, 2rem); }
-  .hero-btn { height: 3rem !important; padding-inline: 0.6rem !important; font-size: clamp(0.92rem, 4.2vw, 1rem) !important; flex: 1 1 0; max-width: 15rem; white-space: nowrap; }
-  .hero-partner { font-size: clamp(0.95rem, min(4.1vw, 2.2svh), 1.15rem); }
-  /* lien partenaire : pastille dorée, flèche qui invite à cliquer */
+  .hero-grid { width: 100%; max-width: 80rem; margin-inline: auto; display: grid; align-items: center; }
+  .hero-copy { position: relative; z-index: 2; text-align: left; max-width: 44rem; }
+  /* « Semeurs d’ » en vert, « Espérance » en orange : Poppins ExtraBold */
+  .hero-title {
+    font-size: clamp(2.3rem, min(11vw, 7.4svh), 2.75rem);
+    font-weight: 800; line-height: 1.08; letter-spacing: -0.03em;
+  }
+  .hero-subtitle {
+    margin-top: clamp(0.35rem, 1.4svh, 0.9rem);
+    font-size: clamp(1.45rem, min(7vw, 4.4svh), 1.8rem);
+    font-weight: 700; line-height: 1.2; letter-spacing: -0.025em;
+    color: var(--color-forest-700);
+  }
+  .hero-lead {
+    margin-top: clamp(0.5rem, 1.8svh, 1.25rem);
+    max-width: 40.625rem; /* 650px */
+    font-size: clamp(1rem, min(4.4vw, 2.5svh), 1.125rem); line-height: 1.5;
+    color: var(--color-ink);
+  }
+  .hero-actions { margin-top: clamp(0.9rem, 3svh, 2rem); display: flex; gap: clamp(0.5rem, 2vw, 0.75rem); }
+  .hero-btn { height: 3.25rem !important; padding-inline: 0.6rem !important; gap: 0.4rem !important; font-size: clamp(0.88rem, 4vw, 1.0625rem) !important; flex: 1 1 0; max-width: 15rem; white-space: nowrap; }
+  .hero-btn svg { width: 1.15em; height: 1.15em; }
+  .hero-partner { margin-top: clamp(0.9rem, 2.6svh, 1.5rem); font-size: clamp(0.9rem, min(3.9vw, 2.1svh), 1.05rem); }
+  /* lien partenaire : pastille verte, flèche orange qui invite à cliquer */
   .partner-pill {
     display: inline-flex; align-items: center; gap: 0.6rem;
-    padding: 0.5em 0.6em 0.5em 1.15em;
-    border: 1.5px solid color-mix(in oklab, var(--color-flame-300) 55%, transparent);
+    padding: 0.45em 0.5em 0.45em 1.1em;
+    border: 1.5px solid color-mix(in oklab, var(--color-forest-700) 22%, transparent);
     border-radius: 9999px;
-    font-weight: 600; color: var(--color-flame-300);
-    background: color-mix(in oklab, var(--color-flame-300) 8%, transparent);
+    font-weight: 600; color: var(--color-forest-700);
+    background: var(--color-surface);
     transition: background-color 0.25s, border-color 0.25s, color 0.25s;
   }
-  .partner-pill:hover, .partner-pill:focus-visible { background: var(--color-flame-300); border-color: var(--color-flame-300); color: var(--color-forest-900); }
+  .partner-pill:hover, .partner-pill:focus-visible { background: var(--color-forest-700); border-color: var(--color-forest-700); color: #fff; }
   .partner-arrow {
     display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 9999px;
-    background: var(--color-flame-300); color: var(--color-forest-900);
+    background: var(--color-flame-500); color: #fff;
     animation: partnerNudge 3.2s ease-in-out 2s infinite;
     transition: background-color 0.25s, color 0.25s;
   }
-  .partner-pill:hover .partner-arrow { background: var(--color-forest-900); color: var(--color-flame-300); animation: none; translate: 3px 0; }
+  .partner-pill:hover .partner-arrow { animation: none; translate: 3px 0; }
 
   /* garanties de confiance : bouclier dont la coche se trace, halo discret */
   .hero-trust {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.5rem;
+    margin-top: clamp(0.75rem, 2svh, 1.25rem);
+    display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem;
     list-style: none; margin-inline: 0; padding: 0;
-    font-size: clamp(0.92rem, min(3.9vw, 2svh), 1.08rem); font-weight: 500;
-    color: color-mix(in oklab, var(--color-cream) 90%, transparent);
+    font-size: clamp(0.88rem, min(3.8vw, 1.9svh), 1rem); font-weight: 500;
+    color: var(--color-ink-soft);
   }
   .trust-item { display: inline-flex; align-items: center; gap: 0.55rem; text-align: left; }
   .trust-badge {
     position: relative; flex: none; display: grid; place-items: center;
     width: 2em; height: 2em; border-radius: 9999px;
-    background: color-mix(in oklab, var(--color-flame-300) 16%, transparent);
-    color: var(--color-flame-300);
+    background: var(--color-forest-50);
+    color: var(--color-forest-700);
   }
   .trust-badge svg { width: 1.2em; height: 1.2em; }
   .trust-badge::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit;
-    border: 1.5px solid var(--color-flame-300); opacity: 0;
+    border: 1.5px solid var(--color-forest-500); opacity: 0;
     animation: trustHalo 4s ease-out calc(1.6s + var(--i, 0) * 0.6s) infinite;
   }
   .trust-check {
@@ -284,7 +275,7 @@
     overflow: hidden;
     background: color-mix(in oklab, var(--color-ink) 14%, var(--color-cream));
     color: var(--color-surface);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-cream) 80%, transparent), 0 18px 40px -20px rgb(0 0 0 / 0.6);
+    box-shadow: 0 0 0 4px #fff, 0 18px 40px -18px rgb(34 34 34 / 0.35);
   }
   .profile-default { display: block; width: 100%; height: 100%; }
 
@@ -294,7 +285,7 @@
     --s: min(calc((100vw - 4rem) / 5.3), 10.5svh, 6.5rem);
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: clamp(0.3rem, 1.6vw, 0.75rem);
     list-style: none;
     margin: 0 0 clamp(0.75rem, 2.4svh, 1.5rem);
@@ -313,8 +304,19 @@
   .hero-strip-item:nth-child(2), .hero-strip-item:nth-child(4) { width: calc(var(--s) * 1.02); height: calc(var(--s) * 1.02); --float: 6.5s; }
   .hero-strip-item:nth-child(3) { width: calc(var(--s) * 1.25); height: calc(var(--s) * 1.25); --float: 7.5s; }
 
-  /* --- 5 photos autour du texte (ordinateur) --- */
-  .hero-circles { display: none; position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; pointer-events: none; }
+  /* --- 5 photos en composition, à droite du texte (ordinateur) --- */
+  .hero-art { display: none; position: relative; width: min(100%, 36rem, 62svh); aspect-ratio: 1; justify-self: end; }
+  /* anneau fin vert, avec une graine orange, derrière les photos */
+  .hero-ring {
+    position: absolute; inset: 9%; border-radius: 9999px;
+    border: 2px dashed color-mix(in oklab, var(--color-forest-700) 22%, transparent);
+    animation: heroSpin 90s linear infinite;
+  }
+  .hero-ring::after {
+    content: ""; position: absolute; top: 6%; right: 14%; width: 0.9rem; height: 0.9rem;
+    border-radius: 50% 50% 50% 0; rotate: 45deg; background: var(--color-flame-500);
+  }
+  .hero-circles { position: absolute; inset: 0; list-style: none; margin: 0; padding: 0; }
   .hero-circle { position: absolute; width: var(--size); aspect-ratio: 1; translate: -50% -50%; }
   .hero-circle-in {
     width: 100%;
@@ -323,15 +325,15 @@
       heroSlide 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both,
       heroFloat var(--float, 8s) ease-in-out calc(var(--d, 0ms) + 1.1s) infinite;
   }
-  /* gauche : 2 photos ; droite : 3 photos — toutes entières, jamais sur le texte */
-  .hero-circle.is-a { --size: clamp(9rem, 15vw, 16rem); left: 12%; top: 58%; --fx: -50%; --fy: 0%; --float: 9s; }
-  .hero-circle.is-b { --size: clamp(6.5rem, 10vw, 11rem); left: 22%; top: 86%; --fx: -60%; --fy: 20%; --float: 7.5s; }
-  .hero-circle.is-c { --size: clamp(7.5rem, 12vw, 13rem); left: 87%; top: 28%; --fx: 50%; --fy: -10%; --float: 10s; }
-  .hero-circle.is-d { --size: clamp(5.5rem, 8vw, 9rem); left: 80%; top: 58%; --fx: 60%; --fy: 0%; --float: 6.5s; }
-  .hero-circle.is-e { --size: clamp(7rem, 11.5vw, 12.5rem); left: 89%; top: 80%; --fx: 50%; --fy: 20%; --float: 8.5s; }
+  /* la première photo au centre, en grand ; les quatre autres autour */
+  .hero-circle.is-a { --size: 46%; left: 50%; top: 50%; --fx: 0%; --fy: 10%; --float: 9s; }
+  .hero-circle.is-b { --size: 25%; left: 15%; top: 22%; --fx: -40%; --fy: -20%; --float: 7.5s; }
+  .hero-circle.is-c { --size: 28%; left: 84%; top: 17%; --fx: 40%; --fy: -20%; --float: 10s; }
+  .hero-circle.is-d { --size: 23%; left: 14%; top: 80%; --fx: -40%; --fy: 20%; --float: 6.5s; }
+  .hero-circle.is-e { --size: 29%; left: 83%; top: 82%; --fx: 40%; --fy: 20%; --float: 8.5s; }
 
   /* --- Barre de navigation flottante (ordinateur, accueil) --- */
-  /* posée sur le haut du visuel : la marge négative fait passer le fond vert dessous */
+  /* posée sur le haut du visuel : la marge négative fait passer le fond dessous */
   .floating-nav { display: none; position: sticky; top: 0.75rem; z-index: 40; margin-top: 0.75rem; margin-bottom: -4.5rem; }
 
   /* --- Bandeau défilant sous la barre --- */
@@ -360,18 +362,23 @@
   .hero-rise { animation: heroRise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }
 
   @media (min-width: 640px) {
-    .hero-title { font-size: clamp(2.6rem, min(calc((100vw - 5rem) / 10.5), 8.2svh), 4.4rem); line-height: 1.04; }
-    .hero-lead { font-size: clamp(1.1rem, min(4.6vw, 2.7svh), 1.45rem); line-height: 1.5; }
-      .hero-btn { height: 3.5rem !important; padding-inline: 2rem !important; font-size: 1.1rem !important; flex: none; max-width: none; }
+    .hero-title { font-size: clamp(2.75rem, min(7.5vw, 8svh), 3.6rem); letter-spacing: -0.035em; }
+    .hero-subtitle { font-size: clamp(1.6rem, min(4.6vw, 4.8svh), 2.25rem); }
+    .hero-lead { font-size: clamp(1.1rem, min(2.6vw, 2.6svh), 1.3rem); }
+    .hero-btn { height: 3.6rem !important; padding-inline: 2rem !important; font-size: 1.0625rem !important; flex: none; max-width: none; }
   }
   @media (min-width: 1024px) {
-    /* la barre flottante remplace l'en-tête : le visuel occupe l'écran moins la barre */
+    /* la barre flottante remplace l'en-tête : le visuel occupe tout l'écran */
     .hero { min-height: 100svh; }
-    .hero-stage { padding-top: 6rem; padding-bottom: 2rem; }
-    .hero-circles { display: block; }
+    .hero-stage { padding: 6rem 2.5rem 2rem; }
+    .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; }
+    .hero-art { display: block; }
     .hero-strip { display: none; }
-    .hero-copy { max-width: min(46rem, 52vw); }
-    .hero-title { font-size: clamp(2.6rem, min(4.1vw, 8.6svh), 4.1rem); line-height: 1.04; }
+    /* 68–76 px pour le titre, 42–46 px pour le sous-titre, 21–23 px pour le texte */
+    .hero-title { font-size: clamp(3.25rem, min(5.3vw, 9svh), 4.6rem); letter-spacing: -0.04em; }
+    .hero-subtitle { font-size: clamp(1.9rem, min(3.1vw, 5.6svh), 2.75rem); letter-spacing: -0.03em; }
+    .hero-lead { font-size: clamp(1.15rem, min(1.5vw, 2.9svh), 1.375rem); }
+    .hero-btn { font-size: 1.125rem !important; padding-inline: 2rem !important; height: 3.65rem !important; }
     .floating-nav { display: block; }
   }
   @media (max-width: 639px) {
@@ -386,9 +393,12 @@
   @media (max-height: 560px) {
     .hero-strip, .hero-partner { display: none; }
   }
+  @media (max-height: 480px) {
+    .hero-btn { height: 2.85rem !important; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-rise, .hero-circle-in, .hero-strip-item, .home-ticker-track, .partner-arrow, .trust-badge::after, .bd-light, .bd-sway, .bd-seed { animation: none !important; }
+    .hero-rise, .hero-ring, .hero-circle-in, .hero-strip-item, .home-ticker-track, .partner-arrow, .trust-badge::after, .bd-seed { animation: none !important; }
     .trust-check { animation: none !important; stroke-dashoffset: 0; }
   }
 }
@@ -400,7 +410,6 @@
 @keyframes partnerNudge { 0%, 70%, 100% { translate: 0 0; } 78% { translate: 4px 0; } 86% { translate: 0 0; } 92% { translate: 3px 0; } }
 @keyframes trustDraw { to { stroke-dashoffset: 0; } }
 @keyframes trustHalo { 0% { opacity: 0.7; transform: scale(1); } 45%, 100% { opacity: 0; transform: scale(1.55); } }
-@keyframes bdBreathe { from { opacity: 0.75; } to { opacity: 1; } }
-@keyframes bdSway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
 @keyframes bdFloat { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(10px, -26px, 0); } }
+@keyframes heroSpin { to { transform: rotate(360deg); } }
 @keyframes heroTicker { from { transform: translateX(0); } to { transform: translateX(-50%); } }

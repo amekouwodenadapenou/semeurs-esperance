@@ -59,6 +59,18 @@ const PROFILES: ProfileSpot[] = [
   { pos: 'e', delay: 420 },
 ]
 
+/** Icône « communauté » du bouton Nous rejoindre. */
+function CommunityIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 19.5c.6-3.2 3-5.2 6-5.2s5.4 2 6 5.2" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M16 14.4c2.6-.3 4.6 1.4 5 4.4" />
+    </svg>
+  )
+}
+
 /** Avatar par défaut, comme une photo de profil WhatsApp sans image. */
 function DefaultAvatar() {
   return (
@@ -98,52 +110,56 @@ function Hero() {
     <section className="hero hero-scene" aria-labelledby="hero-titre">
       <HeroBackdrop videoUrl={t.home.heroVideo.url || undefined} />
       <div className="hero-stage">
-        <ul className="hero-circles" aria-label={h.photosLabel}>
-          {PROFILES.map((c, i) => (
-            <li key={c.pos} className={`hero-circle is-${c.pos}`} style={{ ['--d' as string]: `${c.delay}ms` }}>
-              <div className="hero-circle-in profile"><Profile src={photos[i]} /></div>
-            </li>
-          ))}
-        </ul>
-
-        <div className="hero-copy">
-          {/* Téléphone et tablette : les 5 photos de profil en rangée, la première au centre (le plus grand cercle) */}
-          <ul className="hero-strip" aria-hidden="true">
-            {[1, 3, 0, 2, 4].map((k) => photos[k]).map((src, i) => (
-              <li key={i} className="hero-strip-item profile" style={{ ['--d' as string]: `${120 + i * 110}ms` }}><Profile src={src} /></li>
-            ))}
-          </ul>
-
-          <h1 id="hero-titre" className="hero-title hero-rise !text-white" style={{ ['--d' as string]: '0ms' }}>
-            {h.title}{' '}
-            <em className="block font-semibold italic text-flame-300">{h.titleAccent}</em>
-          </h1>
-          <p className="hero-lead hero-gap hero-rise font-medium text-white" style={{ ['--d' as string]: '150ms' }}>{h.mission}</p>
-          <div className="hero-gap hero-rise flex justify-center gap-2.5 sm:gap-3" style={{ ['--d' as string]: '350ms' }}>
-            <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="hero-btn"><HeartIcon /> {h.donate}</ButtonLink>
-            <ButtonLink to="/devenir-membre" variant="outlineLight" size="lg" className="hero-btn">{h.join}</ButtonLink>
+        <div className="hero-grid">
+          <div className="hero-copy">
+            {/* Téléphone et tablette : les 5 photos de profil en rangée, la première au centre (le plus grand cercle) */}
+            <ul className="hero-strip" aria-hidden="true">
+              {[1, 3, 0, 2, 4].map((k) => photos[k]).map((src, i) => (
+                <li key={i} className="hero-strip-item profile" style={{ ['--d' as string]: `${120 + i * 110}ms` }}><Profile src={src} /></li>
+              ))}
+            </ul>
+            <h1 id="hero-titre" className="hero-title hero-rise" style={{ ['--d' as string]: '0ms' }}>
+              <span className="text-primary">{h.title}</span><span className="text-flame-500">{h.titleAccent}</span>
+            </h1>
+            <p className="hero-subtitle hero-rise" style={{ ['--d' as string]: '160ms' }}>{h.subtitle}</p>
+            <p className="hero-lead hero-rise" style={{ ['--d' as string]: '240ms' }}>{h.description}</p>
+            <div className="hero-actions hero-rise" style={{ ['--d' as string]: '320ms' }}>
+              <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="hero-btn"><HeartIcon /> {h.donate}</ButtonLink>
+              <ButtonLink to="/devenir-membre" variant="secondary" size="lg" className="hero-btn"><CommunityIcon /> {h.join}</ButtonLink>
+            </div>
+            <p className="hero-partner hero-rise" style={{ ['--d' as string]: '400ms' }}>
+              <Link to="/contact" hash="partenariat" className="partner-pill">
+                {h.partner}
+                <span className="partner-arrow" aria-hidden="true"><ArrowIcon className="size-4" /></span>
+              </Link>
+            </p>
+            <ul className="hero-trust hero-rise" style={{ ['--d' as string]: '480ms' }}>
+              {h.trust.split(' · ').map((item, i) => (
+                <li key={item} className="trust-item" style={{ ['--i' as string]: i }}>
+                  <span className="trust-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M12 3 5 6v5.5c0 4.3 3 7.8 7 9.5 4-1.7 7-5.2 7-9.5V6l-7-3Z" />
+                      <path className="trust-check" d="m8.8 12.2 2.3 2.3 4.3-4.6" />
+                    </svg>
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="hero-partner hero-rise mt-5" style={{ ['--d' as string]: '450ms' }}>
-            <Link to="/contact" hash="partenariat" className="partner-pill">
-              {h.partner}
-              <span className="partner-arrow" aria-hidden="true"><ArrowIcon className="size-4" /></span>
-            </Link>
-          </p>
-          <ul className="hero-trust hero-rise mt-4" style={{ ['--d' as string]: '550ms' }}>
-            {h.trust.split(' · ').map((item, i) => (
-              <li key={item} className="trust-item" style={{ ['--i' as string]: i }}>
-                <span className="trust-badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 3 5 6v5.5c0 4.3 3 7.8 7 9.5 4-1.7 7-5.2 7-9.5V6l-7-3Z" />
-                    <path className="trust-check" d="m8.8 12.2 2.3 2.3 4.3-4.6" />
-                  </svg>
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
 
+          {/* Ordinateur : les 5 photos en composition, à droite du texte */}
+          <div className="hero-art">
+            <span className="hero-ring" aria-hidden="true" />
+            <ul className="hero-circles" aria-label={h.photosLabel}>
+              {PROFILES.map((c, i) => (
+                <li key={c.pos} className={`hero-circle is-${c.pos}`} style={{ ['--d' as string]: `${c.delay}ms` }}>
+                  <div className="hero-circle-in profile"><Profile src={photos[i]} /></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   )
