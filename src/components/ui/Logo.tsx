@@ -12,7 +12,7 @@ export function Logo({ tone = 'dark', compact = false }: { tone?: 'dark' | 'ligh
         </picture>
       </span>
       {!compact && (
-        <span className={`font-display text-[1.02rem] min-[360px]:text-[1.12rem] sm:text-[1.32rem] font-bold leading-[1.0] tracking-normal ${tone === 'light' ? 'text-cream' : 'text-fg'}`}>
+        <span className={`font-display text-[0.9rem] min-[360px]:text-[1.05rem] sm:text-[1.25rem] font-bold leading-[1.05] tracking-[-0.02em] ${tone === 'light' ? 'text-cream' : 'text-fg'}`}>
           Semeurs
           <br />
           d'Espérance

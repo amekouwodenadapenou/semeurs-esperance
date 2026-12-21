@@ -29,8 +29,8 @@ export function Header() {
               <li key={item.to}>
                 <Link
                   to={item.to}
-                  className="rounded-full px-3.5 py-2 text-[0.95rem] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg"
-                  activeProps={{ className: '!text-primary bg-forest-50' }}
+                  className="nav-link px-3 py-2"
+                  activeProps={{ className: 'is-active' }}
                 >
                   {t.common.nav[item.key]}
                 </Link>
@@ -43,7 +43,7 @@ export function Header() {
           <div className="hidden md:block">
             <ButtonLink to="/devenir-membre" variant="outline">{t.common.nav.join}</ButtonLink>
           </div>
-          <ButtonLink to="/faire-un-don" variant="donate" className="!h-10 !px-3 !text-sm min-[360px]:!px-3.5 sm:!h-11 sm:!px-5 sm:!text-[0.95rem]">
+          <ButtonLink to="/faire-un-don" variant="donate" className="!h-10 !px-2.5 !text-[0.8rem] min-[360px]:!px-3.5 min-[360px]:!text-sm sm:!h-11 sm:!px-5 sm:!text-[0.95rem]">
             <HeartIcon className="hidden size-4 sm:block" /> {t.common.nav.donate}
           </ButtonLink>
           <button
@@ -104,7 +104,7 @@ export function FloatingNav() {
             <ul className="flex items-center gap-1">
               {mainNav.slice(1).map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="whitespace-nowrap rounded-full px-2.5 py-2 text-[0.95rem] font-medium text-fg-muted transition-colors hover:bg-muted hover:text-fg xl:px-3.5">
+                  <Link to={item.to} className="nav-link whitespace-nowrap px-2.5 py-2 xl:px-3.5" activeProps={{ className: 'is-active' }}>
                     {t.common.nav[item.key]}
                   </Link>
                 </li>

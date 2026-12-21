@@ -4,9 +4,11 @@
     "description": "Association togolaise fondée à Lomé en 2025 : construction de salles de classe, forages d'eau potable et sensibilisation pour les jeunes et les communautés défavorisées. Faites un don, devenez bénévole ou partenaire."
   },
   "hero": {
-    "title": "Semer l'espérance,",
-    "titleAccent": "relever les vies",
-    "mission": "Nous semons l'espérance par des actions concrètes auprès des jeunes et des communautés défavorisées.",
+    "badge": "Association d'Action Sociale",
+    "title": "Semeurs d’",
+    "titleAccent": "Espérance",
+    "subtitle": "Agir aujourd’hui, espérer demain",
+    "description": "Ensemble, semons l’espoir et bâtissons une société plus solidaire, plus juste et plus humaine.",
     "donate": "Faire un don",
     "join": "Nous rejoindre",
     "partner": "Entreprise, école ou fondation ? Devenez partenaire",

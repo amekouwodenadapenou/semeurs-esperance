@@ -12,13 +12,12 @@ import { useEffect, useState } from 'react'
 const GRAIN_URL =
   "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")"
 
-/** Graines orange qui flottent lentement dans la lumière. */
+/** Graines orange qui flottent lentement, du côté des photos (ordinateur). */
 const SEEDS = [
-  { x: '18%', y: '24%', s: 7, d: '0s', t: '14s' },
-  { x: '79%', y: '18%', s: 5, d: '-4s', t: '17s' },
-  { x: '86%', y: '64%', s: 8, d: '-9s', t: '15s' },
-  { x: '9%', y: '71%', s: 5, d: '-6s', t: '19s' },
-  { x: '62%', y: '86%', s: 6, d: '-2s', t: '16s' },
+  { x: '56%', y: '14%', s: 7, d: '0s', t: '14s' },
+  { x: '95%', y: '46%', s: 6, d: '-4s', t: '17s' },
+  { x: '60%', y: '86%', s: 8, d: '-9s', t: '15s' },
+  { x: '47%', y: '95%', s: 5, d: '-6s', t: '19s' },
 ]
 
 export function HeroBackdrop({ videoUrl }: { videoUrl?: string }) {
