@@ -147,13 +147,13 @@
     background: radial-gradient(circle, color-mix(in oklab, var(--color-flame-500) 16%, transparent) 0%, transparent 62%);
   }
   .bd-branch { position: absolute; overflow: visible; }
-  .bd-branch.is-tl { left: -2%; top: -3%; width: clamp(13rem, 30vw, 27rem); }
-  .bd-branch.is-br { right: -2%; bottom: -3%; width: clamp(13rem, 30vw, 27rem); }
-  .bd-branch.is-bl { left: 4%; bottom: -1%; width: clamp(5rem, 9vw, 8.5rem); opacity: 0.8; }
-  .bd-stem { fill: none; stroke: rgb(255 255 255 / 0.1); stroke-width: 2; stroke-linecap: round; }
-  .bd-leaf { fill: rgb(255 255 255 / 0.055); stroke: rgb(255 255 255 / 0.11); stroke-width: 0.8; }
-  .bd-leaf.is-accent { fill: color-mix(in oklab, var(--color-flame-500) 55%, transparent); stroke: none; }
-  .bd-vein { stroke: rgb(255 255 255 / 0.08); stroke-width: 0.8; }
+  .bd-branch.is-tl { left: -2%; top: -3%; width: clamp(14rem, 34vw, 31rem); }
+  .bd-branch.is-br { right: -2%; bottom: -3%; width: clamp(14rem, 34vw, 31rem); }
+  .bd-branch.is-bl { left: 4%; bottom: -1%; width: clamp(5.5rem, 10vw, 9.5rem); }
+  .bd-stem { fill: none; stroke: rgb(255 255 255 / 0.2); stroke-width: 2.4; stroke-linecap: round; }
+  .bd-leaf { fill: rgb(255 255 255 / 0.11); stroke: rgb(255 255 255 / 0.22); stroke-width: 0.9; }
+  .bd-leaf.is-accent { fill: color-mix(in oklab, var(--color-flame-500) 80%, transparent); stroke: none; }
+  .bd-vein { stroke: rgb(255 255 255 / 0.16); stroke-width: 0.8; }
   .bd-sway { transform-box: view-box; transform-origin: 0 0; animation: bdSway 11s ease-in-out infinite alternate; }
   .is-br .bd-sway { transform-origin: 100% 100%; }
   .is-bl .bd-sway { transform-origin: 50% 100%; }
@@ -175,8 +175,8 @@
   @media (prefers-reduced-motion: reduce) { .bd-video { display: none; } }
   @media (max-width: 1023px) {
     /* les rameaux restent dans les coins, loin du texte */
-    .bd-branch.is-tl { width: clamp(9rem, 38vw, 17rem); left: -8%; top: -6%; opacity: 0.8; }
-    .bd-branch.is-br { width: clamp(9rem, 38vw, 17rem); right: -8%; bottom: -6%; opacity: 0.8; }
+    .bd-branch.is-tl { width: clamp(10rem, 44vw, 22rem); left: -6%; top: -4%; }
+    .bd-branch.is-br { width: clamp(10rem, 44vw, 22rem); right: -6%; bottom: -4%; }
     .bd-branch.is-bl { display: none; }
   }
 
