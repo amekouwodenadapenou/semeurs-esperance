@@ -112,7 +112,7 @@ function Hero() {
       <div className="hero-stage">
         <div className="hero-grid">
           <div className="hero-copy">
-            {/* Téléphone et tablette : les 5 photos de profil en rangée, la première au centre (le plus grand cercle) */}
+            {/* Téléphone, tablette et petit ordinateur : les 5 photos en rangée au-dessus du titre, la première au centre */}
             <ul className="hero-strip" aria-hidden="true">
               {[1, 3, 0, 2, 4].map((k) => photos[k]).map((src, i) => (
                 <li key={i} className="hero-strip-item profile" style={{ ['--d' as string]: `${120 + i * 110}ms` }}><Profile src={src} /></li>
@@ -148,7 +148,7 @@ function Hero() {
             </ul>
           </div>
 
-          {/* Ordinateur : les 5 photos disposées librement à droite du texte */}
+          {/* Grand écran : les 5 photos autour du texte centré */}
           <div className="hero-art">
             <ul className="hero-circles" aria-label={h.photosLabel}>
               {PROFILES.map((c, i) => (
