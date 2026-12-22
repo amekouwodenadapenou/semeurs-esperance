@@ -148,9 +148,8 @@ function Hero() {
             </ul>
           </div>
 
-          {/* Ordinateur : les 5 photos en composition, à droite du texte */}
+          {/* Ordinateur : les 5 photos disposées librement à droite du texte */}
           <div className="hero-art">
-            <span className="hero-ring" aria-hidden="true" />
             <ul className="hero-circles" aria-label={h.photosLabel}>
               {PROFILES.map((c, i) => (
                 <li key={c.pos} className={`hero-circle is-${c.pos}`} style={{ ['--d' as string]: `${c.delay}ms` }}>

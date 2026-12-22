@@ -48,8 +48,8 @@ function FooterCta() {
       </svg>
       <div className="container-page relative text-center">
         <h2 id="appel-pied" className="footer-cta-title !text-white">{f.ctaTitle}</h2>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90 sm:text-xl">{f.ctaText}</p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <p className="mx-auto mt-3 max-w-2xl text-lg text-white/90 sm:text-xl">{f.ctaText}</p>
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <ButtonLink to="/faire-un-don" variant="donate" size="lg"><HeartIcon /> {t.common.cta.donate} <ArrowIcon /></ButtonLink>
           <ButtonLink to="/contact" hash="partenariat" variant="outlineLight" size="lg">{t.common.cta.partner}</ButtonLink>
         </div>
@@ -77,20 +77,20 @@ function Newsletter() {
       setState('error')
     }
   }
-  if (state === 'ok') return <p className="mt-5 rounded-2xl bg-white/10 px-4 py-3 font-medium text-white" role="status">{n.ok}</p>
+  if (state === 'ok') return <p className="mt-4 rounded-2xl bg-white/10 px-4 py-3 font-medium text-white" role="status">{n.ok}</p>
   return (
-    <form className="mt-5" onSubmit={onSubmit} noValidate>
+    <form className="mt-4 flex flex-wrap gap-2" onSubmit={onSubmit} noValidate>
       <label htmlFor="pied-email" className="sr-only">{n.label}</label>
       <input
         id="pied-email" name="email" type="email" required autoComplete="email" placeholder={n.placeholder}
-        className="h-12 w-full rounded-full border border-white/25 bg-white/10 px-5 text-white placeholder:text-white/65 focus:border-flame-300 focus:outline-none"
+        className="h-12 min-w-0 flex-1 rounded-full border border-white/25 bg-white/10 px-5 text-white placeholder:text-white/65 focus:border-flame-300 focus:outline-none"
         aria-invalid={state === 'invalid' || undefined}
       />
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-      <button type="submit" disabled={state === 'sending'} className="mt-3 inline-flex h-12 items-center rounded-full bg-accent px-7 font-semibold text-white transition-colors hover:bg-flame-600 disabled:opacity-70">
+      <button type="submit" disabled={state === 'sending'} className="inline-flex h-12 shrink-0 items-center rounded-full bg-accent px-5 font-semibold text-white transition-colors hover:bg-flame-600 disabled:opacity-70">
         {state === 'sending' ? n.sending : n.submit}
       </button>
-      {(state === 'invalid' || state === 'error') && <p className="mt-2 text-sm text-flame-300" role="alert">{state === 'invalid' ? n.invalid : n.error}</p>}
+      {(state === 'invalid' || state === 'error') && <p className="basis-full mt-2 text-sm text-flame-300" role="alert">{state === 'invalid' ? n.invalid : n.error}</p>}
     </form>
   )
 }
@@ -117,18 +117,18 @@ export function Footer() {
           <path d="M600 40 C 430 120 360 260 420 400 C 470 520 560 560 600 600 Z" />
           <path d="M600 200 C 520 260 500 360 540 460 C 560 520 590 560 600 600 Z" />
         </svg>
-        <div className="container-page relative grid grid-cols-2 gap-x-8 gap-y-10 pt-8 pb-12 sm:grid-cols-3 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1.45fr] lg:gap-x-10 lg:pb-14">
+        <div className="container-page relative grid grid-cols-2 gap-x-6 gap-y-8 pt-6 pb-8 sm:grid-cols-3 lg:grid-cols-[1.7fr_0.9fr_0.9fr_1fr_1.5fr] lg:gap-x-8 lg:pb-10">
           {/* Présentation et coordonnées */}
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Logo tone="light" />
-            <p className="mt-6 text-lg font-bold">{t.common.org.motto}</p>
+            <p className="mt-4 text-lg font-bold">{t.common.org.motto}</p>
             <svg viewBox="0 0 130 22" className="mt-1 h-4 w-28 text-flame-500" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" aria-hidden="true">
               <path d="M4 17 C 40 6 92 3 124 6 C 96 9 60 13 30 19" />
             </svg>
-            <ul className="mt-5 space-y-3 text-[0.95rem] leading-relaxed text-white/85">
+            <ul className="mt-3 space-y-2 text-[0.95rem] leading-snug text-white/85">
               <li className="flex gap-3">
                 <Icon name="pin" />
-                <address className="not-italic">{a.line1}<br />{a.line2}<br />{a.city}</address>
+                <address className="not-italic">{a.line1}, {a.line2}, {a.city}</address>
               </li>
               <li className="flex gap-3">
                 <Icon name="phone" />
@@ -139,7 +139,7 @@ export function Footer() {
                 <span><span className="sr-only">{f.email} : </span>{isPlaceholder(st.contact.email) ? <Placeholder label={f.email} /> : <Value value={st.contact.email} href={`mailto:${st.contact.email}`} />}</span>
               </li>
             </ul>
-            <div className="mt-5">
+            <div className="mt-4">
               {socials.length === 0 ? (
                 <Placeholder label={f.social} />
               ) : (
@@ -159,17 +159,18 @@ export function Footer() {
           {/* Découvrir */}
           <nav aria-label={f.explore}>
             <ColumnTitle>{f.explore}</ColumnTitle>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-3 space-y-2">
               {mainNav.map((i) => (
                 <li key={i.to}><Link to={i.to} className={linkCls}>{t.common.nav[i.key]}</Link></li>
               ))}
             </ul>
           </nav>
 
-          {/* Nos actions */}
+          {/* Nos actions et S'engager : l'un sous l'autre sur téléphone, côte à côte ensuite */}
+          <div className="space-y-8 sm:contents">
           <nav aria-label={f.actions}>
             <ColumnTitle>{f.actions}</ColumnTitle>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-3 space-y-2">
               {actions.map((it) => (
                 <li key={it.slug}><Link to="/nos-actions" hash={it.slug} className={linkCls}>{it.label}</Link></li>
               ))}
@@ -180,25 +181,26 @@ export function Footer() {
           {/* S'engager */}
           <nav aria-label={f.engage}>
             <ColumnTitle>{f.engage}</ColumnTitle>
-            <ul className="mt-5 space-y-3">
+            <ul className="mt-3 space-y-2">
               <li><Link to="/faire-un-don" className={linkCls}>{t.common.nav.donate}</Link></li>
               <li><Link to="/devenir-membre" className={linkCls}>{t.common.nav.joinLong}</Link></li>
               <li><Link to="/contact" hash="partenariat" className={linkCls}>{t.common.cta.partner}</Link></li>
               <li><Link to="/contact" className={linkCls}>{t.common.nav.contact}</Link></li>
             </ul>
           </nav>
+          </div>
 
           {/* Lettre d'information */}
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <ColumnTitle>{f.newsletter.title}</ColumnTitle>
-            <p className="mt-4 text-white/80">{f.newsletter.text}</p>
+            <p className="mt-3 text-white/80">{f.newsletter.text}</p>
             <Newsletter />
           </div>
         </div>
 
         {/* Bas de page */}
         <div className="container-page relative">
-          <div className="flex flex-col gap-4 border-t border-white/15 py-6 text-sm text-white/70 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 border-t border-white/15 py-5 text-sm text-white/70 lg:flex-row lg:items-center lg:justify-between">
             <div className="space-y-1">
               <p>© {year} {t.common.org.name}. {f.rights}</p>
               <p>{f.registration} <Value value={st.legal.registration} /></p>
