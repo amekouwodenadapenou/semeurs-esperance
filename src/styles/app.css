@@ -318,7 +318,7 @@
   }
   /* disposition de l'image : le grand cercle (fondateur) et un plus petit à gauche du texte, trois à droite */
   .hero-circle.is-a { --size: min(15.3vw, 24svh); left: 12%; top: 57%; --fx: -40%; --fy: 0%; --float: 9s; }
-  .hero-circle.is-d { --size: min(10.3vw, 16.5svh); left: 21.5%; top: 85%; --fx: -40%; --fy: 30%; --float: 6.5s; }
+  .hero-circle.is-d { --size: min(12.6vw, 20.5svh); left: 21.5%; top: 83%; --fx: -40%; --fy: 30%; --float: 6.5s; }
   .hero-circle.is-c { --size: min(12.4vw, 20svh); left: 87%; top: 27%; --fx: 40%; --fy: -20%; --float: 10s; }
   .hero-circle.is-b { --size: min(8.3vw, 13.5svh); left: 82%; top: 57%; --fx: 40%; --fy: 0%; --float: 7.5s; }
   .hero-circle.is-e { --size: min(11.8vw, 19svh); left: 89%; top: 79%; --fx: 40%; --fy: 20%; --float: 8.5s; }
