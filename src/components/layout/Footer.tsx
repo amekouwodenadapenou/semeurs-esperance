@@ -121,11 +121,7 @@ export function Footer() {
           {/* Présentation et coordonnées */}
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Logo tone="light" />
-            <p className="mt-4 text-lg font-bold">{t.common.org.motto}</p>
-            <svg viewBox="0 0 130 22" className="mt-1 h-4 w-28 text-flame-500" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" aria-hidden="true">
-              <path d="M4 17 C 40 6 92 3 124 6 C 96 9 60 13 30 19" />
-            </svg>
-            <ul className="mt-3 space-y-2 text-[0.95rem] leading-snug text-white/85">
+            <ul className="mt-5 space-y-2 text-[0.95rem] leading-snug text-white/85">
               <li className="flex gap-3">
                 <Icon name="pin" />
                 <address className="not-italic">{a.line1}, {a.line2}, {a.city}</address>
