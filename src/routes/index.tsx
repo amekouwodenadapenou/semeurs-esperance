@@ -196,7 +196,7 @@ function Actions({ items }: { items: ActionItem[] }) {
       <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
         {items.slice(0, 3).map((item) => (
           <li key={item.id} className="card group flex flex-col overflow-hidden transition-shadow hover:shadow-[var(--shadow-lift)]">
-            <Visual imageUrl={item.image_url} category={item.category} />
+            <Visual imageUrl={item.image_url} category={item.category} alt={item.title} />
             <div className="flex flex-1 flex-col p-7">
               {item.tag && <span className={`w-fit rounded-lg px-3 py-1 text-[0.82rem] font-semibold leading-snug ${chip[item.category]}`}>{item.tag}</span>}
               <h3 className="mt-4 text-2xl">{item.title}</h3>
