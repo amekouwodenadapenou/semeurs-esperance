@@ -10,11 +10,26 @@ const photoByCategory: Record<ActionCategory, string> = {
   advocacy: '/photos/actions/sensibilisation',
 }
 
-/** Image envoyée depuis l'administration, sinon photo de l'action, sinon illustration du thème. */
-export function Visual({ imageUrl, illustration, category, alt = '', className = 'aspect-[16/10] w-full' }: {
-  imageUrl?: string | null; illustration?: Illustration; category?: ActionCategory; alt?: string; className?: string
+/** Images par défaut des actualités de départ (images symboliques générées, sans personne identifiable). */
+const photoByNews: Record<string, string> = {
+  'assemblee-generale': '/photos/news/assemblee-generale',
+  'declaration-association': '/photos/news/declaration-association',
+  'naissance-semeurs-esperance': '/photos/news/naissance-semeurs-esperance',
+}
+
+/** Image envoyée depuis l'administration, sinon photo par défaut, sinon illustration du thème. */
+export function Visual({ imageUrl, illustration, category, newsSlug, alt = '', className = 'aspect-[16/10] w-full' }: {
+  imageUrl?: string | null; illustration?: Illustration; category?: ActionCategory; newsSlug?: string; alt?: string; className?: string
 }) {
   if (imageUrl) return <img src={imageUrl} alt={alt} loading="lazy" decoding="async" className={`${className} object-cover`} />
+  const newsBase = newsSlug ? photoByNews[newsSlug] : undefined
+  if (newsBase) {
+    return (
+      <img src={`${newsBase}-1152.webp`} srcSet={`${newsBase}-640.webp 640w, ${newsBase}-1152.webp 1152w`}
+        sizes="(min-width: 1024px) 50vw, 100vw" width={1152} height={720}
+        alt={alt} loading="lazy" decoding="async" className={`${className} object-cover`} />
+    )
+  }
   if (category && !illustration) {
     const base = photoByCategory[category]
     return (

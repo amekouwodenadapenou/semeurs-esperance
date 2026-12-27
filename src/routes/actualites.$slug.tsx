@@ -40,7 +40,7 @@ function ArticlePage() {
         <h1 className="mt-4 text-4xl font-medium sm:text-5xl">{item.title}</h1>
         <p className="mt-6 text-xl text-fg-muted">{withPlaceholders(item.excerpt)}</p>
         <div className="mt-10 overflow-hidden rounded-[var(--radius-card)]">
-          <Visual imageUrl={item.image_url} illustration={item.illustration} alt="" className="aspect-[16/9] w-full" />
+          <Visual imageUrl={item.image_url} illustration={item.illustration} newsSlug={item.slug} alt="" className="aspect-[16/9] w-full" />
         </div>
         <div className="mt-10 space-y-5 text-lg leading-relaxed">
           {item.body.split(/\n{2,}/).map((p, i) => <p key={i} className="whitespace-pre-line">{withPlaceholders(p)}</p>)}

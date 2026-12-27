@@ -11,7 +11,7 @@ export function NewsCard({ item }: { item: NewsItem }) {
   const date = item.kind === 'event' && item.event_date ? item.event_date : item.published_at
   const body = (
     <>
-      <Visual imageUrl={item.image_url} illustration={item.illustration} />
+      <Visual imageUrl={item.image_url} illustration={item.illustration} newsSlug={item.slug} />
       <div className="flex flex-1 flex-col p-7">
         <div className="flex items-center gap-3 text-sm">
           <span className={`rounded-full px-2.5 py-0.5 font-semibold ${item.kind === 'event' ? 'bg-flame-50 text-flame-700' : 'bg-forest-50 text-forest-700'}`}>

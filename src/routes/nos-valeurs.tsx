@@ -3,6 +3,7 @@ import { useT } from '~/i18n'
 import { pageHead } from '~/lib/seo'
 import { PageHero, SectionHeader } from '~/components/ui/Section'
 import { PagePhoto } from '~/components/PagePhoto'
+import { MottoIcon } from '~/components/MottoIcon'
 
 export const Route = createFileRoute('/nos-valeurs')({
   head: pageHead('/nos-valeurs', (t) => t.values.seo),
@@ -45,7 +46,7 @@ function ValuesPage() {
           <ol className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
             {v.motto.items.map((it, i) => (
               <li key={it.title} className="rounded-[var(--radius-card)] bg-white/8 p-8 ring-1 ring-white/15">
-                <span className="font-display text-5xl text-flame-300">{i + 1}</span>
+                <MottoIcon index={i} className="size-16 bg-white/12 text-flame-300 ring-1 ring-white/20" />
                 <h3 className="mt-4 text-2xl !text-white">{it.title}</h3>
                 <p className="mt-3 text-white/80">{it.text}</p>
               </li>

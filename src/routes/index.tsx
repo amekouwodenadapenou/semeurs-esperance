@@ -12,6 +12,7 @@ import { SectionHeader } from '~/components/ui/Section'
 import { ButtonLink, ArrowIcon, HeartIcon } from '~/components/ui/Button'
 import { withPlaceholders } from '~/components/ui/Placeholder'
 import { FloatingNav } from '~/components/layout/Header'
+import { MottoIcon } from '~/components/MottoIcon'
 
 export const Route = createFileRoute('/')({
   loader: async () => {
@@ -255,7 +256,15 @@ function Values() {
           <SectionHeader id="valeurs-titre" eyebrow={v.eyebrow} title={v.title} text={v.text} />
           <div className="rounded-[var(--radius-card)] bg-forest-900 p-8 text-cream lg:justify-self-end">
             <p className="text-lg font-bold uppercase tracking-[0.1em] text-flame-300 sm:text-xl">{v.motto}</p>
-            <p className="mt-2 font-display text-3xl text-white sm:text-4xl">{t.common.org.motto}</p>
+            <p className="sr-only">{t.common.org.motto}</p>
+            <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-4" aria-hidden="true">
+              {t.values.motto.items.map((it, i) => (
+                <li key={it.title} className="flex items-center gap-3">
+                  <MottoIcon index={i} className="size-12 bg-white/10 text-flame-300 ring-1 ring-white/20" />
+                  <span className="font-display text-2xl text-white sm:text-3xl">{it.title}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
         <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
