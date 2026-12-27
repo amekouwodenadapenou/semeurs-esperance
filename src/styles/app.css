@@ -221,11 +221,11 @@
   .hero-actions { margin-top: clamp(0.9rem, 3svh, 2rem); display: flex; justify-content: center; gap: clamp(0.5rem, 2vw, 0.75rem); }
   .hero-btn { height: 3.25rem !important; padding-inline: 0.6rem !important; gap: 0.4rem !important; font-size: clamp(0.88rem, 4vw, 1.0625rem) !important; flex: 1 1 0; max-width: 15rem; white-space: nowrap; }
   .hero-btn svg { width: 1.15em; height: 1.15em; }
-  .hero-partner { margin-top: clamp(0.9rem, 2.6svh, 1.5rem); font-size: clamp(0.9rem, min(3.9vw, 2.1svh), 1.05rem); }
+  .hero-partner { margin-top: clamp(0.9rem, 2.6svh, 1.5rem); font-size: clamp(1.05rem, min(4.4vw, 3svh), 1.4rem); }
   /* lien partenaire : pastille verte, flèche orange qui invite à cliquer */
   .partner-pill {
     display: inline-flex; align-items: center; gap: 0.6rem;
-    padding: 0.45em 0.5em 0.45em 1.1em;
+    padding: 0.55em 0.55em 0.55em 1.3em;
     border: 1.5px solid color-mix(in oklab, var(--color-forest-700) 22%, transparent);
     border-radius: 9999px;
     font-weight: 600; color: var(--color-forest-700);
@@ -246,8 +246,8 @@
     margin-top: clamp(0.75rem, 2svh, 1.25rem);
     display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.5rem;
     list-style: none; margin-inline: 0; padding: 0;
-    font-size: clamp(0.88rem, min(3.8vw, 1.9svh), 1rem); font-weight: 500;
-    color: var(--color-ink-soft);
+    font-size: clamp(1.05rem, min(4.2vw, 2.8svh), 1.3rem); font-weight: 600;
+    color: var(--color-ink);
   }
   .trust-item { display: inline-flex; align-items: center; gap: 0.55rem; text-align: left; }
   .trust-badge {
