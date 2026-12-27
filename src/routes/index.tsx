@@ -214,30 +214,10 @@ function Actions({ items }: { items: ActionItem[] }) {
   )
 }
 
+/** Foi : étincelles · Espérance : cœur et poignée de main · Charité : main qui donne un cœur. */
+const VALUE_ICON = { faith: 0, hope: 2, charity: 1 } as const
 function ValueIcon({ name }: { name: 'faith' | 'hope' | 'charity' }) {
-  const common = { viewBox: '0 0 48 48', className: 'size-12', 'aria-hidden': true } as const
-  if (name === 'faith')
-    return (
-      <svg {...common}>
-        <circle cx="24" cy="24" r="24" fill="var(--color-flame-300)" />
-        <path d="M24 10v28M16 19h16" stroke="var(--color-ink)" strokeWidth="3.5" strokeLinecap="round" />
-      </svg>
-    )
-  if (name === 'hope')
-    return (
-      <svg {...common}>
-        <circle cx="24" cy="24" r="24" fill="var(--color-forest-100)" />
-        <path d="M12 31h24" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" />
-        <path d="M17 31a7 7 0 0 1 14 0" fill="var(--color-flame-500)" />
-        <path d="M24 13v5M14 18l3 3M34 18l-3 3" stroke="var(--color-ink)" strokeWidth="3" strokeLinecap="round" />
-      </svg>
-    )
-  return (
-    <svg {...common}>
-      <circle cx="24" cy="24" r="24" fill="var(--color-flame-100)" />
-      <path d="M24 35s-10-6-10-13a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 7-10 13-10 13z" fill="var(--color-flame-500)" />
-    </svg>
-  )
+  return <MottoIcon index={VALUE_ICON[name]} className="size-12 bg-forest-100 text-forest-900" />
 }
 
 function Values() {

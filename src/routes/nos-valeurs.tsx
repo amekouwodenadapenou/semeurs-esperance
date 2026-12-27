@@ -13,9 +13,9 @@ export const Route = createFileRoute('/nos-valeurs')({
 function ValuesPage() {
   const v = useT().values
   const virtues = [
-    { d: v.virtues.faith, cls: 'bg-flame-300/40', mark: '✝' },
-    { d: v.virtues.hope, cls: 'bg-forest-100', mark: '☀' },
-    { d: v.virtues.charity, cls: 'bg-flame-100', mark: '♥' },
+    { d: v.virtues.faith, icon: 0 },
+    { d: v.virtues.hope, icon: 2 },
+    { d: v.virtues.charity, icon: 1 },
   ]
   return (
     <>
@@ -28,9 +28,9 @@ function ValuesPage() {
           <footer className="mt-4 text-fg-muted">— {v.hero.ref}</footer>
         </blockquote>
         <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
-          {virtues.map(({ d, cls, mark }) => (
+          {virtues.map(({ d, icon }) => (
             <li key={d.title} className="card p-8 sm:p-10">
-              <span className={`grid size-14 place-items-center rounded-full text-2xl text-ink ${cls}`} aria-hidden="true">{mark}</span>
+              <MottoIcon index={icon} className="size-14 bg-forest-100 text-forest-900" />
               <h2 className="mt-6 text-3xl">{d.title}</h2>
               <p className="mt-4 text-fg-muted">{d.text}</p>
             </li>
