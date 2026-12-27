@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useT } from '~/i18n'
 import { pageHead } from '~/lib/seo'
-import { Value } from '~/components/ui/Placeholder'
+import { Phones, Value } from '~/components/ui/Placeholder'
 import { LegalSection } from '~/components/LegalSection'
 
 export const Route = createFileRoute('/mentions-legales')({
@@ -24,7 +24,7 @@ function LegalNotice() {
       <LegalSection title={l.director}><p>{l.directorText}</p></LegalSection>
       <LegalSection title={l.contact}>
         <p>E-mail : <Value value={t.settings.contact.email} href={`mailto:${t.settings.contact.email}`} /></p>
-        <p>Téléphone : <Value value={t.settings.contact.phone} /></p>
+        <p>Téléphone : <Phones value={t.settings.contact.phone} className="align-top" /></p>
       </LegalSection>
       <LegalSection title={l.host}><p><Value value={t.settings.legal.host} /></p></LegalSection>
       <LegalSection title={l.ip}><p>{l.ipText}</p></LegalSection>

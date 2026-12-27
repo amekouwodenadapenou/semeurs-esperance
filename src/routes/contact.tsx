@@ -4,7 +4,7 @@ import { isPlaceholder, useT } from '~/i18n'
 import { pageHead } from '~/lib/seo'
 import { submitContact } from '~/lib/forms'
 import { PageHero } from '~/components/ui/Section'
-import { Placeholder, Value } from '~/components/ui/Placeholder'
+import { Phones, Placeholder, Value } from '~/components/ui/Placeholder'
 import { Alert, Field, Honeypot, Input, Select, Textarea, submitClasses } from '~/components/ui/Form'
 import { ButtonLink, HeartIcon } from '~/components/ui/Button'
 
@@ -37,7 +37,7 @@ function ContactPage() {
             </address>
             <a href={mapUrl} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-primary underline">{t.common.map}</a>
             <dl className="mt-6 space-y-3 border-t border-line pt-6 text-sm">
-              <div className="flex justify-between gap-4"><dt className="text-fg-muted">{c.info.phone}</dt><dd><Value value={st.contact.phone} href={`tel:${st.contact.phone.replace(/\s/g, '')}`} /></dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-fg-muted">{c.info.phone}</dt><dd className="text-right"><Phones value={st.contact.phone} className="items-end" /></dd></div>
               <div className="flex justify-between gap-4"><dt className="text-fg-muted">{c.info.whatsapp}</dt><dd><Value value={st.contact.whatsapp} href={`https://wa.me/${st.contact.whatsapp.replace(/\D/g, '')}`} /></dd></div>
               <div className="flex justify-between gap-4"><dt className="text-fg-muted">{c.info.email}</dt><dd><Value value={st.contact.email} href={`mailto:${st.contact.email}`} /></dd></div>
               <div className="flex justify-between gap-4"><dt className="text-fg-muted">{c.info.hours}</dt><dd><Value value={st.contact.hours} /></dd></div>

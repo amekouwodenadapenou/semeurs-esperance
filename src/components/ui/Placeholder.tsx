@@ -27,3 +27,19 @@ export function Value({ value, href, className = '' }: { value: string; href?: s
   if (isPlaceholder(value)) return <Placeholder className={className} />
   return href ? <a href={href} className={`underline-offset-2 hover:underline ${className}`}>{value}</a> : <span className={className}>{value}</span>
 }
+
+/**
+ * Un ou plusieurs numéros de téléphone (séparés par « / » ou « , » dans l'administration),
+ * chacun cliquable pour appeler ; « [À compléter] » s'il n'y en a pas encore.
+ */
+export function Phones({ value, className = '' }: { value: string; className?: string }) {
+  if (isPlaceholder(value)) return <Placeholder className={className} />
+  const numbers = value.split(/[\/,]/).map((n) => n.trim()).filter(Boolean)
+  return (
+    <span className={`inline-flex flex-col ${className}`}>
+      {numbers.map((n) => (
+        <a key={n} href={`tel:${n.replace(/[^\d+]/g, '')}`} className="whitespace-nowrap underline-offset-2 hover:underline">{n}</a>
+      ))}
+    </span>
+  )
+}

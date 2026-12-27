@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useT, isPlaceholder } from '~/i18n'
 import { Logo } from '~/components/ui/Logo'
-import { Placeholder, Value } from '~/components/ui/Placeholder'
+import { Phones, Placeholder, Value } from '~/components/ui/Placeholder'
 import { ArrowIcon, ButtonLink, HeartIcon } from '~/components/ui/Button'
 import { submitNewsletter } from '~/lib/forms'
 import { mainNav } from './nav'
@@ -128,7 +128,7 @@ export function Footer() {
               </li>
               <li className="flex gap-3">
                 <Icon name="phone" />
-                <span><span className="sr-only">{f.phone} : </span>{isPlaceholder(st.contact.phone) ? <Placeholder label={f.phone} /> : <Value value={st.contact.phone} href={`tel:${st.contact.phone.replace(/\s/g, '')}`} />}</span>
+                <span><span className="sr-only">{f.phone} : </span>{isPlaceholder(st.contact.phone) ? <Placeholder label={f.phone} /> : <Phones value={st.contact.phone} />}</span>
               </li>
               <li className="flex gap-3">
                 <Icon name="mail" />
