@@ -38,7 +38,7 @@ function ContactPage() {
             <a href={mapUrl} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-primary underline">{t.common.map}</a>
             <dl className="mt-6 space-y-3 border-t border-line pt-6 text-sm">
               <div className="flex justify-between gap-4"><dt className="text-fg-muted">{c.info.phone}</dt><dd className="text-right"><Phones value={st.contact.phone} className="items-end" /></dd></div>
-              <div className="flex justify-between gap-4"><dt className="text-fg-muted">{c.info.whatsapp}</dt><dd><Value value={st.contact.whatsapp} href={`https://wa.me/${st.contact.whatsapp.replace(/\D/g, '')}`} /></dd></div>
+              <div className="flex justify-between gap-4"><dt className="text-fg-muted">{c.info.whatsapp}</dt><dd className="text-right"><Phones value={st.contact.whatsapp} whatsapp className="items-end" /></dd></div>
               <div className="flex justify-between gap-4"><dt className="text-fg-muted">{c.info.email}</dt><dd><Value value={st.contact.email} href={`mailto:${st.contact.email}`} /></dd></div>
               <div className="flex justify-between gap-4"><dt className="text-fg-muted">{c.info.hours}</dt><dd><Value value={st.contact.hours} /></dd></div>
               <div className="flex justify-between gap-4">

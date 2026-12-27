@@ -30,15 +30,15 @@ export function Value({ value, href, className = '' }: { value: string; href?: s
 
 /**
  * Un ou plusieurs numéros de téléphone (séparés par « / » ou « , » dans l'administration),
- * chacun cliquable pour appeler ; « [À compléter] » s'il n'y en a pas encore.
+ * chacun cliquable pour appeler (ou ouvrir WhatsApp avec whatsapp) ; « [À compléter] » s'il n'y en a pas encore.
  */
-export function Phones({ value, className = '' }: { value: string; className?: string }) {
+export function Phones({ value, whatsapp = false, className = '' }: { value: string; whatsapp?: boolean; className?: string }) {
   if (isPlaceholder(value)) return <Placeholder className={className} />
   const numbers = value.split(/[\/,]/).map((n) => n.trim()).filter(Boolean)
   return (
     <span className={`inline-flex flex-col ${className}`}>
       {numbers.map((n) => (
-        <a key={n} href={`tel:${n.replace(/[^\d+]/g, '')}`} className="whitespace-nowrap underline-offset-2 hover:underline">{n}</a>
+        <a key={n} href={whatsapp ? `https://wa.me/${n.replace(/\D/g, '')}` : `tel:${n.replace(/[^\d+]/g, '')}`} {...(whatsapp ? { target: '_blank', rel: 'noopener' } : {})} className="whitespace-nowrap underline-offset-2 hover:underline">{n}</a>
       ))}
     </span>
   )
