@@ -221,14 +221,14 @@ function Values() {
       <div className="container-page section">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
           <SectionHeader id="valeurs-titre" eyebrow={v.eyebrow} title={v.title} text={v.text} />
-          <div className="rounded-[var(--radius-card)] bg-forest-900 p-8 text-cream lg:justify-self-end">
-            <p className="text-lg font-bold uppercase tracking-[0.1em] text-flame-300 sm:text-xl">{v.motto}</p>
+          <div className="w-full rounded-[var(--radius-card)] bg-forest-900 p-7 text-cream sm:p-8 lg:max-w-xl lg:justify-self-end">
+            <p className="text-center text-lg font-bold uppercase tracking-[0.1em] text-flame-300 sm:text-xl">{v.motto}</p>
             <p className="sr-only">{t.common.org.motto}</p>
-            <ul className="mt-5 flex flex-wrap gap-x-7 gap-y-4" aria-hidden="true">
+            <ul className="mt-6 grid grid-cols-3 divide-x divide-white/15" aria-hidden="true">
               {t.values.motto.items.map((it, i) => (
-                <li key={it.title} className="flex items-center gap-3">
-                  <MottoIcon index={i} className="size-12 bg-white/10 text-flame-300 ring-1 ring-white/20" />
-                  <span className="font-display text-2xl text-white sm:text-3xl">{it.title}</span>
+                <li key={it.title} className="flex flex-col items-center gap-3 px-2 text-center sm:px-4">
+                  <MottoIcon index={i} className="size-14 bg-white/10 text-flame-300 ring-1 ring-white/20" />
+                  <span className="font-display text-lg leading-tight text-white text-balance sm:text-2xl">{it.title}</span>
                 </li>
               ))}
             </ul>
