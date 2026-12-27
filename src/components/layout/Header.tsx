@@ -29,7 +29,7 @@ export function Header() {
               <li key={item.to}>
                 <Link
                   to={item.to}
-                  className="nav-link px-3 py-2"
+                  className="nav-link whitespace-nowrap px-2 py-2 xl:px-3"
                   activeProps={{ className: 'is-active' }}
                 >
                   {t.common.nav[item.key]}
@@ -40,7 +40,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <div className="hidden md:block">
+          <div className="hidden md:block lg:hidden xl:block">
             <ButtonLink to="/devenir-membre" variant="outline">{t.common.nav.join}</ButtonLink>
           </div>
           <ButtonLink to="/faire-un-don" variant="donate" className="!h-10 !px-2.5 !text-[0.8rem] min-[360px]:!px-3.5 min-[360px]:!text-sm sm:!h-11 sm:!px-5 sm:!text-[0.95rem]">
@@ -104,7 +104,7 @@ export function FloatingNav() {
             <ul className="flex items-center gap-1">
               {mainNav.slice(1).map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="nav-link whitespace-nowrap px-2.5 py-2 xl:px-3.5" activeProps={{ className: 'is-active' }}>
+                  <Link to={item.to} className="nav-link whitespace-nowrap px-2 py-2 xl:px-3.5" activeProps={{ className: 'is-active' }}>
                     {t.common.nav[item.key]}
                   </Link>
                 </li>

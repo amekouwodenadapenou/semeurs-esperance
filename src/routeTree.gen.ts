@@ -16,6 +16,7 @@ import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DevenirMembreRouteImport } from './routes/devenir-membre'
 import { Route as FaireUnDonRouteImport } from './routes/faire-un-don'
+import { Route as GalerieRouteImport } from './routes/galerie'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as NosActionsRouteImport } from './routes/nos-actions'
 import { Route as NosValeursRouteImport } from './routes/nos-valeurs'
@@ -28,6 +29,7 @@ import { Route as AdminAdherentsRouteImport } from './routes/admin.adherents'
 import { Route as AdminCandidaturesRouteImport } from './routes/admin.candidatures'
 import { Route as AdminCoordonneesRouteImport } from './routes/admin.coordonnees'
 import { Route as AdminEquipeRouteImport } from './routes/admin.equipe'
+import { Route as AdminGalerieRouteImport } from './routes/admin.galerie'
 import { Route as AdminMessagesRouteImport } from './routes/admin.messages'
 import { Route as AdminMotDePasseRouteImport } from './routes/admin.mot-de-passe'
 import { Route as AdminPaiementsRouteImport } from './routes/admin.paiements'
@@ -68,6 +70,11 @@ const DevenirMembreRoute = DevenirMembreRouteImport.update({
 const FaireUnDonRoute = FaireUnDonRouteImport.update({
   id: '/faire-un-don',
   path: '/faire-un-don',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalerieRoute = GalerieRouteImport.update({
+  id: '/galerie',
+  path: '/galerie',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
@@ -130,6 +137,11 @@ const AdminEquipeRoute = AdminEquipeRouteImport.update({
   path: '/equipe',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminGalerieRoute = AdminGalerieRouteImport.update({
+  id: '/galerie',
+  path: '/galerie',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminMessagesRoute = AdminMessagesRouteImport.update({
   id: '/messages',
   path: '/messages',
@@ -169,6 +181,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/devenir-membre': typeof DevenirMembreRoute
   '/faire-un-don': typeof FaireUnDonRoute
+  '/galerie': typeof GalerieRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/nos-actions': typeof NosActionsRoute
   '/nos-valeurs': typeof NosValeursRoute
@@ -179,6 +192,7 @@ export interface FileRoutesByFullPath {
   '/admin/candidatures': typeof AdminCandidaturesRoute
   '/admin/coordonnees': typeof AdminCoordonneesRoute
   '/admin/equipe': typeof AdminEquipeRoute
+  '/admin/galerie': typeof AdminGalerieRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/mot-de-passe': typeof AdminMotDePasseRoute
   '/admin/paiements': typeof AdminPaiementsRoute
@@ -195,6 +209,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/devenir-membre': typeof DevenirMembreRoute
   '/faire-un-don': typeof FaireUnDonRoute
+  '/galerie': typeof GalerieRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/nos-actions': typeof NosActionsRoute
   '/nos-valeurs': typeof NosValeursRoute
@@ -205,6 +220,7 @@ export interface FileRoutesByTo {
   '/admin/candidatures': typeof AdminCandidaturesRoute
   '/admin/coordonnees': typeof AdminCoordonneesRoute
   '/admin/equipe': typeof AdminEquipeRoute
+  '/admin/galerie': typeof AdminGalerieRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/mot-de-passe': typeof AdminMotDePasseRoute
   '/admin/paiements': typeof AdminPaiementsRoute
@@ -223,6 +239,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/devenir-membre': typeof DevenirMembreRoute
   '/faire-un-don': typeof FaireUnDonRoute
+  '/galerie': typeof GalerieRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/nos-actions': typeof NosActionsRoute
   '/nos-valeurs': typeof NosValeursRoute
@@ -233,6 +250,7 @@ export interface FileRoutesById {
   '/admin/candidatures': typeof AdminCandidaturesRoute
   '/admin/coordonnees': typeof AdminCoordonneesRoute
   '/admin/equipe': typeof AdminEquipeRoute
+  '/admin/galerie': typeof AdminGalerieRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/mot-de-passe': typeof AdminMotDePasseRoute
   '/admin/paiements': typeof AdminPaiementsRoute
@@ -252,6 +270,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/devenir-membre'
     | '/faire-un-don'
+    | '/galerie'
     | '/mentions-legales'
     | '/nos-actions'
     | '/nos-valeurs'
@@ -262,6 +281,7 @@ export interface FileRouteTypes {
     | '/admin/candidatures'
     | '/admin/coordonnees'
     | '/admin/equipe'
+    | '/admin/galerie'
     | '/admin/messages'
     | '/admin/mot-de-passe'
     | '/admin/paiements'
@@ -278,6 +298,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/devenir-membre'
     | '/faire-un-don'
+    | '/galerie'
     | '/mentions-legales'
     | '/nos-actions'
     | '/nos-valeurs'
@@ -288,6 +309,7 @@ export interface FileRouteTypes {
     | '/admin/candidatures'
     | '/admin/coordonnees'
     | '/admin/equipe'
+    | '/admin/galerie'
     | '/admin/messages'
     | '/admin/mot-de-passe'
     | '/admin/paiements'
@@ -305,6 +327,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/devenir-membre'
     | '/faire-un-don'
+    | '/galerie'
     | '/mentions-legales'
     | '/nos-actions'
     | '/nos-valeurs'
@@ -315,6 +338,7 @@ export interface FileRouteTypes {
     | '/admin/candidatures'
     | '/admin/coordonnees'
     | '/admin/equipe'
+    | '/admin/galerie'
     | '/admin/messages'
     | '/admin/mot-de-passe'
     | '/admin/paiements'
@@ -333,6 +357,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DevenirMembreRoute: typeof DevenirMembreRoute
   FaireUnDonRoute: typeof FaireUnDonRoute
+  GalerieRoute: typeof GalerieRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   NosActionsRoute: typeof NosActionsRoute
   NosValeursRoute: typeof NosValeursRoute
@@ -389,6 +414,13 @@ declare module '@tanstack/react-router' {
       path: '/faire-un-don'
       fullPath: '/faire-un-don'
       preLoaderRoute: typeof FaireUnDonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/galerie': {
+      id: '/galerie'
+      path: '/galerie'
+      fullPath: '/galerie'
+      preLoaderRoute: typeof GalerieRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mentions-legales': {
@@ -475,6 +507,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEquipeRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/galerie': {
+      id: '/admin/galerie'
+      path: '/galerie'
+      fullPath: '/admin/galerie'
+      preLoaderRoute: typeof AdminGalerieRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/messages': {
       id: '/admin/messages'
       path: '/messages'
@@ -527,6 +566,7 @@ interface AdminRouteChildren {
   AdminCandidaturesRoute: typeof AdminCandidaturesRoute
   AdminCoordonneesRoute: typeof AdminCoordonneesRoute
   AdminEquipeRoute: typeof AdminEquipeRoute
+  AdminGalerieRoute: typeof AdminGalerieRoute
   AdminMessagesRoute: typeof AdminMessagesRoute
   AdminMotDePasseRoute: typeof AdminMotDePasseRoute
   AdminPaiementsRoute: typeof AdminPaiementsRoute
@@ -543,6 +583,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminCandidaturesRoute: AdminCandidaturesRoute,
   AdminCoordonneesRoute: AdminCoordonneesRoute,
   AdminEquipeRoute: AdminEquipeRoute,
+  AdminGalerieRoute: AdminGalerieRoute,
   AdminMessagesRoute: AdminMessagesRoute,
   AdminMotDePasseRoute: AdminMotDePasseRoute,
   AdminPaiementsRoute: AdminPaiementsRoute,
@@ -562,6 +603,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DevenirMembreRoute: DevenirMembreRoute,
   FaireUnDonRoute: FaireUnDonRoute,
+  GalerieRoute: GalerieRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   NosActionsRoute: NosActionsRoute,
   NosValeursRoute: NosValeursRoute,

@@ -16,13 +16,14 @@ import about from './fr/about.json'
 import values from './fr/values.json'
 import actions from './fr/actions.json'
 import news from './fr/news.json'
+import gallery from './fr/gallery.json'
 import donate from './fr/donate.json'
 import join from './fr/join.json'
 import contact from './fr/contact.json'
 import legal from './fr/legal.json'
 import admin from './fr/admin.json'
 
-const fr = { common, settings, home, about, values, actions, news, donate, join, contact, legal, admin }
+const fr = { common, settings, home, about, values, actions, news, gallery, donate, join, contact, legal, admin }
 
 export type Dictionary = typeof fr
 export type Namespace = keyof Dictionary
@@ -34,7 +35,7 @@ export const defaultLocale: Locale = 'fr'
 
 /** Espaces de noms modifiables depuis l'administration (les textes de l'admin ne le sont pas). */
 export const editableNamespaces = [
-  'settings', 'common', 'home', 'about', 'values', 'actions', 'news', 'donate', 'join', 'contact', 'legal',
+  'settings', 'common', 'home', 'about', 'values', 'actions', 'news', 'gallery', 'donate', 'join', 'contact', 'legal',
 ] as const satisfies readonly Namespace[]
 
 /** Marqueur des informations manquantes. */

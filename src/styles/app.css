@@ -105,6 +105,7 @@
     font-size: 1rem; font-weight: 500; color: var(--color-ink);
     transition: color 0.2s ease;
   }
+  @media (max-width: 1279px) { .nav-link { font-size: 0.95rem; } }
   .nav-link::after {
     content: ""; position: absolute; left: 50%; right: 50%; bottom: 0.2rem; height: 2px; border-radius: 2px;
     background: var(--color-flame-500); transition: left 0.25s ease, right 0.25s ease;

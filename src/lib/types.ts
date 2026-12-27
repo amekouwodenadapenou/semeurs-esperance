@@ -29,6 +29,9 @@ export type NewsItem = {
 export type TeamMember = { id: string; name: string; role: string; photo_url: string | null }
 export type Partner = { id: string; name: string; description: string | null; logo_url: string | null; website: string | null }
 
+export type GalleryCategory = 'education' | 'water' | 'advocacy' | 'association'
+export type GalleryPhoto = { id: string; image_url: string; caption: string | null; category: GalleryCategory; taken_on: string | null }
+
 export type PaymentKind = 'don' | 'cotisation' | 'droit_entree' | 'autre'
 export type PaymentMethod = 'especes' | 'tmoney' | 'flooz' | 'virement' | 'cheque' | 'autre'
 

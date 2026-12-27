@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Galerie — Semeurs d'Espérance",
+    "description": "Les photos des actions de Semeurs d'Espérance au Togo : éducation, eau potable, sensibilisation et vie de l'association."
+  },
+  "hero": {
+    "eyebrow": "Galerie",
+    "title": "Nos actions en images",
+    "lead": "Salles de classe, forages, rencontres avec les écoles et moments de vie associative : découvrez ce que vos dons et votre engagement rendent possible."
+  },
+  "filters": {
+    "label": "Filtrer les photos",
+    "all": "Toutes",
+    "education": "Éducation",
+    "water": "Eau potable",
+    "advocacy": "Sensibilisation",
+    "association": "Vie associative"
+  },
+  "count": "{count} photo(s)",
+  "emptyTitle": "Les premières photos arrivent bientôt",
+  "emptyText": "Notre association est jeune : les photos de nos premières actions seront publiées ici dès qu'elles seront disponibles.",
+  "emptyFilter": "Aucune photo dans cette catégorie pour le moment.",
+  "slot": "Photo",
+  "open": "Agrandir la photo",
+  "close": "Fermer",
+  "prev": "Photo précédente",
+  "next": "Photo suivante",
+  "cta": {
+    "title": "Vous avez des photos de nos actions ?",
+    "text": "Bénévoles, partenaires, écoles : envoyez-nous vos photos pour enrichir la galerie.",
+    "button": "Nous écrire"
+  }
+}

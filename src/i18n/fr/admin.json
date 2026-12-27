@@ -40,6 +40,7 @@
     "settings": "Coordonnées & dons",
     "actions": "Actions",
     "news": "Actualités",
+    "gallery": "Galerie",
     "team": "Équipe",
     "partners": "Partenaires",
     "media": "Photos",
@@ -184,7 +185,9 @@
     "fullName": "Nom complet",
     "memberCategory": "Catégorie",
     "joinedAt": "Date d'adhésion",
-    "notes": "Notes internes"
+    "notes": "Notes internes",
+    "caption": "Légende",
+    "takenOn": "Date de la photo"
   },
   "options": {
     "actionCategory": {
@@ -245,6 +248,12 @@
       "virement": "Virement",
       "cheque": "Chèque",
       "autre": "Autre"
+    },
+    "galleryCategory": {
+      "education": "Éducation",
+      "water": "Eau potable",
+      "advocacy": "Sensibilisation",
+      "association": "Vie associative"
     }
   },
   "pages": {
@@ -278,6 +287,10 @@
     "members": {
       "title": "Adhérents",
       "lead": "Le registre des membres de l'association."
+    },
+    "gallery": {
+      "title": "Galerie",
+      "lead": "Les photos affichées sur la page Galerie. Ajoutez une photo, une légende, une catégorie et la date de prise de vue."
     }
   },
   "media": {

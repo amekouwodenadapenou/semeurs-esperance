@@ -28,6 +28,7 @@ Chaque modification envoyée sur cette branche est mise en ligne automatiquement
 2. Menu **SQL Editor** → **New query** :
    - copiez tout le contenu de `supabase/migrations/0001_schema.sql`, cliquez **Run** ;
    - recommencez avec `supabase/migrations/0002_seed.sql` (actions, équipe, premières actualités).
+   - puis avec `supabase/migrations/0003_gallery.sql` (la galerie photos).
 3. Menu **Project Settings → API** (ou **API Keys**). Notez :
    - l'**URL du projet** (`https://xxxx.supabase.co`) ;
    - la clé **anon / publishable** (publique) ;

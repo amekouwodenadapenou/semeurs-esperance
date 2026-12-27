@@ -110,7 +110,7 @@ function Shell() {
     { title: n.groupContent, items: [
       { to: '/admin/textes', label: n.texts }, { to: '/admin/coordonnees', label: n.settings },
       { to: '/admin/actions', label: n.actions }, { to: '/admin/actualites', label: n.news },
-      { to: '/admin/equipe', label: n.team }, { to: '/admin/partenaires', label: n.partners }, { to: '/admin/photos', label: n.media },
+      { to: '/admin/equipe', label: n.team }, { to: '/admin/partenaires', label: n.partners }, { to: '/admin/galerie', label: n.gallery }, { to: '/admin/photos', label: n.media },
     ] },
     { title: n.groupPeople, items: [
       { to: '/admin/messages', label: n.messages }, { to: '/admin/candidatures', label: n.applications }, { to: '/admin/adherents', label: n.members },
