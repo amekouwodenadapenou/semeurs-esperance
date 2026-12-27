@@ -28,7 +28,7 @@ export function MapButtons({ tone = 'light', className = '' }: { tone?: 'light' 
 
 /**
  * Carte Google intégrée, chargée seulement au clic : la page reste légère
- * pour les visiteurs sur mobile avec une connexion lente.
+ * pour les visiteurs sur mobile avec une connexion lente. Sans JavaScript, le lien ouvre Google Maps.
  */
 export function MapEmbed() {
   const t = useT()
@@ -39,10 +39,10 @@ export function MapEmbed() {
       {open ? (
         <iframe title={t.common.mapTitle} src={l.embed} className="block h-64 w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
       ) : (
-        <button type="button" onClick={() => setOpen(true)} className="flex h-40 w-full flex-col items-center justify-center gap-2 text-sm font-semibold text-primary transition-colors hover:bg-forest-100">
+        <a href={l.google} target="_blank" rel="noopener" onClick={(e) => { e.preventDefault(); setOpen(true) }} className="flex h-40 w-full flex-col items-center justify-center gap-2 text-sm font-semibold text-primary transition-colors hover:bg-forest-100">
           <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z" /><path d="M9 4v14M15 6v14" /></svg>
           {t.common.mapShow}
-        </button>
+        </a>
       )}
     </div>
   )
