@@ -129,7 +129,7 @@ export function Footer() {
               </li>
               <li className="flex gap-3">
                 <Icon name="phone" />
-                <span><span className="sr-only">{f.phone} : </span>{isPlaceholder(st.contact.phone) ? <Placeholder label={f.phone} /> : <Phones value={st.contact.phone} />}</span>
+                <span><span className="sr-only">{f.phone} : </span>{isPlaceholder(st.contact.phone) ? <Placeholder label={f.phone} /> : <Phones value={st.contact.phone} withWhatsApp />}</span>
               </li>
               <li className="flex gap-3">
                 <Icon name="mail" />

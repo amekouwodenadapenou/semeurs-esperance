@@ -7,6 +7,7 @@ import { seo } from '~/lib/seo'
 import { getSiteContent } from '~/lib/content'
 import { Header } from '~/components/layout/Header'
 import { Footer } from '~/components/layout/Footer'
+import { WhatsAppFloat } from '~/components/ui/Placeholder'
 import { brand } from '~/styles/tokens'
 
 export const Route = createRootRoute({
@@ -49,12 +50,19 @@ function RootDocument({ children }: { children: ReactNode }) {
             <Header />
             <main id="contenu">{children}</main>
             <Footer />
+            <WhatsAppFloatSlot />
           </>
         )}
         <Scripts />
       </body>
     </html>
   )
+}
+
+/** Bouton WhatsApp flottant, alimenté par le numéro WhatsApp des coordonnées. */
+function WhatsAppFloatSlot() {
+  const t = useT()
+  return <WhatsAppFloat value={t.settings.contact.whatsapp} label={t.common.whatsappFloat} />
 }
 
 function NotFound() {
