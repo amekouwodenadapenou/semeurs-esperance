@@ -134,19 +134,6 @@ function Hero() {
                 <span className="partner-arrow" aria-hidden="true"><ArrowIcon className="size-4" /></span>
               </Link>
             </p>
-            <ul className="hero-trust hero-rise" style={{ ['--d' as string]: '480ms' }}>
-              {h.trust.split(' · ').map((item, i) => (
-                <li key={item} className="trust-item" style={{ ['--i' as string]: i }}>
-                  <span className="trust-badge" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M12 3 5 6v5.5c0 4.3 3 7.8 7 9.5 4-1.7 7-5.2 7-9.5V6l-7-3Z" />
-                      <path className="trust-check" d="m8.8 12.2 2.3 2.3 4.3-4.6" />
-                    </svg>
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Grand écran : les 5 photos autour du texte centré */}
