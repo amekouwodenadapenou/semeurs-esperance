@@ -6,7 +6,7 @@ import { submitApplication, type ApplicationInput } from '~/lib/forms'
 import { PageHero, SectionHeader } from '~/components/ui/Section'
 import { Value } from '~/components/ui/Placeholder'
 import { Alert, Field, Honeypot, Input, Select, Textarea, submitClasses } from '~/components/ui/Form'
-import { AdvocacyIllustration } from '~/components/illustrations'
+import { PagePhoto } from '~/components/PagePhoto'
 
 export const Route = createFileRoute('/devenir-membre')({
   head: pageHead('/devenir-membre', (t) => t.join.seo),
@@ -19,7 +19,7 @@ function JoinPage() {
   return (
     <>
       <PageHero eyebrow={j.hero.eyebrow} title={j.hero.title} lead={j.hero.lead}
-        aside={<AdvocacyIllustration className="h-auto w-full rounded-[var(--radius-card)]" />} />
+        aside={<PagePhoto name="devenir-membre" className="rounded-[var(--radius-card)]" />} />
 
       <section className="container-page section grid gap-6 md:grid-cols-2">
         {[j.ways.volunteer, j.ways.member].map((w, i) => (

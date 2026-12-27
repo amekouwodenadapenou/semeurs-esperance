@@ -6,7 +6,7 @@ import { nextGeneralAssembly, formatDateFr } from '~/lib/dates'
 import { PageHero } from '~/components/ui/Section'
 import { Value } from '~/components/ui/Placeholder'
 import { NewsCard } from '~/components/NewsCard'
-import { CommunityIllustration } from '~/components/illustrations'
+import { PagePhoto } from '~/components/PagePhoto'
 
 export const Route = createFileRoute('/actualites/')({
   loader: () => getNews({ data: undefined }),
@@ -25,7 +25,7 @@ function NewsPage() {
 
       <section id="assemblee" aria-labelledby="ag-titre" className="container-page scroll-mt-24 pt-10 sm:pt-14">
         <div className="grid overflow-hidden rounded-[var(--radius-card)] bg-surface shadow-[var(--shadow-card)] ring-1 ring-line md:grid-cols-[1fr_1.3fr]">
-          <CommunityIllustration className="h-full w-full object-cover" />
+          <PagePhoto name="actualites" className="h-full" />
           <div className="p-8 sm:p-10">
             <span className="rounded-full bg-flame-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-flame-700">{n.assembly.badge}</span>
             <h2 id="ag-titre" className="mt-4 text-3xl sm:text-4xl">{n.assembly.title}</h2>

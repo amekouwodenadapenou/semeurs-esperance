@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { useT } from '~/i18n'
 import { pageHead } from '~/lib/seo'
 import { PageHero, SectionHeader } from '~/components/ui/Section'
-import { CommunityIllustration } from '~/components/illustrations'
+import { PagePhoto } from '~/components/PagePhoto'
 
 export const Route = createFileRoute('/nos-valeurs')({
   head: pageHead('/nos-valeurs', (t) => t.values.seo),
@@ -19,7 +19,7 @@ function ValuesPage() {
   return (
     <>
       <PageHero eyebrow={v.hero.eyebrow} title={v.hero.title} lead={v.hero.lead}
-        aside={<CommunityIllustration className="h-auto w-full rounded-[var(--radius-card)]" />} />
+        aside={<PagePhoto name="nos-valeurs" className="rounded-[var(--radius-card)]" />} />
 
       <section className="container-page section">
         <blockquote className="mx-auto max-w-3xl text-center">

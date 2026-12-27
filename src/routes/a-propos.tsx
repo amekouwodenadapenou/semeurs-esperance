@@ -4,7 +4,7 @@ import { pageHead } from '~/lib/seo'
 import { getTeam } from '~/lib/content'
 import { PageHero, SectionHeader } from '~/components/ui/Section'
 import { Value, withPlaceholders } from '~/components/ui/Placeholder'
-import { HopeIllustration } from '~/components/illustrations'
+import { PagePhoto } from '~/components/PagePhoto'
 
 export const Route = createFileRoute('/a-propos')({
   loader: () => getTeam(),
@@ -34,7 +34,7 @@ function AboutPage() {
   return (
     <>
       <PageHero eyebrow={a.hero.eyebrow} title={a.hero.title} lead={a.hero.lead}
-        aside={<HopeIllustration className="h-auto w-full rounded-[var(--radius-card)]" />} />
+        aside={<PagePhoto name="a-propos" className="rounded-[var(--radius-card)]" />} />
 
       {/* Histoire + étapes */}
       <section className="container-page section grid gap-10 lg:grid-cols-2 lg:gap-14">

@@ -92,5 +92,14 @@
   "mapShow": "Afficher la carte",
   "mapTitle": "Carte : siège de Semeurs d'Espérance",
   "mapRoute": "Itinéraire",
-  "whatsappFloat": "Écrire à Semeurs d'Espérance sur WhatsApp"
+  "whatsappFloat": "Écrire à Semeurs d'Espérance sur WhatsApp",
+  "pagePhotos": {
+    "nos-actions": "Une écolière se lave les mains à un point d'eau",
+    "faire-un-don": "Des écoliers rassemblés devant leur école de brousse",
+    "a-propos": "Une fillette souriante, un stylo à la main",
+    "devenir-membre": "Un groupe de jeunes bénévoles africains",
+    "nos-valeurs": "Des enfants assis ensemble devant une maison",
+    "actualites": "Un enfant dessine et colorie en classe",
+    "caption": "Photo d'illustration"
+  }
 }

@@ -6,7 +6,7 @@ import { PageHero, SectionHeader } from '~/components/ui/Section'
 import { Value } from '~/components/ui/Placeholder'
 import { ButtonLink, ArrowIcon } from '~/components/ui/Button'
 import { CopyButton } from '~/components/CopyButton'
-import { EducationIllustration } from '~/components/illustrations'
+import { PagePhoto } from '~/components/PagePhoto'
 
 export const Route = createFileRoute('/faire-un-don')({
   head: pageHead('/faire-un-don', (t) => t.donate.seo),
@@ -48,7 +48,7 @@ function DonatePage() {
   return (
     <>
       <PageHero eyebrow={d.hero.eyebrow} title={d.hero.title} lead={d.hero.lead}
-        aside={<EducationIllustration className="h-auto w-full rounded-[var(--radius-card)]" />} />
+        aside={<PagePhoto name="faire-un-don" className="rounded-[var(--radius-card)]" />} />
 
       {/* Campagne en cours */}
       <section className="container-page pt-14">

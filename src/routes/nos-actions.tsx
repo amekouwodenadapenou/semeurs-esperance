@@ -6,7 +6,7 @@ import { PageHero } from '~/components/ui/Section'
 import { Value, withPlaceholders } from '~/components/ui/Placeholder'
 import { ButtonLink, HeartIcon } from '~/components/ui/Button'
 import { Visual } from '~/components/ActionVisual'
-import { WaterIllustration } from '~/components/illustrations'
+import { PagePhoto } from '~/components/PagePhoto'
 
 export const Route = createFileRoute('/nos-actions')({
   loader: () => getActions(),
@@ -27,7 +27,7 @@ function ActionsPage() {
   return (
     <>
       <PageHero eyebrow={a.hero.eyebrow} title={a.hero.title} lead={a.hero.lead}
-        aside={<WaterIllustration className="h-auto w-full rounded-[var(--radius-card)]" />} />
+        aside={<PagePhoto name="nos-actions" className="rounded-[var(--radius-card)]" />} />
 
       {/* Sommaire */}
       <nav aria-label={a.hero.eyebrow} className="container-page pt-10">
