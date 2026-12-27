@@ -35,7 +35,7 @@ function ContactPage() {
             <address className="mt-4 not-italic text-fg-muted">
               {t.common.org.name}<br />{a.line1}<br />{a.line2}<br />{a.city}
             </address>
-            <p className="mt-4 text-sm font-semibold text-fg">{t.common.mapRoute}</p>
+            <p id="carte" className="mt-4 scroll-mt-28 text-sm font-semibold text-fg">{t.common.mapRoute}</p>
             <MapButtons className="mt-2" />
             <div className="mt-4"><MapEmbed /></div>
             <dl className="mt-6 space-y-3 border-t border-line pt-6 text-sm">

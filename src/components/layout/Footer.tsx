@@ -2,7 +2,6 @@ import { Link } from '@tanstack/react-router'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useT, isPlaceholder } from '~/i18n'
 import { Logo } from '~/components/ui/Logo'
-import { MapButtons } from '~/components/ui/MapLinks'
 import { Phones, Placeholder, Value } from '~/components/ui/Placeholder'
 import { ArrowIcon, ButtonLink, HeartIcon } from '~/components/ui/Button'
 import { submitNewsletter } from '~/lib/forms'
@@ -104,11 +103,6 @@ export function Footer() {
   const socials = Object.entries(st.social).filter(([, url]) => !isPlaceholder(url))
   const year = new Date().getFullYear()
   const linkCls = 'text-white/80 transition-colors hover:text-white'
-  const actions = [
-    { slug: 'education', label: f.actionLinks.education },
-    { slug: 'eau-potable', label: f.actionLinks.water },
-    { slug: 'sensibilisation', label: f.actionLinks.advocacy },
-  ]
 
   return (
     <footer>
@@ -118,28 +112,28 @@ export function Footer() {
           <path d="M600 40 C 430 120 360 260 420 400 C 470 520 560 560 600 600 Z" />
           <path d="M600 200 C 520 260 500 360 540 460 C 560 520 590 560 600 600 Z" />
         </svg>
-        <div className="container-page relative grid grid-cols-2 gap-x-6 gap-y-8 pt-6 pb-8 sm:grid-cols-3 lg:grid-cols-[1.7fr_0.9fr_0.9fr_1fr_1.5fr] lg:gap-x-8 lg:pb-10">
+        <div className="container-page relative grid grid-cols-2 gap-x-8 gap-y-10 pt-8 pb-10 sm:grid-cols-3 lg:grid-cols-[1.4fr_0.8fr_1fr_1.4fr] lg:gap-x-14 lg:pb-12">
           {/* Présentation et coordonnées */}
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Logo tone="light" />
             <ul className="mt-5 space-y-2 text-[0.95rem] leading-snug text-white/85">
               <li className="flex gap-3">
                 <Icon name="pin" />
-                <div><address className="not-italic">{a.line1}, {a.line2}, {a.city}</address><MapButtons tone="dark" className="mt-2" /></div>
+                <Link to="/contact" hash="carte" className="transition-colors hover:text-white"><address className="not-italic">{a.line1}, {a.city}</address></Link>
               </li>
               <li className="flex gap-3">
                 <Icon name="phone" />
                 <span><span className="sr-only">{f.phone} : </span>{isPlaceholder(st.contact.phone) ? <Placeholder label={f.phone} /> : <Phones value={st.contact.phone} withWhatsApp />}</span>
               </li>
-              <li className="flex gap-3">
-                <Icon name="mail" />
-                <span><span className="sr-only">{f.email} : </span>{isPlaceholder(st.contact.email) ? <Placeholder label={f.email} /> : <Value value={st.contact.email} href={`mailto:${st.contact.email}`} />}</span>
-              </li>
+              {!isPlaceholder(st.contact.email) && (
+                <li className="flex gap-3">
+                  <Icon name="mail" />
+                  <span><span className="sr-only">{f.email} : </span><Value value={st.contact.email} href={`mailto:${st.contact.email}`} /></span>
+                </li>
+              )}
             </ul>
-            <div className="mt-4">
-              {socials.length === 0 ? (
-                <Placeholder label={f.social} />
-              ) : (
+            {socials.length > 0 && (
+              <div className="mt-5">
                 <ul className="flex gap-3" aria-label={f.social}>
                   {socials.map(([name, url]) => (
                     <li key={name}>
@@ -149,43 +143,29 @@ export function Footer() {
                     </li>
                   ))}
                 </ul>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
           {/* Découvrir */}
           <nav aria-label={f.explore}>
             <ColumnTitle>{f.explore}</ColumnTitle>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-4 space-y-2.5">
               {mainNav.map((i) => (
                 <li key={i.to}><Link to={i.to} className={linkCls}>{t.common.nav[i.key]}</Link></li>
               ))}
             </ul>
           </nav>
 
-          {/* Nos actions et S'engager : l'un sous l'autre sur téléphone, côte à côte ensuite */}
-          <div className="space-y-8 sm:contents">
-          <nav aria-label={f.actions}>
-            <ColumnTitle>{f.actions}</ColumnTitle>
-            <ul className="mt-3 space-y-2">
-              {actions.map((it) => (
-                <li key={it.slug}><Link to="/nos-actions" hash={it.slug} className={linkCls}>{it.label}</Link></li>
-              ))}
-              <li><Link to="/actualites" className={linkCls}>{t.common.nav.news}</Link></li>
-            </ul>
-          </nav>
-
           {/* S'engager */}
           <nav aria-label={f.engage}>
             <ColumnTitle>{f.engage}</ColumnTitle>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-4 space-y-2.5">
               <li><Link to="/faire-un-don" className={linkCls}>{t.common.nav.donate}</Link></li>
               <li><Link to="/devenir-membre" className={linkCls}>{t.common.nav.joinLong}</Link></li>
               <li><Link to="/contact" hash="partenariat" className={linkCls}>{t.common.cta.partner}</Link></li>
-              <li><Link to="/contact" className={linkCls}>{t.common.nav.contact}</Link></li>
             </ul>
           </nav>
-          </div>
 
           {/* Lettre d'information */}
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
@@ -197,10 +177,10 @@ export function Footer() {
 
         {/* Bas de page */}
         <div className="container-page relative">
-          <div className="flex flex-col gap-4 border-t border-white/15 py-5 text-sm text-white/70 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 border-t border-white/15 pt-5 pb-24 text-sm text-white/70 lg:flex-row lg:pb-5 lg:pr-20 lg:items-center lg:justify-between">
             <div className="space-y-1">
               <p>© {year} {t.common.org.name}. {f.rights}</p>
-              <p>{f.registration} <Value value={st.legal.registration} /></p>
+              {!isPlaceholder(st.legal.registration) && <p>{f.registration} {st.legal.registration}</p>}
             </div>
             <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <li><Link to="/mentions-legales" className={linkCls}>{f.legal}</Link></li>
