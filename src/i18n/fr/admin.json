@@ -144,7 +144,9 @@
       "settings.donate.campaignTitle": "Campagne en cours — titre",
       "settings.donate.campaignText": "Campagne en cours — description",
       "settings.membership.entryFee": "Droit d'entrée",
-      "settings.membership.annualFee": "Cotisation annuelle"
+      "settings.membership.annualFee": "Cotisation annuelle",
+      "settings.contact.mapQuery": "Adresse ou repère pour la carte (Google Maps, Waze)",
+      "settings.contact.gps": "Coordonnées GPS précises du siège, ex. 6.1725, 1.2314 (facultatif, plus précis)"
     }
   },
   "fields": {

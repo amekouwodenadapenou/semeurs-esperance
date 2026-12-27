@@ -4,6 +4,7 @@ import { isPlaceholder, useT } from '~/i18n'
 import { pageHead } from '~/lib/seo'
 import { submitContact } from '~/lib/forms'
 import { PageHero } from '~/components/ui/Section'
+import { MapButtons, MapEmbed } from '~/components/ui/MapLinks'
 import { Phones, Placeholder, Value } from '~/components/ui/Placeholder'
 import { Alert, Field, Honeypot, Input, Select, Textarea, submitClasses } from '~/components/ui/Form'
 import { ButtonLink, HeartIcon } from '~/components/ui/Button'
@@ -20,7 +21,6 @@ function ContactPage() {
   const st = t.settings
   const a = t.common.org.address
   const socials = Object.entries(st.social).filter(([, url]) => !isPlaceholder(url))
-  const mapUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent('Agbalépédogan, Lomé, Togo')}`
   return (
     <>
       <PageHero eyebrow={c.hero.eyebrow} title={c.hero.title} lead={c.hero.lead} />
@@ -35,7 +35,9 @@ function ContactPage() {
             <address className="mt-4 not-italic text-fg-muted">
               {t.common.org.name}<br />{a.line1}<br />{a.line2}<br />{a.city}
             </address>
-            <a href={mapUrl} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-primary underline">{t.common.map}</a>
+            <p className="mt-4 text-sm font-semibold text-fg">{t.common.mapRoute}</p>
+            <MapButtons className="mt-2" />
+            <div className="mt-4"><MapEmbed /></div>
             <dl className="mt-6 space-y-3 border-t border-line pt-6 text-sm">
               <div className="flex justify-between gap-4"><dt className="text-fg-muted">{c.info.phone}</dt><dd className="text-right"><Phones value={st.contact.phone} className="items-end" /></dd></div>
               <div className="flex justify-between gap-4"><dt className="text-fg-muted">{c.info.whatsapp}</dt><dd className="text-right"><Phones value={st.contact.whatsapp} whatsapp className="items-end" /></dd></div>

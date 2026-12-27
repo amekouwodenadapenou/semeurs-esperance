@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { useT, isPlaceholder } from '~/i18n'
 import { Logo } from '~/components/ui/Logo'
+import { MapButtons } from '~/components/ui/MapLinks'
 import { Phones, Placeholder, Value } from '~/components/ui/Placeholder'
 import { ArrowIcon, ButtonLink, HeartIcon } from '~/components/ui/Button'
 import { submitNewsletter } from '~/lib/forms'
@@ -124,7 +125,7 @@ export function Footer() {
             <ul className="mt-5 space-y-2 text-[0.95rem] leading-snug text-white/85">
               <li className="flex gap-3">
                 <Icon name="pin" />
-                <address className="not-italic">{a.line1}, {a.line2}, {a.city}</address>
+                <div><address className="not-italic">{a.line1}, {a.line2}, {a.city}</address><MapButtons tone="dark" className="mt-2" /></div>
               </li>
               <li className="flex gap-3">
                 <Icon name="phone" />

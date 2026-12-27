@@ -86,5 +86,10 @@
     "optional": "facultatif",
     "consentRequired": "Merci de cocher la case de consentement pour envoyer le formulaire."
   },
-  "map": "Voir sur la carte"
+  "map": "Voir sur la carte",
+  "mapGoogle": "Google Maps",
+  "mapWaze": "Waze",
+  "mapShow": "Afficher la carte",
+  "mapTitle": "Carte : siège de Semeurs d'Espérance",
+  "mapRoute": "Itinéraire"
 }
