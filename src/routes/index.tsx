@@ -112,7 +112,7 @@ function Hero() {
       <div className="hero-stage">
         <div className="hero-grid">
           <div className="hero-copy">
-            {/* Téléphone, tablette et petit ordinateur : les 5 photos en rangée au-dessus du titre, la première au centre */}
+            {/* Téléphone, tablette et petit ordinateur : les 5 photos en rangée au-dessus du titre, le Président (1re photo) au centre */}
             <ul className="hero-strip" aria-hidden="true">
               {[1, 3, 0, 2, 4].map((k) => photos[k]).map((src, i) => (
                 <li key={i} className="hero-strip-item profile" style={{ ['--d' as string]: `${120 + i * 110}ms` }}><Profile src={src} /></li>

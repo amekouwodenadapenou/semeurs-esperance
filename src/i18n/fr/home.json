@@ -81,8 +81,8 @@
     "article": "Article"
   },
   "heroPhotos": {
-    "p1": "/photos/hero-1.webp",
-    "p2": "/photos/hero-2.webp",
+    "p1": "/photos/hero-2.webp",
+    "p2": "/photos/hero-1.webp",
     "p3": "/photos/hero-3.webp",
     "p4": "/photos/hero-4.webp",
     "p5": "/photos/hero-5.webp"
