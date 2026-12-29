@@ -27,11 +27,11 @@ export const defaultActions: ActionItem[] = [
 ]
 
 export const defaultTeam: TeamMember[] = [
-  { id: 't1', name: 'TCHALA Hèzou Pyabalo', role: 'Président', photo_url: null },
-  { id: 't2', name: 'EGAH Amèvi', role: 'Vice-président(e)', photo_url: null },
-  { id: 't3', name: 'GBENADE Edoh Koffi S.', role: 'Secrétaire', photo_url: null },
+  { id: 't1', name: 'TCHALA Hèzou Pyabalo Gerard', role: 'Président', photo_url: null },
+  { id: 't2', name: 'EGAH Amèvi Benjamin', role: 'Vice-président(e)', photo_url: null },
+  { id: 't3', name: 'GBENADE Edoh Koffi Severin', role: 'Secrétaire', photo_url: null },
   { id: 't4', name: 'MANDJE Déafon Raphael', role: 'Organisateur et Trésorier', photo_url: null },
-  { id: 't5', name: 'Germaine Adjanou Esse', role: "Adjoint(e) à l'organisation et à la trésorerie", photo_url: null },
+  { id: 't5', name: 'Germaine Adjanou Esse', role: "Trésorière et organisatrice adjointe", photo_url: null },
 ]
 
 export const defaultNews: NewsItem[] = [

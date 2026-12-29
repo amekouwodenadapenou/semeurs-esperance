@@ -30,8 +30,8 @@ insert into public.news (slug, kind, title, excerpt, body, published_at, illustr
 on conflict (slug) do nothing;
 
 insert into public.team_members (name, role, sort_order) values
-('TCHALA Hèzou Pyabalo', 'Président', 1),
-('EGAH Amèvi', 'Vice-président(e)', 2),
-('GBENADE Edoh Koffi S.', 'Secrétaire', 3),
+('TCHALA Hèzou Pyabalo Gerard', 'Président', 1),
+('EGAH Amèvi Benjamin', 'Vice-président(e)', 2),
+('GBENADE Edoh Koffi Severin', 'Secrétaire', 3),
 ('MANDJE Déafon Raphael', 'Organisateur et Trésorier', 4),
-('Germaine Adjanou Esse', 'Adjoint(e) à l''organisation et à la trésorerie', 5);
+('Germaine Adjanou Esse', 'Trésorière et organisatrice adjointe', 5);
