@@ -1,6 +1,6 @@
 import { getDictionary, overridesFromMatches, type Dictionary } from '~/i18n'
 
-export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'http://localhost:3000'
+export const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? 'https://semeursdesperance.de'
 
 type SeoInput = {
   title: string
