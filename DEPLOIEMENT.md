@@ -71,6 +71,27 @@ Répétez ces deux étapes pour chaque administrateur. Pour retirer un accès :
 > Sans les variables Supabase, le site s'affiche quand même (textes par défaut), mais l'administration et les formulaires restent inactifs.
 > Après toute modification d'une variable commençant par `VITE_`, relancez un déploiement (**Deployments → … → Redeploy**) : ces valeurs sont intégrées au site au moment du build.
 
+### Variante — Héberger chez Hostinger (au lieu de Vercel)
+
+Le site tourne aussi comme application **Node.js** sur un hébergement Hostinger (offres Web ou Cloud).
+
+1. hPanel → **Sites web** → **Ajouter un site web** → **Application Node.js**.
+2. Choisissez **Importer depuis Git**, reliez votre compte GitHub, puis le dépôt `semeurs-esperance`, branche `main`.
+3. Réglages de build (normalement détectés tout seuls) :
+
+   | Réglage | Valeur |
+   | --- | --- |
+   | Framework | Nitro (ou « Autre ») |
+   | Version de Node.js | 22 |
+   | Commande de build | `npm run build` |
+   | Dossier de sortie | `.output` |
+   | Fichier d'entrée | `server/index.mjs` |
+
+4. Dans **Variables d'environnement**, ajoutez les mêmes variables que pour Vercel (tableau ci-dessus).
+5. Lancez le déploiement. Chaque `git push` sur `main` redéploie le site automatiquement.
+
+> Comme sur Vercel, une variable commençant par `VITE_` n'est prise en compte qu'après un nouveau build.
+
 ## Étape 4 — Relier Supabase à l'adresse du site
 
 Dans Supabase, **Authentication → URL Configuration** :
