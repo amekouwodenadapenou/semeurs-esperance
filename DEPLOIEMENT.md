@@ -103,16 +103,24 @@ C'est ce qui fait fonctionner le lien « Mot de passe oublié ».
 
 Connectez-vous ensuite sur `https://…/admin`.
 
-## Étape 5 — Envoi des reçus par e-mail (Resend)
+## Étape 5 — Envoi des reçus par e-mail (boîte mail Hostinger)
 
 Les reçus PDF sont **toujours** générés et téléchargeables dans l'administration. L'envoi par e-mail est un plus.
 
-1. Créez un compte sur https://resend.com → **API Keys → Create API key** → copiez-la dans `RESEND_API_KEY` sur Vercel (**Settings → Environment Variables**).
-2. Pour écrire aux donateurs, Resend exige un **nom de domaine vérifié** (ex. `semeursesperance.org`) :
-   **Domains → Add domain**, puis ajoutez chez votre registraire les enregistrements DNS indiqués.
-3. Renseignez `RECEIPT_FROM_EMAIL`, par exemple : `Semeurs d'Espérance <recus@semeursesperance.org>`.
+Les reçus partent de la boîte mail Hostinger de l'association, depuis l'adresse **contact@semeursdesperance.de** (alias de la boîte), avec cette même adresse pour les réponses.
 
-Tant qu'aucun domaine n'est vérifié, Resend n'autorise que les envois vers l'adresse de votre propre compte (utile pour tester avec `onboarding@resend.dev` comme expéditeur).
+Dans hPanel → **Sites web → semeursdesperance.de → Gérer → Variables d'environnement**, ajoutez (sans toucher aux autres) :
+
+| Nom | Valeur |
+| --- | --- |
+| `SMTP_USER` | l'adresse de la boîte mail Hostinger (celle qui sert à se connecter au webmail) |
+| `SMTP_PASSWORD` | le mot de passe de cette boîte mail |
+
+Enregistrez puis **redéployez**. Facultatif : `SMTP_HOST` (défaut `smtp.hostinger.com`), `SMTP_PORT` (défaut `465`), `SMTP_FROM` (pour forcer une autre adresse d'expédition).
+
+Si vous changez le mot de passe de la boîte mail, mettez aussi à jour `SMTP_PASSWORD`.
+
+**Variante — Resend** (utilisée seulement si `SMTP_USER`/`SMTP_PASSWORD` sont absents) : créez une clé sur https://resend.com, vérifiez-y votre domaine, puis renseignez `RESEND_API_KEY` et `RECEIPT_FROM_EMAIL` (ex. `Semeurs d'Espérance <contact@semeursdesperance.de>`).
 
 ## Étape 6 — Nom de domaine (quand vous l'aurez)
 

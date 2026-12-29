@@ -340,7 +340,7 @@
     "emailOk": "Reçu envoyé à {email}.",
     "emailSkipped": "Le reçu n'a pas été envoyé par e-mail : {reason}",
     "noEmail": "aucune adresse e-mail renseignée",
-    "noEmailService": "le service d'envoi d'e-mails n'est pas configuré (RESEND_API_KEY)",
+    "noEmailService": "l'envoi d'e-mails n'est pas configuré (SMTP_USER et SMTP_PASSWORD manquants)",
     "exportCsv": "Exporter en CSV",
     "totals": "Totaux {year}",
     "count": "{count} paiement(s)",

@@ -5,9 +5,11 @@
  * 2. Construit le PDF : logo, coordonnées, numéro unique, montant en chiffres
  *    et en lettres, motif.
  * 3. Le dépose dans le stockage privé « receipts ».
- * 4. L'envoie au donateur par e-mail (Resend), si demandé et configuré.
+ * 4. L'envoie au donateur par e-mail, si demandé et configuré :
+ *    boîte mail SMTP (Hostinger par défaut) ou, à défaut, Resend.
  */
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import nodemailer from 'nodemailer'
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib'
 import logoDataUrl from './assets/receipt-logo.png?inline'
 import { format, getDictionary, isPlaceholder } from '~/i18n'
@@ -26,7 +28,8 @@ export type ReceiptResult = {
 const color = (hex: string) => rgb(...hexToRgb01(hex))
 
 function env(name: string) {
-  return process.env[name] ?? (import.meta.env as Record<string, string | undefined>)[name]
+  const v = process.env[name] ?? (import.meta.env as Record<string, string | undefined>)[name]
+  return v && v.trim() ? v.trim() : undefined
 }
 
 function adminClient(): SupabaseClient {
@@ -176,11 +179,19 @@ export async function buildReceiptPdf(payment: Payment, overrides: Record<string
 }
 
 async function sendEmail(payment: Payment, pdf: Uint8Array, overrides: Record<string, string>) {
+  const smtpUser = env('SMTP_USER')
+  const smtpPass = env('SMTP_PASSWORD')
   const key = env('RESEND_API_KEY')
-  const from = env('RECEIPT_FROM_EMAIL')
-  if (!key || !from) return { sent: false, reason: 'noEmailService' as const }
-  if (!payment.payer_email) return { sent: false, reason: 'noEmail' as const }
+  const useSmtp = Boolean(smtpUser && smtpPass)
   const t = getDictionary('fr', overrides)
+  // Expéditeur SMTP : l'adresse de contact du site si elle est sur le même domaine que la boîte
+  // (ex. contact@semeursdesperance.de, alias de la boîte), sinon la boîte elle-même.
+  const contact = t.settings.contact.email
+  const sameDomain = !isPlaceholder(contact) && smtpUser?.split('@')[1]?.toLowerCase() === contact.split('@')[1]?.toLowerCase()
+  const smtpFrom = env('SMTP_FROM') ?? (sameDomain ? contact : smtpUser)
+  const from = env('RECEIPT_FROM_EMAIL') ?? (useSmtp ? `"${t.common.org.name}" <${smtpFrom}>` : undefined)
+  if (!from || (!useSmtp && !key)) return { sent: false, reason: 'noEmailService' as const }
+  if (!payment.payer_email) return { sent: false, reason: 'noEmail' as const }
   const r = t.admin.receipt
   const vars = {
     name: payment.payer_name,
@@ -189,16 +200,42 @@ async function sendEmail(payment: Payment, pdf: Uint8Array, overrides: Record<st
     amount: money(Number(payment.amount), payment.currency),
     date: dateFr(payment.paid_at),
   }
+  const replyTo = isPlaceholder(t.settings.contact.email) ? undefined : t.settings.contact.email
+  const filename = `recu-${payment.receipt_number}.pdf`
+
+  if (useSmtp) {
+    try {
+      const port = Number(env('SMTP_PORT') ?? 465)
+      const transport = nodemailer.createTransport({
+        host: env('SMTP_HOST') ?? 'smtp.hostinger.com',
+        port,
+        secure: port === 465,
+        auth: { user: smtpUser, pass: smtpPass },
+      })
+      await transport.sendMail({
+        from,
+        to: payment.payer_email,
+        replyTo,
+        subject: format(r.emailSubject, vars),
+        text: format(r.emailBody, vars),
+        attachments: [{ filename, content: Buffer.from(pdf), contentType: 'application/pdf' }],
+      })
+      return { sent: true as const }
+    } catch (err) {
+      return { sent: false, reason: `SMTP : ${(err as Error).message.slice(0, 200)}` }
+    }
+  }
+
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from,
       to: [payment.payer_email],
-      reply_to: isPlaceholder(t.settings.contact.email) ? undefined : t.settings.contact.email,
+      reply_to: replyTo,
       subject: format(r.emailSubject, vars),
       text: format(r.emailBody, vars),
-      attachments: [{ filename: `recu-${payment.receipt_number}.pdf`, content: Buffer.from(pdf).toString('base64') }],
+      attachments: [{ filename, content: Buffer.from(pdf).toString('base64') }],
     }),
   })
   if (!res.ok) return { sent: false, reason: `Resend ${res.status} : ${(await res.text()).slice(0, 200)}` }
