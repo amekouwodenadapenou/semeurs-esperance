@@ -335,7 +335,7 @@ insert into public.team_members (name, role, sort_order) values
 ('TCHALA Hèzou Pyabalo', 'Président', 1),
 ('EGAH Amèvi', 'Vice-président(e)', 2),
 ('GBENADE Edoh Koffi S.', 'Secrétaire', 3),
-('MANDJE Déafon et Germaine Adjanou Esse', 'Organisateur et Trésorier', 4);
+('MANDJE Déafon Raphael et Germaine Adjanou Esse', 'Organisateur et Trésorier', 4);
 
 -- >>> supabase/migrations/0003_gallery.sql
 -- =============================================================================

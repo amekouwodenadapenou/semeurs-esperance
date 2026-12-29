@@ -30,7 +30,7 @@ export const defaultTeam: TeamMember[] = [
   { id: 't1', name: 'TCHALA Hèzou Pyabalo', role: 'Président', photo_url: null },
   { id: 't2', name: 'EGAH Amèvi', role: 'Vice-président(e)', photo_url: null },
   { id: 't3', name: 'GBENADE Edoh Koffi S.', role: 'Secrétaire', photo_url: null },
-  { id: 't4', name: 'MANDJE Déafon et Germaine Adjanou Esse', role: 'Organisateur et Trésorier', photo_url: null },
+  { id: 't4', name: 'MANDJE Déafon Raphael et Germaine Adjanou Esse', role: 'Organisateur et Trésorier', photo_url: null },
 ]
 
 export const defaultNews: NewsItem[] = [

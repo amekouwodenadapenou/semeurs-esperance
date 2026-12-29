@@ -163,10 +163,12 @@ export async function buildReceiptPdf(payment: Payment, overrides: Record<string
   y -= 10
   for (const l of wrap(pdfSafe(r.thanks), serifItalic, 12, width - 2 * M)) { draw(l, M, y, 12, serifItalic, brand.forestDark); y -= 16 }
   y -= 40
-  const sig = r.signature
+  const sigRole = isPlaceholder(t.settings.receipt.signatoryRole) ? r.signature : t.settings.receipt.signatoryRole
+  const sigName = t.settings.receipt.signatoryName
   const sigX = width - M - 200
   page.drawLine({ start: { x: sigX, y }, end: { x: width - M, y }, thickness: 0.6, color: color(brand.inkSoft) })
-  draw(sig, sigX, y - 14, 9, sans, brand.inkSoft)
+  draw(pdfSafe(sigRole), sigX, y - 14, 9, sans, brand.inkSoft)
+  if (!isPlaceholder(sigName) && sigName.trim()) draw(pdfSafe(sigName), sigX, y - 28, 10, sansBold, brand.ink)
 
   // Pied de page
   page.drawLine({ start: { x: M, y: 62 }, end: { x: width - M, y: 62 }, thickness: 0.5, color: color(brand.cream) })

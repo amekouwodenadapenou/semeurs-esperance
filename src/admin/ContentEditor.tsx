@@ -160,6 +160,7 @@ export function SettingsEditor() {
     [a.settings.groups.donate, Object.keys(flat).filter((k) => k.startsWith('settings.donate.'))],
     [a.settings.groups.membership, Object.keys(flat).filter((k) => k.startsWith('settings.membership.'))],
     [a.settings.groups.legal, Object.keys(flat).filter((k) => k.startsWith('settings.legal.'))],
+    [a.settings.groups.receipt, Object.keys(flat).filter((k) => k.startsWith('settings.receipt.'))],
     [a.settings.groups.other, ['settings.zones', 'settings.assembly.location', 'settings.assembly.time']],
   ]
   if (loading) return <p className="text-fg-muted">{a.common.loading}</p>

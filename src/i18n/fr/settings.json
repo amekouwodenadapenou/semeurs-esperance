@@ -37,5 +37,9 @@
   "membership": {
     "entryFee": "[À compléter]",
     "annualFee": "[À compléter]"
+  },
+  "receipt": {
+    "signatoryRole": "Pour l'association, le Trésorier",
+    "signatoryName": "MANDJE Déafon Raphael"
   }
 }

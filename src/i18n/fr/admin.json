@@ -118,7 +118,8 @@
       "legal": "Informations légales",
       "other": "Interventions & Assemblée générale",
       "donate": "Moyens de don et campagne",
-      "membership": "Cotisations (montants fixés par l'Assemblée générale)"
+      "membership": "Cotisations (montants fixés par l'Assemblée générale)",
+      "receipt": "Reçus (signataire)"
     },
     "labels": {
       "settings.contact.phone": "Téléphone",
@@ -147,7 +148,9 @@
       "settings.membership.entryFee": "Droit d'entrée",
       "settings.membership.annualFee": "Cotisation annuelle",
       "settings.contact.mapQuery": "Adresse ou repère pour la carte (Google Maps, Waze)",
-      "settings.contact.gps": "Coordonnées GPS précises du siège, ex. 6.1725, 1.2314 (facultatif, plus précis)"
+      "settings.contact.gps": "Coordonnées GPS précises du siège, ex. 6.1725, 1.2314 (facultatif, plus précis)",
+      "settings.receipt.signatoryRole": "Fonction du signataire (sous le trait)",
+      "settings.receipt.signatoryName": "Nom du signataire"
     }
   },
   "fields": {
