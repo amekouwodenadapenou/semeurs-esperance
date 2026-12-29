@@ -25,10 +25,8 @@ Chaque modification envoyée sur cette branche est mise en ligne automatiquement
    - Nom : `semeurs-esperance`
    - Région : **West EU (Paris ou Frankfurt)**, la plus proche du Togo.
    - Notez le mot de passe de la base dans un endroit sûr.
-2. Menu **SQL Editor** → **New query** :
-   - copiez tout le contenu de `supabase/migrations/0001_schema.sql`, cliquez **Run** ;
-   - recommencez avec `supabase/migrations/0002_seed.sql` (actions, équipe, premières actualités).
-   - puis avec `supabase/migrations/0003_gallery.sql` (la galerie photos).
+2. Menu **SQL Editor** → **New query** : copiez tout le contenu de `supabase/installation-complete.sql`, puis cliquez **Run**. Ce fichier unique crée les tables, la sécurité, les espaces de stockage (photos, reçus), la galerie et les données de départ (actions, équipe, premières actualités).
+   (Il regroupe `0001_schema.sql`, `0002_seed.sql` et `0003_gallery.sql` : inutile de les lancer en plus.)
 3. Menu **Project Settings → API** (ou **API Keys**). Notez :
    - l'**URL du projet** (`https://xxxx.supabase.co`) ;
    - la clé **anon / publishable** (publique) ;
@@ -98,8 +96,8 @@ Le site tourne aussi comme application **Node.js** sur un hébergement Hostinger
 
 Dans Supabase, **Authentication → URL Configuration** :
 
-- **Site URL** : l'adresse du site (ex. `https://semeurs-esperance.vercel.app`) ;
-- **Redirect URLs** : ajoutez `https://semeurs-esperance.vercel.app/admin/mot-de-passe`.
+- **Site URL** : `https://semeursdesperance.de` ;
+- **Redirect URLs** : ajoutez `https://semeursdesperance.de/admin/mot-de-passe`.
 
 C'est ce qui fait fonctionner le lien « Mot de passe oublié ».
 
