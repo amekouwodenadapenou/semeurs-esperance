@@ -120,6 +120,8 @@ Enregistrez puis **redéployez**. Facultatif : `SMTP_HOST` (défaut `smtp.hostin
 
 Si vous changez le mot de passe de la boîte mail, mettez aussi à jour `SMTP_PASSWORD`.
 
+Les mêmes réglages servent aux **alertes des formulaires** : chaque message du formulaire de contact, chaque candidature bénévole ou adhésion et chaque inscription à la lettre d'information est aussi envoyé par e-mail à l'adresse de contact du site (contact@semeursdesperance.de). Répondre à cet e-mail écrit directement à l'expéditeur. Facultatif : `NOTIFY_EMAIL` pour recevoir ces alertes à une autre adresse.
+
 **Variante — Resend** (utilisée seulement si `SMTP_USER`/`SMTP_PASSWORD` sont absents) : créez une clé sur https://resend.com, vérifiez-y votre domaine, puis renseignez `RESEND_API_KEY` et `RECEIPT_FROM_EMAIL` (ex. `Semeurs d'Espérance <contact@semeursdesperance.de>`).
 
 ## Étape 6 — Nom de domaine (quand vous l'aurez)

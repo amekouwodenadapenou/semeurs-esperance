@@ -28,7 +28,14 @@ export const submitContact = createServerFn({ method: 'POST' })
     if (bad.length) return { ok: false, error: 'invalid', fields: bad }
     if (!supabase) return { ok: false, error: 'notConfigured' }
     const { error } = await supabase.from('messages').insert(row)
-    return error ? { ok: false, error: 'server' } : { ok: true }
+    if (error) return { ok: false, error: 'server' }
+    const { notifyAssociation } = await import('~/server/notify')
+    await notifyAssociation({
+      subject: `[Site] ${row.subject} — ${row.name}`,
+      replyTo: row.email,
+      lines: [['Formulaire', 'Contact'], ['Nom', row.name], ['E-mail', row.email], ['Sujet', row.subject], ['Message', `\n${row.message}`]],
+    })
+    return { ok: true }
   })
 
 /**
@@ -48,7 +55,14 @@ export const submitNewsletter = createServerFn({ method: 'POST' })
       subject: clean(data.subject, 200),
       message: clean(data.message, 500),
     })
-    return error ? { ok: false, error: 'server' } : { ok: true }
+    if (error) return { ok: false, error: 'server' }
+    const { notifyAssociation } = await import('~/server/notify')
+    await notifyAssociation({
+      subject: `[Site] Nouvelle inscription à la lettre d'information — ${email}`,
+      replyTo: email,
+      lines: [['Formulaire', "Lettre d'information"], ['E-mail', email]],
+    })
+    return { ok: true }
   })
 
 export type ApplicationInput = {
@@ -89,5 +103,17 @@ export const submitApplication = createServerFn({ method: 'POST' })
     if (bad.length) return { ok: false, error: 'invalid', fields: bad }
     if (!supabase) return { ok: false, error: 'notConfigured' }
     const { error } = await supabase.from('applications').insert(row)
-    return error ? { ok: false, error: 'server' } : { ok: true }
+    if (error) return { ok: false, error: 'server' }
+    const label = kind === 'membre' ? `Demande d'adhésion${row.category ? ` (membre ${row.category})` : ''}` : 'Candidature bénévole'
+    const { notifyAssociation } = await import('~/server/notify')
+    await notifyAssociation({
+      subject: `[Site] ${label} — ${row.first_name} ${row.last_name}`,
+      replyTo: row.email,
+      lines: [
+        ['Formulaire', label], ['Prénom', row.first_name], ['Nom', row.last_name], ['E-mail', row.email],
+        ['Téléphone', row.phone], ['Ville', row.city], ["Centres d'intérêt", row.interests.join(', ')],
+        ['Disponibilités', row.availability], ['Message', row.message ? `\n${row.message}` : null],
+      ],
+    })
+    return { ok: true }
   })
