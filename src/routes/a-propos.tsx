@@ -108,7 +108,7 @@ function AboutPage() {
       <section aria-labelledby="equipe" className="bg-muted">
         <div className="container-page section">
           <SectionHeader id="equipe" eyebrow={a.team.eyebrow} title={a.team.title} text={a.team.text} />
-          <ul className="mt-8 sm:mt-10 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
+          <ul className="mt-8 sm:mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5">
             {team.map((m) => (
               <li key={m.id} className="card overflow-hidden">
                 {m.photo_url ? (
