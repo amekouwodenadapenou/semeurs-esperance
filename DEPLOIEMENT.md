@@ -90,6 +90,8 @@ Le site tourne aussi comme application **Node.js** sur un hébergement Hostinger
 4. Dans **Variables d'environnement**, ajoutez les mêmes variables que pour Vercel (tableau ci-dessus).
 5. Lancez le déploiement. Chaque `git push` sur `main` redéploie le site automatiquement.
 
+> **État actuel :** le site est en ligne sur **https://semeursdesperance.de** (hébergement Hostinger), relié au dépôt GitHub `semeurs-esperance`, branche `main`. Chaque modification enregistrée sur cette branche est mise en ligne automatiquement en moins d'une minute.
+
 > Comme sur Vercel, une variable commençant par `VITE_` n'est prise en compte qu'après un nouveau build.
 
 ## Étape 4 — Relier Supabase à l'adresse du site
