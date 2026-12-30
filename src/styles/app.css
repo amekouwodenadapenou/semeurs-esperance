@@ -568,14 +568,14 @@
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes zoomIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
 
-/* Visuel d'accueil : l'Afrique en photo, en arrière-plan discret derrière le titre */
+/* Visuel d'accueil : la carte du Togo en photo, en arrière-plan discret derrière le titre */
 @layer components {
   .bd-africa {
-    position: absolute; left: 50%; top: 53%; width: auto; height: min(88%, 44rem); max-width: 96%;
+    position: absolute; left: 50%; top: 52%; width: auto; height: min(94%, 48rem); max-width: 96%;
     object-fit: contain; translate: -50% -50%; --africa-op: 0.2; opacity: var(--africa-op);
     animation: africaIn 1.6s var(--ease-out) 0.2s both, africaFloat 14s ease-in-out 2s infinite alternate;
   }
-  @media (max-width: 1023px) { .bd-africa { top: 50%; height: min(70%, 34rem); --africa-op: 0.14; } }
+  @media (max-width: 1023px) { .bd-africa { top: 50%; height: min(80%, 36rem); --africa-op: 0.14; } }
   @media (prefers-reduced-motion: reduce) { .bd-africa { animation: none; } }
 }
 @keyframes africaIn { from { opacity: 0; scale: 0.94; } to { opacity: var(--africa-op, 0.2); scale: 1; } }
