@@ -57,7 +57,7 @@ export function Footer() {
   const columns: Array<{ title: string; items: Array<{ label: string; to?: string; hash?: string; href?: string; external?: boolean }> }> = [
     { title: f.groups.association, items: [
       { label: nav.about, to: '/a-propos' }, { label: nav.values, to: '/nos-valeurs' },
-      { label: nav.actions, to: '/nos-actions' }, { label: nav.news, to: '/actualites' }, { label: nav.gallery, to: '/galerie' },
+      { label: nav.actions, to: '/nos-actions' }, { label: nav.projects, to: '/nos-projets' }, { label: nav.news, to: '/actualites' }, { label: nav.gallery, to: '/galerie' },
     ] },
     { title: f.groups.engage, items: [
       { label: nav.donate, to: '/faire-un-don' }, { label: nav.joinLong, to: '/devenir-membre' },

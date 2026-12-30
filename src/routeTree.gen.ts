@@ -19,6 +19,7 @@ import { Route as FaireUnDonRouteImport } from './routes/faire-un-don'
 import { Route as GalerieRouteImport } from './routes/galerie'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
 import { Route as NosActionsRouteImport } from './routes/nos-actions'
+import { Route as NosProjetsRouteImport } from './routes/nos-projets'
 import { Route as NosValeursRouteImport } from './routes/nos-valeurs'
 import { Route as ActualitesIndexRouteImport } from './routes/actualites.index'
 import { Route as ActualitesSlugRouteImport } from './routes/actualites.$slug'
@@ -35,6 +36,7 @@ import { Route as AdminMotDePasseRouteImport } from './routes/admin.mot-de-passe
 import { Route as AdminPaiementsRouteImport } from './routes/admin.paiements'
 import { Route as AdminPartenairesRouteImport } from './routes/admin.partenaires'
 import { Route as AdminPhotosRouteImport } from './routes/admin.photos'
+import { Route as AdminProjetsRouteImport } from './routes/admin.projets'
 import { Route as AdminTextesRouteImport } from './routes/admin.textes'
 
 const IndexRoute = IndexRouteImport.update({
@@ -85,6 +87,11 @@ const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
 const NosActionsRoute = NosActionsRouteImport.update({
   id: '/nos-actions',
   path: '/nos-actions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NosProjetsRoute = NosProjetsRouteImport.update({
+  id: '/nos-projets',
+  path: '/nos-projets',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NosValeursRoute = NosValeursRouteImport.update({
@@ -167,6 +174,11 @@ const AdminPhotosRoute = AdminPhotosRouteImport.update({
   path: '/photos',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminProjetsRoute = AdminProjetsRouteImport.update({
+  id: '/projets',
+  path: '/projets',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminTextesRoute = AdminTextesRouteImport.update({
   id: '/textes',
   path: '/textes',
@@ -184,6 +196,7 @@ export interface FileRoutesByFullPath {
   '/galerie': typeof GalerieRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/nos-actions': typeof NosActionsRoute
+  '/nos-projets': typeof NosProjetsRoute
   '/nos-valeurs': typeof NosValeursRoute
   '/actualites/$slug': typeof ActualitesSlugRoute
   '/admin/actions': typeof AdminActionsRoute
@@ -198,6 +211,7 @@ export interface FileRoutesByFullPath {
   '/admin/paiements': typeof AdminPaiementsRoute
   '/admin/partenaires': typeof AdminPartenairesRoute
   '/admin/photos': typeof AdminPhotosRoute
+  '/admin/projets': typeof AdminProjetsRoute
   '/admin/textes': typeof AdminTextesRoute
   '/actualites/': typeof ActualitesIndexRoute
   '/admin/': typeof AdminIndexRoute
@@ -212,6 +226,7 @@ export interface FileRoutesByTo {
   '/galerie': typeof GalerieRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/nos-actions': typeof NosActionsRoute
+  '/nos-projets': typeof NosProjetsRoute
   '/nos-valeurs': typeof NosValeursRoute
   '/actualites/$slug': typeof ActualitesSlugRoute
   '/admin/actions': typeof AdminActionsRoute
@@ -226,6 +241,7 @@ export interface FileRoutesByTo {
   '/admin/paiements': typeof AdminPaiementsRoute
   '/admin/partenaires': typeof AdminPartenairesRoute
   '/admin/photos': typeof AdminPhotosRoute
+  '/admin/projets': typeof AdminProjetsRoute
   '/admin/textes': typeof AdminTextesRoute
   '/actualites': typeof ActualitesIndexRoute
   '/admin': typeof AdminIndexRoute
@@ -242,6 +258,7 @@ export interface FileRoutesById {
   '/galerie': typeof GalerieRoute
   '/mentions-legales': typeof MentionsLegalesRoute
   '/nos-actions': typeof NosActionsRoute
+  '/nos-projets': typeof NosProjetsRoute
   '/nos-valeurs': typeof NosValeursRoute
   '/actualites/$slug': typeof ActualitesSlugRoute
   '/admin/actions': typeof AdminActionsRoute
@@ -256,6 +273,7 @@ export interface FileRoutesById {
   '/admin/paiements': typeof AdminPaiementsRoute
   '/admin/partenaires': typeof AdminPartenairesRoute
   '/admin/photos': typeof AdminPhotosRoute
+  '/admin/projets': typeof AdminProjetsRoute
   '/admin/textes': typeof AdminTextesRoute
   '/actualites/': typeof ActualitesIndexRoute
   '/admin/': typeof AdminIndexRoute
@@ -273,6 +291,7 @@ export interface FileRouteTypes {
     | '/galerie'
     | '/mentions-legales'
     | '/nos-actions'
+    | '/nos-projets'
     | '/nos-valeurs'
     | '/actualites/$slug'
     | '/admin/actions'
@@ -287,6 +306,7 @@ export interface FileRouteTypes {
     | '/admin/paiements'
     | '/admin/partenaires'
     | '/admin/photos'
+    | '/admin/projets'
     | '/admin/textes'
     | '/actualites/'
     | '/admin/'
@@ -301,6 +321,7 @@ export interface FileRouteTypes {
     | '/galerie'
     | '/mentions-legales'
     | '/nos-actions'
+    | '/nos-projets'
     | '/nos-valeurs'
     | '/actualites/$slug'
     | '/admin/actions'
@@ -315,6 +336,7 @@ export interface FileRouteTypes {
     | '/admin/paiements'
     | '/admin/partenaires'
     | '/admin/photos'
+    | '/admin/projets'
     | '/admin/textes'
     | '/actualites'
     | '/admin'
@@ -330,6 +352,7 @@ export interface FileRouteTypes {
     | '/galerie'
     | '/mentions-legales'
     | '/nos-actions'
+    | '/nos-projets'
     | '/nos-valeurs'
     | '/actualites/$slug'
     | '/admin/actions'
@@ -344,6 +367,7 @@ export interface FileRouteTypes {
     | '/admin/paiements'
     | '/admin/partenaires'
     | '/admin/photos'
+    | '/admin/projets'
     | '/admin/textes'
     | '/actualites/'
     | '/admin/'
@@ -360,6 +384,7 @@ export interface RootRouteChildren {
   GalerieRoute: typeof GalerieRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
   NosActionsRoute: typeof NosActionsRoute
+  NosProjetsRoute: typeof NosProjetsRoute
   NosValeursRoute: typeof NosValeursRoute
   ActualitesSlugRoute: typeof ActualitesSlugRoute
   ActualitesIndexRoute: typeof ActualitesIndexRoute
@@ -435,6 +460,13 @@ declare module '@tanstack/react-router' {
       path: '/nos-actions'
       fullPath: '/nos-actions'
       preLoaderRoute: typeof NosActionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nos-projets': {
+      id: '/nos-projets'
+      path: '/nos-projets'
+      fullPath: '/nos-projets'
+      preLoaderRoute: typeof NosProjetsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/nos-valeurs': {
@@ -549,6 +581,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPhotosRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/projets': {
+      id: '/admin/projets'
+      path: '/projets'
+      fullPath: '/admin/projets'
+      preLoaderRoute: typeof AdminProjetsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/textes': {
       id: '/admin/textes'
       path: '/textes'
@@ -572,6 +611,7 @@ interface AdminRouteChildren {
   AdminPaiementsRoute: typeof AdminPaiementsRoute
   AdminPartenairesRoute: typeof AdminPartenairesRoute
   AdminPhotosRoute: typeof AdminPhotosRoute
+  AdminProjetsRoute: typeof AdminProjetsRoute
   AdminTextesRoute: typeof AdminTextesRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -589,6 +629,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminPaiementsRoute: AdminPaiementsRoute,
   AdminPartenairesRoute: AdminPartenairesRoute,
   AdminPhotosRoute: AdminPhotosRoute,
+  AdminProjetsRoute: AdminProjetsRoute,
   AdminTextesRoute: AdminTextesRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
@@ -606,6 +647,7 @@ const rootRouteChildren: RootRouteChildren = {
   GalerieRoute: GalerieRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
   NosActionsRoute: NosActionsRoute,
+  NosProjetsRoute: NosProjetsRoute,
   NosValeursRoute: NosValeursRoute,
   ActualitesSlugRoute: ActualitesSlugRoute,
   ActualitesIndexRoute: ActualitesIndexRoute,

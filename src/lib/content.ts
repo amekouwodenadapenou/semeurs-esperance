@@ -6,7 +6,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { supabase } from './supabase'
 import { defaultActions, defaultNews, defaultTeam } from '~/data/defaults'
-import type { ActionItem, GalleryPhoto, NewsItem, Partner, TeamMember } from './types'
+import type { ActionItem, GalleryPhoto, NewsItem, Partner, Project, TeamMember } from './types'
 import type { ContentOverrides } from '~/i18n'
 
 /**
@@ -74,6 +74,17 @@ export const getGallery = createServerFn({ method: 'GET' }).handler(async (): Pr
       .from('gallery_photos').select('id, image_url, caption, category, taken_on')
       .eq('published', true).order('sort_order').order('taken_on', { ascending: false, nullsFirst: false })
     return !error && data ? (data as GalleryPhoto[]) : []
+  })
+})
+
+export const getProjects = createServerFn({ method: 'GET' }).handler(async (): Promise<Project[]> => {
+  if (!supabase) return []
+  const sb = supabase
+  return cached('projects', async () => {
+    const { data, error } = await sb
+      .from('projects').select('id, title, category, summary, description, location, completed_on, beneficiaries, image_url')
+      .eq('published', true).order('sort_order').order('completed_on', { ascending: false, nullsFirst: false })
+    return !error && data ? (data as Project[]) : []
   })
 })
 

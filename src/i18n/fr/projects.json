@@ -1,0 +1,52 @@
+{
+  "seo": {
+    "title": "Nos projets réalisés — Semeurs d'Espérance",
+    "description": "Les réalisations de Semeurs d'Espérance au Togo : salles de classe, forages d'eau potable et actions de sensibilisation, avec le lieu et la date de chaque projet."
+  },
+  "hero": {
+    "eyebrow": "Nos projets réalisés",
+    "title": "Ce que nous avons semé ensemble",
+    "lead": "Chaque projet terminé est le fruit de vos dons et de l'engagement de nos bénévoles. Voici, projet par projet, ce qui a été réalisé sur le terrain."
+  },
+  "filters": {
+    "label": "Filtrer les projets",
+    "all": "Tous",
+    "education": "Éducation",
+    "water": "Eau potable",
+    "advocacy": "Sensibilisation",
+    "association": "Vie associative"
+  },
+  "count": "{count} projet(s)",
+  "emptyFilter": "Aucun projet dans cette catégorie pour le moment.",
+  "labels": {
+    "location": "Lieu",
+    "date": "Réalisé le",
+    "beneficiaries": "Bénéficiaires",
+    "more": "Lire la suite",
+    "less": "Réduire"
+  },
+  "emptyTitle": "Nos premiers projets sont en préparation",
+  "emptyText": "Semeurs d'Espérance est née en novembre 2025. Nos premières salles de classe et nos premiers forages sont en cours de financement : chaque projet terminé sera présenté ici, avec le lieu, la date et des photos.",
+  "emptyNote": "[À compléter] Les projets réalisés seront ajoutés depuis l'administration.",
+  "steps": {
+    "title": "Comment naît un projet",
+    "items": [
+      {
+        "title": "Écouter",
+        "text": "Nous identifions avec les communautés et les écoles un besoin concret : une salle de classe, un point d'eau, un soutien aux élèves."
+      },
+      {
+        "title": "Financer",
+        "text": "Vos dons, les cotisations et nos partenaires réunissent les fonds nécessaires au projet."
+      },
+      {
+        "title": "Réaliser",
+        "text": "Le projet est mené sur le terrain, avec les personnes concernées."
+      },
+      {
+        "title": "Rendre compte",
+        "text": "Chaque projet est présenté ici et les comptes sont présentés en Assemblée générale."
+      }
+    ]
+  }
+}

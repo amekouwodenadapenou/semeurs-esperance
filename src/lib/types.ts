@@ -53,3 +53,8 @@ export type Payment = {
   notes: string | null
   created_at: string
 }
+
+export type Project = {
+  id: string; title: string; category: GalleryCategory; summary: string | null; description: string | null
+  location: string | null; completed_on: string | null; beneficiaries: string | null; image_url: string | null
+}

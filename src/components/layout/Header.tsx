@@ -31,7 +31,7 @@ export function Header() {
               <li key={item.to}>
                 <Link
                   to={item.to}
-                  className="nav-link whitespace-nowrap px-2 py-2 xl:px-3"
+                  className="nav-link whitespace-nowrap px-1.5 py-2 text-[0.9rem] xl:px-2.5 xl:text-base"
                   activeProps={{ className: 'is-active' }}
                 >
                   {t.common.nav[item.key]}
@@ -42,7 +42,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <div className="hidden md:block lg:hidden xl:block">
+          <div className="hidden md:block lg:hidden 2xl:block">
             <ButtonLink to="/devenir-membre" variant="outline">{t.common.nav.join}</ButtonLink>
           </div>
           <ButtonLink to="/faire-un-don" variant="donate" className="!h-10 !px-2.5 !text-[0.8rem] min-[360px]:!px-3.5 min-[360px]:!text-sm sm:!h-11 sm:!px-5 sm:!text-[0.95rem]">
@@ -99,7 +99,7 @@ export function FloatingNav() {
   return (
     <div className={`floating-nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="mx-auto max-w-[78rem] px-6">
-        <div className="floating-nav-bar flex h-15 items-center justify-between gap-4 rounded-full bg-surface/95 py-2 pl-5 pr-2 shadow-[var(--shadow-lift)] ring-1 ring-line/60 backdrop-blur-md">
+        <div className="floating-nav-bar flex h-15 items-center justify-between gap-2 rounded-full bg-surface/95 py-2 pl-4 pr-2 xl:gap-4 xl:pl-5 shadow-[var(--shadow-lift)] ring-1 ring-line/60 backdrop-blur-md">
           <Link to="/" aria-label={`${t.common.org.name} — ${t.common.nav.home}`} className="shrink-0">
             <Logo />
           </Link>
@@ -107,7 +107,7 @@ export function FloatingNav() {
             <ul className="flex items-center gap-1">
               {mainNav.slice(1).map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="nav-link whitespace-nowrap px-2 py-2 xl:px-3.5" activeProps={{ className: 'is-active' }}>
+                  <Link to={item.to} className="nav-link whitespace-nowrap px-1 py-2 text-[0.9rem] xl:px-2.5 xl:text-base" activeProps={{ className: 'is-active' }}>
                     {t.common.nav[item.key]}
                   </Link>
                 </li>
@@ -115,7 +115,7 @@ export function FloatingNav() {
             </ul>
           </nav>
           <div className="flex items-center gap-2">
-            <div className="hidden xl:block"><ButtonLink to="/devenir-membre" variant="outline">{t.common.nav.join}</ButtonLink></div>
+            <div className="hidden 2xl:block"><ButtonLink to="/devenir-membre" variant="outline">{t.common.nav.join}</ButtonLink></div>
             <ButtonLink to="/faire-un-don" variant="donate" className="whitespace-nowrap"><HeartIcon className="size-4" /> {t.common.nav.donate}</ButtonLink>
           </div>
         </div>

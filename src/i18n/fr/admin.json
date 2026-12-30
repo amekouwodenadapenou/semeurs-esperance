@@ -50,7 +50,8 @@
     "members": "Adhérents",
     "groupMoney": "Finances",
     "payments": "Dons & cotisations",
-    "password": "Mot de passe"
+    "password": "Mot de passe",
+    "projects": "Projets réalisés"
   },
   "common": {
     "add": "Ajouter",
@@ -190,7 +191,9 @@
     "joinedAt": "Date d'adhésion",
     "notes": "Notes internes",
     "caption": "Légende",
-    "takenOn": "Date de la photo"
+    "takenOn": "Date de la photo",
+    "completedOn": "Date de réalisation",
+    "beneficiaries": "Bénéficiaires (ex. : 120 élèves)"
   },
   "options": {
     "actionCategory": {
@@ -257,6 +260,12 @@
       "water": "Eau potable",
       "advocacy": "Sensibilisation",
       "association": "Vie associative"
+    },
+    "projectCategory": {
+      "education": "Éducation",
+      "water": "Eau potable",
+      "advocacy": "Sensibilisation",
+      "association": "Vie associative"
     }
   },
   "pages": {
@@ -294,6 +303,10 @@
     "gallery": {
       "title": "Galerie",
       "lead": "Les photos affichées sur la page Galerie. Ajoutez une photo, une légende, une catégorie et la date de prise de vue."
+    },
+    "projects": {
+      "title": "Projets réalisés",
+      "lead": "Les projets terminés affichés sur la page « Nos projets réalisés ». N'ajoutez que des projets réellement réalisés, avec leur lieu, leur date et une photo."
     }
   },
   "media": {
