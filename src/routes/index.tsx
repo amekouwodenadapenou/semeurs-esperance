@@ -1,3 +1,4 @@
+import { SeedSignature } from '~/components/SeedSignature'
 import { HeroBackdrop } from '~/components/illustrations/HeroBackdrop'
 import { rnd } from '~/components/illustrations'
 import { createFileRoute, Link } from '@tanstack/react-router'
@@ -157,18 +158,21 @@ function Intro() {
   return (
     <section className="bg-muted">
       <div className="container-page section grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
-        <div>
+        <div data-reveal="left">
           <p className="eyebrow">{i.eyebrow}</p>
           <blockquote className="mt-5">
             <p className="font-display text-3xl leading-tight text-fg sm:text-[2.6rem]">{i.quote}</p>
             <footer className="mt-4 text-fg-muted">— {i.ref}</footer>
           </blockquote>
         </div>
-        <div className="flex flex-col justify-end">
+        <div className="flex flex-col justify-end gap-6 sm:flex-row sm:items-end lg:flex-col lg:items-start xl:flex-row xl:items-end">
+          <SeedSignature className="size-32 shrink-0 sm:size-40" />
+          <div data-reveal="right">
           <p className="text-lg text-fg-muted sm:text-xl">{i.text}</p>
           <Link to="/a-propos" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary hover:underline">
             {i.link} <ArrowIcon />
           </Link>
+          </div>
         </div>
       </div>
     </section>
@@ -181,10 +185,10 @@ function Actions({ items }: { items: ActionItem[] }) {
   return (
     <section aria-labelledby="actions-titre" className="container-page section">
       <SectionHeader id="actions-titre" eyebrow={a.eyebrow} title={a.title} text={a.text} />
-      <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
+      <ul data-reveal="stagger" className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
         {items.slice(0, 3).map((item) => (
-          <li key={item.id} className="card group flex flex-col overflow-hidden transition-shadow hover:shadow-[var(--shadow-lift)]">
-            <Visual imageUrl={item.image_url} category={item.category} alt={item.title} />
+          <li key={item.id} className="card card-hover group flex flex-col overflow-hidden">
+            <div className="card-media"><Visual imageUrl={item.image_url} category={item.category} alt={item.title} className="aspect-[4/3] w-full" /></div>
             <div className="flex flex-1 flex-col p-7">
               {item.tag && <span className={`w-fit rounded-lg px-3 py-1 text-[0.82rem] font-semibold leading-snug ${chip[item.category]}`}>{item.tag}</span>}
               <h3 className="mt-4 text-2xl">{item.title}</h3>
@@ -204,7 +208,7 @@ function Actions({ items }: { items: ActionItem[] }) {
 /** Foi : étincelles · Espérance : cœur et poignée de main · Charité : main qui donne un cœur. */
 const VALUE_ICON = { faith: 0, hope: 2, charity: 1 } as const
 function ValueIcon({ name }: { name: 'faith' | 'hope' | 'charity' }) {
-  return <MottoIcon index={VALUE_ICON[name]} className="size-12 bg-forest-100 text-forest-900" />
+  return <MottoIcon index={VALUE_ICON[name]} className="card-icon icon-draw size-14 bg-forest-100 text-forest-900" />
 }
 
 function Values() {
@@ -221,7 +225,7 @@ function Values() {
       <div className="container-page section">
         <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-end">
           <SectionHeader id="valeurs-titre" eyebrow={v.eyebrow} title={v.title} text={v.text} />
-          <div className="w-full rounded-[var(--radius-card)] bg-forest-900 p-7 text-cream sm:p-8 lg:max-w-xl lg:justify-self-end">
+          <div data-reveal="scale" className="w-full rounded-[var(--radius-card)] bg-forest-900 p-7 text-cream sm:p-8 lg:max-w-xl lg:justify-self-end">
             <p className="text-center text-lg font-bold uppercase tracking-[0.1em] text-flame-300 sm:text-xl">{v.motto}</p>
             <p className="sr-only">{t.common.org.motto}</p>
             <ul className="mt-6 grid grid-cols-3 divide-x divide-white/15" aria-hidden="true">
@@ -234,9 +238,10 @@ function Values() {
             </ul>
           </div>
         </div>
-        <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
-          {items.map(({ k, d }) => (
-            <li key={k} className="card p-8">
+        <ul data-reveal="stagger" className="relative mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
+          <li aria-hidden="true" className="value-line hidden md:block" />
+          {items.map(({ k, d }, idx) => (
+            <li key={k} className="card value-card p-8" style={{ ['--i' as string]: idx }}>
               <ValueIcon name={k} />
               <h3 className="mt-6 text-2xl">{d.title}</h3>
               <p className="mt-3 text-fg-muted">{d.text}</p>
@@ -263,8 +268,8 @@ function Engage() {
   return (
     <section aria-labelledby="engagement-titre" className="container-page section">
       <SectionHeader id="engagement-titre" eyebrow={e.eyebrow} title={e.title} />
-      <div className="mt-8 sm:mt-10 grid gap-6 lg:grid-cols-[1.3fr_1fr_1fr]">
-        <article className="relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-flame-700 p-8 text-white sm:p-10">
+      <div data-reveal="stagger" className="mt-8 sm:mt-10 grid gap-6 lg:grid-cols-[1.3fr_1fr_1fr]">
+        <article className="card-hover relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-flame-700 p-8 text-white sm:p-10">
           <svg viewBox="0 0 200 200" className="pointer-events-none absolute -bottom-28 -right-20 size-64 opacity-20" aria-hidden="true">
             {Array.from({ length: 14 }).map((_, i) => {
               const a = Math.PI + (i / 13) * Math.PI
@@ -272,17 +277,17 @@ function Engage() {
             })}
             <circle cx="100" cy="100" r="38" fill="var(--color-flame-300)" />
           </svg>
-          <HeartIcon className="size-9 text-flame-300" />
+          <HeartIcon className="icon-beat size-9 text-flame-300" />
           <h3 className="mt-6 text-3xl !text-white">{e.donate.title}</h3>
           <p className="relative mt-3 flex-1 text-white/90">{e.donate.text}</p>
           <ButtonLink to="/faire-un-don" variant="light" size="lg" className="relative mt-8 w-fit">{e.donate.cta} <ArrowIcon /></ButtonLink>
         </article>
-        <article className="card flex flex-col p-8">
+        <article className="card card-hover flex flex-col p-8">
           <h3 className="text-2xl">{e.volunteer.title}</h3>
           <p className="mt-3 flex-1 text-fg-muted">{e.volunteer.text}</p>
           <ButtonLink to="/devenir-membre" variant="donate" className="mt-8 w-fit">{e.volunteer.cta} <ArrowIcon /></ButtonLink>
         </article>
-        <article className="card flex flex-col p-8">
+        <article className="card card-hover flex flex-col p-8">
           <h3 className="text-2xl">{e.partner.title}</h3>
           <p className="mt-3 flex-1 text-fg-muted">{e.partner.text}</p>
           <ButtonLink to="/contact" hash="partenariat" variant="outline" className="mt-8 w-fit">{e.partner.cta} <ArrowIcon /></ButtonLink>
@@ -336,7 +341,7 @@ function LatestNews({ items }: { items: NewsItem[] }) {
             {n.all} <ArrowIcon />
           </Link>
         </div>
-        <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
+        <ul data-reveal="stagger" className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
           {items.map((item) => <li key={item.id}><NewsCard item={item} /></li>)}
         </ul>
       </div>

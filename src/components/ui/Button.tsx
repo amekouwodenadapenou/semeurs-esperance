@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 type Variant = 'donate' | 'primary' | 'secondary' | 'outline' | 'ghost' | 'light' | 'outlineLight'
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-[var(--radius-pill)] font-semibold transition-colors duration-150 whitespace-nowrap'
+  'inline-flex items-center justify-center gap-2 rounded-[var(--radius-pill)] font-semibold whitespace-nowrap btn-lift'
 const sizes = { md: 'h-11 px-5 text-[0.95rem]', lg: 'h-14 px-8 text-[1.0625rem]' }
 const variants: Record<Variant, string> = {
   donate: 'bg-accent text-white hover:bg-flame-600 shadow-[var(--shadow-card)]',

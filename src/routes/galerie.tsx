@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { format, useT } from '~/i18n'
 import { pageHead } from '~/lib/seo'
 import { getGallery } from '~/lib/content'
@@ -49,13 +49,13 @@ function GalleryPage() {
             </div>
 
             {shown.length === 0 ? <p className="mt-10 text-fg-muted">{g.emptyFilter}</p> : (
-              <ul className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>li]:mb-5">
+              <ul data-reveal="stagger" className="mt-8 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>li]:mb-5">
                 {shown.map((p, i) => (
                   <li key={p.id} className="break-inside-avoid">
-                    <figure className="group overflow-hidden rounded-[var(--radius-card)] bg-surface shadow-[var(--shadow-card)] ring-1 ring-line">
+                    <figure className="gallery-thumb card-hover group overflow-hidden rounded-[var(--radius-card)] bg-surface shadow-[var(--shadow-card)] ring-1 ring-line">
                       <a href={p.image_url} onClick={(e) => { e.preventDefault(); setOpen(i) }} aria-label={`${g.open}${p.caption ? ` : ${p.caption}` : ''}`} className="block overflow-hidden">
                         <img src={p.image_url} alt={p.caption ?? ''} loading="lazy" decoding="async"
-                          className="w-full transition-transform duration-500 group-hover:scale-[1.03]" />
+                          className="w-full" />
                       </a>
                       {(p.caption || p.taken_on) && (
                         <figcaption className="flex items-start justify-between gap-3 p-4 text-sm">
@@ -116,6 +116,7 @@ function EmptyGallery() {
 function Lightbox({ photos, index, onIndex, onClose }: { photos: GalleryPhoto[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
   const g = useT().gallery
   const p = photos[index]
+  const touchX = useRef(0)
   const go = useCallback((d: number) => onIndex((index + d + photos.length) % photos.length), [index, photos.length, onIndex])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -130,16 +131,18 @@ function Lightbox({ photos, index, onIndex, onClose }: { photos: GalleryPhoto[];
   }, [go, onClose])
   const btn = 'grid size-12 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25'
   return (
-    <div role="dialog" aria-modal="true" aria-label={p.caption ?? g.hero.title} className="fixed inset-0 z-50 flex flex-col bg-ink/95 p-4 sm:p-8" onClick={onClose}>
+    <div role="dialog" aria-modal="true" aria-label={p.caption ?? g.hero.title} className="lightbox fixed inset-0 z-50 flex flex-col bg-ink/90 p-4 backdrop-blur-sm sm:p-8" onClick={onClose}>
       <div className="flex justify-end">
         <button type="button" className={btn} aria-label={g.close} onClick={onClose} autoFocus>
           <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
       </div>
-      <div className="relative flex min-h-0 flex-1 items-center justify-center gap-3" onClick={(e) => e.stopPropagation()}>
+      <div className="relative flex min-h-0 flex-1 items-center justify-center gap-3" onClick={(e) => e.stopPropagation()}
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
+        onTouchEnd={(e) => { const dx = e.changedTouches[0].clientX - touchX.current; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1) }}>
         {photos.length > 1 && <button type="button" className={`${btn} shrink-0`} aria-label={g.prev} onClick={() => go(-1)}><svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m15 6-6 6 6 6" /></svg></button>}
         <figure className="flex max-h-full min-w-0 flex-col items-center">
-          <img src={p.image_url} alt={p.caption ?? ''} className="max-h-[78svh] w-auto max-w-full rounded-xl object-contain" />
+          <img key={p.id} src={p.image_url} alt={p.caption ?? ''} className="lightbox-img max-h-[78svh] w-auto max-w-full rounded-xl object-contain" />
           {(p.caption || p.taken_on) && (
             <figcaption className="mt-3 text-center text-white/90">
               {p.caption}{p.taken_on && <span className="text-white/60">{p.caption ? ' · ' : ''}{formatDateFr(p.taken_on)}</span>}

@@ -44,7 +44,7 @@ function NewsPage() {
         {items.length === 0 ? (
           <p className="mt-6 text-fg-muted">{n.empty}</p>
         ) : (
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul data-reveal="stagger" className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {items.map((it) => <li key={it.id}><NewsCard item={it} /></li>)}
           </ul>
         )}

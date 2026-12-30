@@ -80,7 +80,7 @@ function AboutPage() {
 
       {/* Carte d'identité + chiffres clés */}
       <section className="container-page section grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-        <div className="card p-8 sm:p-10">
+        <div data-reveal="up" className="card p-8 sm:p-10">
           <h2 className="text-3xl">{a.identity.title}</h2>
           <dl className="mt-6 divide-y divide-line">
             {identity.map(([k, v]) => (
@@ -108,7 +108,7 @@ function AboutPage() {
       <section aria-labelledby="equipe" className="bg-muted">
         <div className="container-page section">
           <SectionHeader id="equipe" eyebrow={a.team.eyebrow} title={a.team.title} text={a.team.text} />
-          <ul className="mt-8 sm:mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5">
+          <ul data-reveal="stagger" className="mt-8 sm:mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5">
             {team.map((m) => (
               <li key={m.id} className="card overflow-hidden">
                 {m.photo_url ? (

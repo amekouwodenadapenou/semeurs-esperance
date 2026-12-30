@@ -11,7 +11,7 @@ export function NewsCard({ item }: { item: NewsItem }) {
   const date = item.kind === 'event' && item.event_date ? item.event_date : item.published_at
   const body = (
     <>
-      <Visual imageUrl={item.image_url} illustration={item.illustration} newsSlug={item.slug} />
+      <div className="card-media"><Visual imageUrl={item.image_url} illustration={item.illustration} newsSlug={item.slug} /></div>
       <div className="flex flex-1 flex-col p-7">
         <div className="flex items-center gap-3 text-sm">
           <span className={`rounded-full px-2.5 py-0.5 font-semibold ${item.kind === 'event' ? 'bg-flame-50 text-flame-700' : 'bg-forest-50 text-forest-700'}`}>
@@ -19,12 +19,12 @@ export function NewsCard({ item }: { item: NewsItem }) {
           </span>
           <time dateTime={date} className="text-fg-muted">{formatDateFr(date)}</time>
         </div>
-        <h3 className="mt-4 text-xl group-hover:text-primary">{item.title}</h3>
+        <h3 className="mt-4 text-xl transition-colors duration-300 group-hover:text-primary">{item.title}</h3>
         <p className="mt-3 flex-1 text-fg-muted">{withPlaceholders(item.excerpt)}</p>
       </div>
     </>
   )
-  const cls = 'card group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-[var(--shadow-lift)]'
+  const cls = 'card card-hover group flex h-full flex-col overflow-hidden'
   return isAssembly ? (
     <Link to="/actualites" hash="assemblee" className={cls}>{body}</Link>
   ) : (

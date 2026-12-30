@@ -21,7 +21,7 @@ function JoinPage() {
       <PageHero eyebrow={j.hero.eyebrow} title={j.hero.title} lead={j.hero.lead}
         aside={<PagePhoto name="devenir-membre" className="rounded-[var(--radius-card)]" />} />
 
-      <section className="container-page section grid gap-6 md:grid-cols-2">
+      <section data-reveal="stagger" className="container-page section grid gap-6 md:grid-cols-2">
         {[j.ways.volunteer, j.ways.member].map((w, i) => (
           <article key={w.title} className={`rounded-[var(--radius-card)] p-8 sm:p-10 ${i === 0 ? 'bg-forest-50' : 'bg-forest-50'}`}>
             <h2 className="text-3xl">{w.title}</h2>
@@ -33,7 +33,7 @@ function JoinPage() {
       <section aria-labelledby="categories" className="bg-muted">
         <div className="container-page section">
           <SectionHeader id="categories" eyebrow={j.categories.eyebrow} title={j.categories.title} text={j.categories.intro} />
-          <ul className="mt-8 sm:mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul data-reveal="stagger" className="mt-8 sm:mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {j.categories.items.map((c) => (
               <li key={c.title} className="card p-7">
                 <h3 className="text-xl">{c.title}</h3>

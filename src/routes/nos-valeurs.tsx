@@ -27,7 +27,7 @@ function ValuesPage() {
           <p className="font-display text-3xl leading-tight sm:text-4xl">{v.hero.quote}</p>
           <footer className="mt-4 text-fg-muted">— {v.hero.ref}</footer>
         </blockquote>
-        <ul className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
+        <ul data-reveal="stagger" className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
           {virtues.map(({ d, icon }) => (
             <li key={d.title} className="card p-8 sm:p-10">
               <MottoIcon index={icon} className="size-14 bg-forest-100 text-forest-900" />
@@ -43,7 +43,7 @@ function ValuesPage() {
           <p className="eyebrow !text-flame-300">{v.motto.eyebrow}</p>
           <h2 id="devise" className="mt-3 text-4xl !text-white sm:text-6xl">{v.motto.title}</h2>
           <p className="mt-4 max-w-2xl text-lg text-white/80">{v.motto.intro}</p>
-          <ol className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
+          <ol data-reveal="stagger" className="mt-8 sm:mt-10 grid gap-6 md:grid-cols-3">
             {v.motto.items.map((it, i) => (
               <li key={it.title} className="rounded-[var(--radius-card)] bg-white/8 p-8 ring-1 ring-white/15">
                 <MottoIcon index={i} className="size-16 bg-white/12 text-flame-300 ring-1 ring-white/20" />
@@ -57,7 +57,7 @@ function ValuesPage() {
 
       <section aria-labelledby="statuts" className="container-page section">
         <SectionHeader id="statuts" eyebrow={v.statutes.eyebrow} title={v.statutes.title} text={v.statutes.intro} />
-        <ul className="mt-8 sm:mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ul data-reveal="stagger" className="mt-8 sm:mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {v.statutes.items.map((it) => (
             <li key={it.title} className="rounded-[var(--radius-card)] border border-forest-300 bg-forest-50 p-6">
               <h3 className="text-xl">{it.title}</h3>

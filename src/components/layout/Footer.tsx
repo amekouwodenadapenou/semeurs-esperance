@@ -26,7 +26,7 @@ function FooterCta() {
         <path d="M1440 230 C 1300 270 1240 390 1080 430 C 980 456 900 520 860 560 L1440 560 Z" className="fc-dark" />
         <path d="M1000 560 C 1150 470 1290 470 1440 410 L1440 446 C 1310 496 1190 500 1066 560 Z" className="fc-ribbon" />
       </svg>
-      <div className="container-page relative text-center">
+      <div data-reveal="up" className="container-page relative text-center">
         <h2 id="appel-pied" className="footer-cta-title !text-white">{f.ctaTitle}</h2>
         <p className="mx-auto mt-3 max-w-2xl text-lg text-white/90 sm:text-xl">{f.ctaText}</p>
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -51,8 +51,8 @@ export function Footer() {
   const socials = Object.entries(st.social).filter(([, url]) => !isPlaceholder(url))
   const firstWhatsApp = isPlaceholder(st.contact.whatsapp) ? null : st.contact.whatsapp.split(/[\/,]/)[0]?.trim()
   const email = isPlaceholder(st.contact.email) ? null : st.contact.email
-  const link = 'text-[1.05rem] text-white/90 transition-colors hover:text-flame-300'
-  const circle = 'grid size-11 place-items-center rounded-full border border-white/35 text-white transition-colors hover:border-flame-300 hover:bg-white/10'
+  const link = 'inline-block text-[1.05rem] text-white/90 transition-[color,transform] duration-300 hover:translate-x-1 hover:text-flame-300'
+  const circle = 'grid size-11 place-items-center rounded-full border border-white/35 text-white transition-[color,background-color,border-color,transform] duration-300 hover:-translate-y-1 hover:border-flame-300 hover:bg-flame-500'
 
   const columns: Array<{ title: string; items: Array<{ label: string; to?: string; hash?: string; href?: string; external?: boolean }> }> = [
     { title: f.groups.association, items: [
@@ -77,7 +77,7 @@ export function Footer() {
     <footer>
       <FooterCta />
       <div className="bg-forest-900 text-white">
-        <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 pt-12 pb-10 lg:grid-cols-[1.2fr_repeat(4,1fr)] lg:gap-8 lg:pt-16 lg:pb-14">
+        <div data-reveal="fade" className="container-page grid grid-cols-2 gap-x-6 gap-y-10 pt-12 pb-10 lg:grid-cols-[1.2fr_repeat(4,1fr)] lg:gap-8 lg:pt-16 lg:pb-14">
           <div className="col-span-2 flex flex-col items-start gap-8 lg:col-span-1 lg:justify-between">
             <Logo tone="light" />
             <ButtonLink to="/faire-un-don" variant="donate"><HeartIcon /> {nav.donate}</ButtonLink>

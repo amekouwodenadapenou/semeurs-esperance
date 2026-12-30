@@ -9,6 +9,7 @@ import { Header } from '~/components/layout/Header'
 import { Footer } from '~/components/layout/Footer'
 import { WhatsAppFloat } from '~/components/ui/Placeholder'
 import { brand } from '~/styles/tokens'
+import { REVEAL_BOOT, useReveal } from '~/lib/reveal'
 
 export const Route = createRootRoute({
   // Textes modifiés depuis l'administration, appliqués à tout le site.
@@ -28,6 +29,7 @@ export const Route = createRootRoute({
         { rel: 'icon', type: 'image/png', href: '/favicon.png' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       ],
+      scripts: [{ children: REVEAL_BOOT }],
     }
   },
   shellComponent: RootDocument,
@@ -37,8 +39,9 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: ReactNode }) {
   const isAdmin = useRouterState({ select: (s) => s.location.pathname.startsWith('/admin') })
+  useReveal()
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

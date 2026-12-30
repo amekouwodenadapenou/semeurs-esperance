@@ -41,10 +41,10 @@ function ActionsPage() {
       <div className="container-page space-y-12 py-10 sm:space-y-16 sm:py-14">
         {items.map((it, i) => (
           <section key={it.id} id={it.slug} aria-labelledby={`${it.slug}-titre`} className="scroll-mt-24 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className={`overflow-hidden rounded-[var(--radius-card)] shadow-[var(--shadow-card)] ${i % 2 ? 'lg:order-2' : ''}`}>
+            <div data-reveal="mask" className={`overflow-hidden rounded-[var(--radius-card)] shadow-[var(--shadow-card)] ${i % 2 ? 'lg:order-2' : ''}`}>
               <Visual imageUrl={it.image_url} category={it.category} alt={it.title} className="aspect-[16/11] w-full" />
             </div>
-            <div>
+            <div data-reveal={i % 2 ? 'left' : 'right'}>
               {it.tag && <span className={`rounded-lg px-3 py-1 text-[0.82rem] font-semibold leading-snug ${tone[it.category]}`}>{it.tag}</span>}
               <h2 id={`${it.slug}-titre`} className="mt-4 text-4xl sm:text-5xl">{it.title}</h2>
               <p className="mt-5 text-lg font-medium text-fg">{it.summary}</p>
@@ -56,7 +56,7 @@ function ActionsPage() {
       </div>
 
       <section className="bg-muted">
-        <div className="container-page section grid gap-6 lg:grid-cols-3">
+        <div data-reveal="stagger" className="container-page section grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
             <h2 className="text-3xl sm:text-4xl">{a.sdg.title}</h2>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -79,7 +79,7 @@ function ActionsPage() {
 
       <section aria-labelledby="temoignages" className="container-page section">
         <h2 id="temoignages" className="text-3xl sm:text-4xl">{a.testimonials.title}</h2>
-        <ul className="mt-8 grid gap-6 md:grid-cols-2">
+        <ul data-reveal="stagger" className="mt-8 grid gap-6 md:grid-cols-2">
           {a.testimonials.items.map((q, i) => (
             <li key={i} className="card p-8">
               <p className="font-display text-xl">« {withPlaceholders(q.quote)} »</p>

@@ -4,6 +4,7 @@ import { useT } from '~/i18n'
 import { Logo } from '~/components/ui/Logo'
 import { ButtonLink, HeartIcon } from '~/components/ui/Button'
 import { mainNav } from './nav'
+import { useScrolled } from '~/lib/reveal'
 
 export function Header() {
   const t = useT()
@@ -12,9 +13,10 @@ export function Header() {
   useEffect(() => setOpen(false), [pathname])
   // Sur ordinateur, la page d'accueil utilise la barre flottante (FloatingNav).
   const isHome = pathname === '/'
+  const scrolled = useScrolled()
 
   return (
-    <header className={`sticky top-0 z-40 border-b border-line/70 bg-bg/90 backdrop-blur-md ${isHome ? 'lg:hidden' : ''}`}>
+    <header className={`site-header sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-md ${scrolled || open ? 'is-scrolled' : ''} ${isHome ? 'lg:hidden' : ''}`}>
       <a href="#contenu" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2">
         {t.common.nav.skip}
       </a>
@@ -54,18 +56,18 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
           >
             <span className="sr-only">{open ? t.common.nav.close : t.common.nav.menu}</span>
-            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            <svg viewBox="0 0 24 24" className="menu-icon size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <line className="l1" x1="4" y1="7" x2="20" y2="7" /><line className="l2" x1="4" y1="12" x2="20" y2="12" /><line className="l3" x1="4" y1="17" x2="20" y2="17" />
             </svg>
           </button>
         </div>
       </div>
 
-      {open && (
-        <nav id="menu-mobile" aria-label="Navigation mobile" className="border-t border-line bg-bg lg:hidden">
+      <nav id="menu-mobile" aria-label="Navigation mobile" className={`mobile-menu lg:hidden ${open ? 'border-t border-line' : ''}`} data-open={open} inert={!open}>
+        <div>
           <ul className="container-page flex flex-col py-3">
-            {mainNav.map((item) => (
-              <li key={item.to}>
+            {mainNav.map((item, i) => (
+              <li key={item.to} style={{ ['--i' as string]: i }}>
                 <Link
                   to={item.to}
                   className="block rounded-xl px-3 py-3 text-lg font-medium text-fg hover:bg-muted"
@@ -76,13 +78,13 @@ export function Header() {
                 </Link>
               </li>
             ))}
-            <li className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <li className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2" style={{ ['--i' as string]: mainNav.length }}>
               <ButtonLink to="/devenir-membre" variant="outline" size="lg">{t.common.nav.joinLong}</ButtonLink>
               <ButtonLink to="/faire-un-don" variant="donate" size="lg"><HeartIcon /> {t.common.nav.donate}</ButtonLink>
             </li>
           </ul>
-        </nav>
-      )}
+        </div>
+      </nav>
     </header>
   )
 }
@@ -93,10 +95,11 @@ export function Header() {
  */
 export function FloatingNav() {
   const t = useT()
+  const scrolled = useScrolled(80)
   return (
-    <div className="floating-nav">
+    <div className={`floating-nav ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="mx-auto max-w-[78rem] px-6">
-        <div className="flex h-15 items-center justify-between gap-4 rounded-full bg-surface/95 py-2 pl-5 pr-2 shadow-[var(--shadow-lift)] ring-1 ring-line/60 backdrop-blur-md">
+        <div className="floating-nav-bar flex h-15 items-center justify-between gap-4 rounded-full bg-surface/95 py-2 pl-5 pr-2 shadow-[var(--shadow-lift)] ring-1 ring-line/60 backdrop-blur-md">
           <Link to="/" aria-label={`${t.common.org.name} — ${t.common.nav.home}`} className="shrink-0">
             <Logo />
           </Link>
