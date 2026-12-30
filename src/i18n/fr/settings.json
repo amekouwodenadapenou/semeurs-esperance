@@ -44,6 +44,9 @@
   },
   "teamPhotos": {
     "TCHALA": "/photos/hero-2.webp",
+    "EGAH": "/photos/hero-1.webp",
+    "GBENADE": "/photos/hero-4.webp",
+    "MANDJE": "/photos/hero-3.webp",
     "GERMAINE": "/photos/hero-5.webp"
   }
 }
