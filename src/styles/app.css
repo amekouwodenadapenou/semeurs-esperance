@@ -1,10 +1,13 @@
 @import "tailwindcss";
-/* Poppins, auto-hébergée : seulement les graisses utilisées (400 à 800) */
-@import "@fontsource/poppins/400.css";
+/* Polices auto-hébergées, seulement les graisses utilisées :
+   Poppins (500 à 800) pour les titres, Roboto (400 à 700) pour les textes */
 @import "@fontsource/poppins/500.css";
 @import "@fontsource/poppins/600.css";
 @import "@fontsource/poppins/700.css";
 @import "@fontsource/poppins/800.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
 
 /* ==========================================================================
    Tokens de design — Semeurs d'Espérance
@@ -39,8 +42,8 @@
   --color-paper: #ffffff;
 
 
-  /* --- Typographie : Poppins partout --- */
-  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* --- Typographie : Poppins pour les titres, Roboto pour les textes --- */
+  --font-sans: "Roboto", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* --- Formes --- */
@@ -99,7 +102,7 @@
 }
 
 @layer components {
-  /* Menu : Poppins Medium, survol vert, page active en orange soulignée */
+  /* Menu : Roboto Medium, survol vert, page active en orange soulignée */
   .nav-link {
     position: relative; display: inline-block;
     font-size: 1rem; font-weight: 500; color: var(--color-ink);
@@ -207,6 +210,7 @@
     font-weight: 800; line-height: 1.08; letter-spacing: -0.03em;
   }
   .hero-subtitle {
+    font-family: var(--font-display);
     margin-top: clamp(0.35rem, 1.4svh, 0.9rem);
     font-size: clamp(1.45rem, min(7vw, 4.4svh), 1.8rem);
     font-weight: 700; line-height: 1.2; letter-spacing: -0.025em;
