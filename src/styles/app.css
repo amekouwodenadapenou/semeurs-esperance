@@ -532,18 +532,6 @@
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes zoomIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
 
-/* Visuel d'accueil : la carte du Togo en photo, en arrière-plan discret derrière le titre */
-@layer components {
-  .bd-africa {
-    position: absolute; left: 50%; top: 52%; width: auto; height: min(94%, 48rem); max-width: 96%;
-    object-fit: contain; translate: -50% -50%; --africa-op: 0.2; opacity: var(--africa-op);
-    animation: africaIn 1.6s var(--ease-out) 0.2s both, africaFloat 14s ease-in-out 2s infinite alternate;
-  }
-  @media (max-width: 1023px) { .bd-africa { top: 50%; height: min(80%, 36rem); --africa-op: 0.14; } }
-  @media (prefers-reduced-motion: reduce) { .bd-africa { animation: none; } }
-}
-@keyframes africaIn { from { opacity: 0; scale: 0.94; } to { opacity: var(--africa-op, 0.2); scale: 1; } }
-@keyframes africaFloat { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -10px, 0); } }
 
 /* Animation signature : la pousse en photo */
 @layer components {
@@ -573,3 +561,27 @@
 @keyframes seedZoom { from { transform: scale(1); } to { transform: scale(1.08) translate3d(0, -1.5%, 0); } }
 @keyframes seedBreath { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.7; } }
 @keyframes seedMote { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); } 25% { opacity: 0.95; } 100% { opacity: 0; transform: translate3d(8px, -90px, 0) scale(1); } }
+
+/* Accueil : texte à gauche, carte du Togo à droite (les photos des fondateurs sont sur la page À propos) */
+@layer components {
+  .hero-split { position: relative; }
+  .hero-map { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  .hero-map img { height: min(92%, 34rem); width: auto; opacity: 0.13; animation: mapIn 1.4s var(--ease-out) 0.2s both; --map-op: 0.13; }
+  @media (min-width: 1024px) {
+    .hero-split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(2rem, 4vw, 4.5rem); }
+    .hero-split .hero-copy { text-align: left; margin-inline: 0; max-width: 42rem; }
+    .hero-split .hero-lead { margin-inline: 0; }
+    .hero-split .hero-actions { justify-content: flex-start; }
+    .hero-split .partner-pill { max-width: 100%; }
+    .hero-map { position: relative; inset: auto; }
+    .hero-map img { height: min(74svh, 40rem); --map-op: 1; opacity: 1;
+      filter: drop-shadow(0 26px 34px color-mix(in oklab, var(--color-forest-900) 22%, transparent));
+      animation: mapIn 1.4s var(--ease-out) 0.25s both, mapFloat 9s ease-in-out 1.7s infinite alternate; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-map img { animation: none; } }
+}
+@keyframes mapIn { from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.96); } to { opacity: var(--map-op); transform: none; } }
+@keyframes mapFloat { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -12px, 0); } }
+
+/* Les éléments qui glissent depuis les côtés ne créent pas de défilement horizontal avant leur apparition */
+html, body { overflow-x: clip; }

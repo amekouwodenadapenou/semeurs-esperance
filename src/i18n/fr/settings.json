@@ -41,5 +41,9 @@
   "receipt": {
     "signatoryRole": "Pour l'association, le Trésorier",
     "signatoryName": "MANDJE Déafon Raphael"
+  },
+  "teamPhotos": {
+    "TCHALA": "/photos/hero-2.webp",
+    "GERMAINE": "/photos/hero-5.webp"
   }
 }

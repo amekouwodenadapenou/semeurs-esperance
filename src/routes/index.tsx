@@ -50,42 +50,6 @@ function HomePage() {
 /* entouré de cercles (photos, couleurs, illustration) qui apparaissent l'un     */
 /* après l'autre puis flottent doucement ; bandeau défilant de nos actions.       */
 /* -------------------------------------------------------------------------- */
-type ProfileSpot = { pos: 'a' | 'b' | 'c' | 'd' | 'e'; delay: number }
-
-/* 5 photos rondes « photo de profil », entières, réparties autour du texte (ordinateur). */
-const PROFILES: ProfileSpot[] = [
-  { pos: 'a', delay: 100 },
-  { pos: 'b', delay: 260 },
-  { pos: 'c', delay: 180 },
-  { pos: 'd', delay: 340 },
-  { pos: 'e', delay: 420 },
-]
-
-/** Icône « communauté » du bouton Nous rejoindre. */
-function CommunityIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="9" cy="8" r="3.2" />
-      <path d="M3 19.5c.6-3.2 3-5.2 6-5.2s5.4 2 6 5.2" />
-      <circle cx="17" cy="9" r="2.5" />
-      <path d="M16 14.4c2.6-.3 4.6 1.4 5 4.4" />
-    </svg>
-  )
-}
-
-/** Avatar par défaut, comme une photo de profil WhatsApp sans image. */
-function DefaultAvatar() {
-  return (
-    <svg viewBox="0 0 212 212" className="profile-default" aria-hidden="true">
-      <path fill="currentColor" d="M106 26c-24 0-43 19.5-43 43.6 0 24 19 43.5 43 43.5s43-19.5 43-43.5C149 45.5 130 26 106 26Zm0 98c-39 0-75 20-90 52.6A105.7 105.7 0 0 0 106 212c37.5 0 70.5-19.6 89.7-35.4C181 144 145 124 106 124Z" />
-    </svg>
-  )
-}
-
-/** Photo ronde façon profil : la photo si elle existe, sinon l'avatar par défaut. */
-function Profile({ src }: { src?: string }) {
-  return src ? <img src={src} alt="" loading="eager" decoding="async" className="size-full object-cover" /> : <DefaultAvatar />
-}
 
 /** Bandeau défilant de nos domaines d'action, sous la barre de navigation. */
 function HomeTicker() {
@@ -104,22 +68,26 @@ function HomeTicker() {
   )
 }
 
+function CommunityIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="9" cy="8" r="3.2" />
+      <path d="M3 19.5c.6-3.2 3-5.2 6-5.2s5.4 2 6 5.2" />
+      <circle cx="17" cy="9" r="2.5" />
+      <path d="M16 14.4c2.6-.3 4.6 1.4 5 4.4" />
+    </svg>
+  )
+}
+
 function Hero() {
   const t = useT()
   const h = t.home.hero
-  const photos = Object.values(t.home.heroPhotos) as string[]
   return (
     <section className="hero hero-scene" aria-labelledby="hero-titre">
       <HeroBackdrop videoUrl={t.home.heroVideo.url || undefined} />
       <div className="hero-stage">
-        <div className="hero-grid">
+        <div className="hero-grid hero-split">
           <div className="hero-copy">
-            {/* Téléphone, tablette et petit ordinateur : les 5 photos en rangée au-dessus du titre, le Président (1re photo) au centre */}
-            <ul className="hero-strip" aria-hidden="true">
-              {[1, 3, 0, 2, 4].map((k) => photos[k]).map((src, i) => (
-                <li key={i} className="hero-strip-item profile" style={{ ['--d' as string]: `${120 + i * 110}ms` }}><Profile src={src} /></li>
-              ))}
-            </ul>
             <h1 id="hero-titre" className="hero-title hero-rise" style={{ ['--d' as string]: '0ms' }}>
               <span className="text-primary">{h.title}</span><span className="text-flame-500">{h.titleAccent}</span>
             </h1>
@@ -137,15 +105,10 @@ function Hero() {
             </p>
           </div>
 
-          {/* Grand écran : les 5 photos autour du texte centré */}
-          <div className="hero-art">
-            <ul className="hero-circles" aria-label={h.photosLabel}>
-              {PROFILES.map((c, i) => (
-                <li key={c.pos} className={`hero-circle is-${c.pos}`} style={{ ['--d' as string]: `${c.delay}ms` }}>
-                  <div className="hero-circle-in profile"><Profile src={photos[i]} /></div>
-                </li>
-              ))}
-            </ul>
+          {/* La carte du Togo, façonnée dans une photo (Adobe Stock sous licence) aux couleurs du site */}
+          <div className="hero-map" aria-hidden="true">
+            <img src="/photos/hero-togo-744.webp" srcSet="/photos/hero-togo-420.webp 420w, /photos/hero-togo-744.webp 744w"
+              sizes="(min-width: 1024px) 32vw, 60vw" width={744} height={1060} alt="" decoding="async" fetchPriority="high" />
           </div>
         </div>
       </div>

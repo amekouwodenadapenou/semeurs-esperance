@@ -37,10 +37,6 @@ export function HeroBackdrop({ videoUrl }: { videoUrl?: string }) {
         <span key={i} className="bd-seed" style={{ left: s.x, top: s.y, width: s.s, height: s.s, animationDelay: s.d, animationDuration: s.t }} />
       ))}
 
-      {/* Carte du Togo façonnée dans une photo (Adobe Stock sous licence), aux couleurs du site */}
-      <img className="bd-africa" src="/photos/hero-togo-744.webp" srcSet="/photos/hero-togo-420.webp 420w, /photos/hero-togo-744.webp 744w"
-        sizes="(min-width: 1024px) 30vw, 60vw" width={744} height={1060} alt="" decoding="async" fetchPriority="low" />
-
       {videoUrl && !saveData && <video className="bd-video" src={videoUrl} autoPlay muted loop playsInline preload="metadata" />}
 
       <div className="bd-grain" style={{ backgroundImage: GRAIN_URL }} />

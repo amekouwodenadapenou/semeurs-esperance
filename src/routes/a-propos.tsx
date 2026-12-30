@@ -109,10 +109,10 @@ function AboutPage() {
         <div className="container-page section">
           <SectionHeader id="equipe" eyebrow={a.team.eyebrow} title={a.team.title} text={a.team.text} />
           <ul data-reveal="stagger" className="mt-8 sm:mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6 lg:grid-cols-5">
-            {team.map((m) => (
+            {team.map((m) => { const photo = m.photo_url || founderPhoto(m.name, t.settings.teamPhotos); return (
               <li key={m.id} className="card overflow-hidden">
-                {m.photo_url ? (
-                  <img src={m.photo_url} alt={m.name} loading="lazy" className="aspect-square w-full object-cover" />
+                {photo ? (
+                  <img src={photo} alt={m.name} loading="lazy" className="aspect-square w-full object-cover" />
                 ) : (
                   <div className="grid aspect-square place-items-center bg-cream-deep" role="img" aria-label={a.team.photoPending}>
                     <span className="grid size-16 place-items-center rounded-full bg-surface font-display text-2xl text-primary sm:size-24 sm:text-3xl">{initials(m.name)}</span>
@@ -124,10 +124,17 @@ function AboutPage() {
                   <p className="mt-1 font-display text-base sm:text-xl">{m.name}</p>
                 </div>
               </li>
-            ))}
+            )})}
           </ul>
         </div>
       </section>
     </>
   )
+}
+
+/** Photo d'un fondateur : celle de l'administration en priorité, sinon celle du site (clé = un mot du nom, en majuscules). */
+function founderPhoto(name: string, photos: Record<string, string> = {}) {
+  const n = name.toUpperCase()
+  const key = Object.keys(photos).find((k) => photos[k] && n.includes(k))
+  return key ? photos[key] : undefined
 }
