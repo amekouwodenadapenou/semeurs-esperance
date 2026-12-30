@@ -83,19 +83,25 @@ function Hero() {
   const t = useT()
   const h = t.home.hero
   return (
-    <section className="hero hero-scene" aria-labelledby="hero-titre">
-      <HeroBackdrop videoUrl={t.home.heroVideo.url || undefined} />
+    <section className="hero hero-scene hero-photo-scene" aria-labelledby="hero-titre">
+      {/* Photo d'enfants (Adobe Stock sous licence, retouchée avec Photoshop) sous un voile vert aux couleurs du site */}
+      <div className="hero-photo" aria-hidden="true">
+        <img src="/photos/hero-enfants-1920.webp" srcSet="/photos/hero-enfants-768.webp 768w, /photos/hero-enfants-1280.webp 1280w, /photos/hero-enfants-1920.webp 1920w"
+          sizes="100vw" width={1920} height={1280} alt="" decoding="async" fetchPriority="high" />
+        {t.home.heroVideo.url && <HeroBackdrop videoUrl={t.home.heroVideo.url} />}
+        <span className="hero-photo-veil" />
+      </div>
       <div className="hero-stage">
-        <div className="hero-grid hero-split">
+        <div className="hero-grid">
           <div className="hero-copy">
             <h1 id="hero-titre" className="hero-title hero-rise" style={{ ['--d' as string]: '0ms' }}>
-              <span className="text-primary">{h.title}</span><span className="text-flame-500">{h.titleAccent}</span>
+              <span>{h.title}</span><span className="text-flame-500">{h.titleAccent}</span>
             </h1>
             <p className="hero-subtitle hero-rise" style={{ ['--d' as string]: '160ms' }}>{h.subtitle}</p>
             <p className="hero-lead hero-rise" style={{ ['--d' as string]: '240ms' }}>{h.description}</p>
             <div className="hero-actions hero-rise" style={{ ['--d' as string]: '320ms' }}>
               <ButtonLink to="/faire-un-don" variant="donate" size="lg" className="hero-btn"><HeartIcon /> {h.donate}</ButtonLink>
-              <ButtonLink to="/devenir-membre" variant="secondary" size="lg" className="hero-btn"><CommunityIcon /> {h.join}</ButtonLink>
+              <ButtonLink to="/devenir-membre" variant="secondary" size="lg" className="hero-btn hero-btn-ghost"><CommunityIcon /> {h.join}</ButtonLink>
             </div>
             <p className="hero-partner hero-rise" style={{ ['--d' as string]: '400ms' }}>
               <Link to="/contact" hash="partenariat" className="partner-pill">
@@ -105,11 +111,6 @@ function Hero() {
             </p>
           </div>
 
-          {/* La carte du Togo, façonnée dans une photo (Adobe Stock sous licence) aux couleurs du site */}
-          <div className="hero-map" aria-hidden="true">
-            <img src="/photos/hero-togo-744.webp" srcSet="/photos/hero-togo-420.webp 420w, /photos/hero-togo-744.webp 744w"
-              sizes="(min-width: 1024px) 32vw, 60vw" width={744} height={1060} alt="" decoding="async" fetchPriority="high" />
-          </div>
         </div>
       </div>
     </section>
