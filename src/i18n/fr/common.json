@@ -66,7 +66,17 @@
       "education": "Éducation",
       "water": "Eau potable",
       "advocacy": "Sensibilisation"
-    }
+    },
+    "groups": {
+      "association": "L'association",
+      "engage": "S'engager",
+      "contact": "Nous contacter",
+      "info": "Informations"
+    },
+    "write": "Nous écrire",
+    "find": "Nous trouver",
+    "whatsapp": "WhatsApp",
+    "emailUs": "Nous écrire par e-mail"
   },
   "notFound": {
     "title": "Page introuvable",

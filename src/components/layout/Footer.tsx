@@ -1,25 +1,9 @@
 import { Link } from '@tanstack/react-router'
-import { useState, type FormEvent, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useT, isPlaceholder } from '~/i18n'
 import { Logo } from '~/components/ui/Logo'
-import { Phones, Placeholder, Value } from '~/components/ui/Placeholder'
+import { WhatsAppIcon, waLink } from '~/components/ui/Placeholder'
 import { ArrowIcon, ButtonLink, HeartIcon } from '~/components/ui/Button'
-import { submitNewsletter } from '~/lib/forms'
-import { mainNav } from './nav'
-
-/* Icônes au trait pour les coordonnées. */
-function Icon({ name }: { name: 'pin' | 'phone' | 'mail' }) {
-  const paths: Record<typeof name, ReactNode> = {
-    pin: <><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></>,
-    phone: <path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" />,
-    mail: <><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></>,
-  }
-  return (
-    <svg viewBox="0 0 24 24" className="mt-1 size-4.5 shrink-0 text-flame-300" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {paths[name]}
-    </svg>
-  )
-}
 
 /* Logos des réseaux sociaux (pleins, dans un rond). */
 const SOCIAL_ICONS: Record<string, ReactNode> = {
@@ -27,10 +11,6 @@ const SOCIAL_ICONS: Record<string, ReactNode> = {
   instagram: <path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm4.9-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM12 4.6c2.4 0 2.7 0 3.6.1 2.4.1 3.6 1.3 3.7 3.7.1 1 .1 1.2.1 3.6s0 2.7-.1 3.6c-.1 2.4-1.3 3.6-3.7 3.7-1 .1-1.2.1-3.6.1s-2.7 0-3.6-.1c-2.4-.1-3.6-1.3-3.7-3.7-.1-1-.1-1.2-.1-3.6s0-2.7.1-3.6C4.8 6 6 4.8 8.4 4.7c1-.1 1.2-.1 3.6-.1Z" />,
   linkedin: <path d="M7.2 9.3H4.6V19h2.6V9.3ZM5.9 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm5.4 4.3H8.8V19h2.6v-5c0-1.4.5-2.4 1.8-2.4 1.2 0 1.6.9 1.6 2.3V19h2.6v-5.6c0-2.8-1.5-4.3-3.6-4.3-1.6 0-2.3.9-2.6 1.5V9.3Z" />,
   youtube: <path d="M21 8.2c-.2-1.3-.9-2-2.2-2.2C17 5.7 12 5.7 12 5.7s-5 0-6.8.3C3.9 6.2 3.2 6.9 3 8.2 2.8 9.6 2.8 12 2.8 12s0 2.4.2 3.8c.2 1.3.9 2 2.2 2.2 1.8.3 6.8.3 6.8.3s5 0 6.8-.3c1.3-.2 2-.9 2.2-2.2.2-1.4.2-3.8.2-3.8s0-2.4-.2-3.8ZM10.3 14.8V9.2l4.7 2.8-4.7 2.8Z" />,
-}
-
-function ColumnTitle({ children }: { children: ReactNode }) {
-  return <h2 className="text-base font-bold !text-flame-300">{children}</h2>
 }
 
 /** Bandeau d'appel en haut du pied de page : vagues vertes et ruban orange. */
@@ -62,130 +42,89 @@ function FooterCta() {
   )
 }
 
-/** Lettre d'information : l'inscription arrive dans les messages de l'administration. */
-function Newsletter() {
-  const n = useT().common.footer.newsletter
-  const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'invalid' | 'error'>('idle')
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const form = new FormData(e.currentTarget)
-    setState('sending')
-    try {
-      const res = await submitNewsletter({ data: { email: String(form.get('email') ?? ''), website: String(form.get('website') ?? ''), subject: n.subject, message: n.message } })
-      setState(res.ok ? 'ok' : res.error === 'invalid' ? 'invalid' : 'error')
-    } catch {
-      setState('error')
-    }
-  }
-  if (state === 'ok') return <p className="mt-4 rounded-2xl bg-white/10 px-4 py-3 font-medium text-white" role="status">{n.ok}</p>
-  return (
-    <form className="mt-4 flex flex-wrap gap-2" onSubmit={onSubmit} noValidate>
-      <label htmlFor="pied-email" className="sr-only">{n.label}</label>
-      <input
-        id="pied-email" name="email" type="email" required autoComplete="email" placeholder={n.placeholder}
-        className="h-12 min-w-0 flex-1 rounded-full border border-white/25 bg-white/10 px-5 text-white placeholder:text-white/65 focus:border-flame-300 focus:outline-none"
-        aria-invalid={state === 'invalid' || undefined}
-      />
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-      <button type="submit" disabled={state === 'sending'} className="inline-flex h-12 shrink-0 items-center rounded-full bg-accent px-5 font-semibold text-white transition-colors hover:bg-flame-600 disabled:opacity-70">
-        {state === 'sending' ? n.sending : n.submit}
-      </button>
-      {(state === 'invalid' || state === 'error') && <p className="basis-full mt-2 text-sm text-flame-300" role="alert">{state === 'invalid' ? n.invalid : n.error}</p>}
-    </form>
-  )
-}
-
 export function Footer() {
   const t = useT()
   const f = t.common.footer
-  const a = t.common.org.address
   const st = t.settings
-  const socials = Object.entries(st.social).filter(([, url]) => !isPlaceholder(url))
+  const nav = t.common.nav
   const year = new Date().getFullYear()
-  const linkCls = 'text-white/80 transition-colors hover:text-white'
+  const socials = Object.entries(st.social).filter(([, url]) => !isPlaceholder(url))
+  const firstWhatsApp = isPlaceholder(st.contact.whatsapp) ? null : st.contact.whatsapp.split(/[\/,]/)[0]?.trim()
+  const email = isPlaceholder(st.contact.email) ? null : st.contact.email
+  const link = 'text-[1.05rem] text-white/90 transition-colors hover:text-flame-300'
+  const circle = 'grid size-11 place-items-center rounded-full border border-white/35 text-white transition-colors hover:border-flame-300 hover:bg-white/10'
+
+  const columns: Array<{ title: string; items: Array<{ label: string; to?: string; hash?: string; href?: string; external?: boolean }> }> = [
+    { title: f.groups.association, items: [
+      { label: nav.about, to: '/a-propos' }, { label: nav.values, to: '/nos-valeurs' },
+      { label: nav.actions, to: '/nos-actions' }, { label: nav.news, to: '/actualites' }, { label: nav.gallery, to: '/galerie' },
+    ] },
+    { title: f.groups.engage, items: [
+      { label: nav.donate, to: '/faire-un-don' }, { label: nav.joinLong, to: '/devenir-membre' },
+      { label: t.common.cta.partner, to: '/contact', hash: 'partenariat' },
+    ] },
+    { title: f.groups.contact, items: [
+      { label: f.write, to: '/contact' },
+      ...(firstWhatsApp ? [{ label: f.whatsapp, href: waLink(firstWhatsApp), external: true }] : []),
+      { label: f.find, to: '/contact', hash: 'carte' },
+    ] },
+    { title: f.groups.info, items: [
+      { label: f.legal, to: '/mentions-legales' }, { label: f.privacy, to: '/confidentialite' }, { label: f.admin, to: '/admin' },
+    ] },
+  ]
 
   return (
     <footer>
       <FooterCta />
-      <div className="relative overflow-hidden bg-forest-900 text-white">
-        <svg className="footer-swirl" viewBox="0 0 600 600" aria-hidden="true">
-          <path d="M600 40 C 430 120 360 260 420 400 C 470 520 560 560 600 600 Z" />
-          <path d="M600 200 C 520 260 500 360 540 460 C 560 520 590 560 600 600 Z" />
-        </svg>
-        <div className="container-page relative grid grid-cols-2 gap-x-8 gap-y-10 pt-8 pb-10 sm:grid-cols-3 lg:grid-cols-[1.4fr_0.8fr_1fr_1.4fr] lg:gap-x-14 lg:pb-12">
-          {/* Présentation et coordonnées */}
-          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+      <div className="bg-forest-900 text-white">
+        <div className="container-page grid grid-cols-2 gap-x-6 gap-y-10 pt-12 pb-10 lg:grid-cols-[1.2fr_repeat(4,1fr)] lg:gap-8 lg:pt-16 lg:pb-14">
+          <div className="col-span-2 flex flex-col items-start gap-8 lg:col-span-1 lg:justify-between">
             <Logo tone="light" />
-            <ul className="mt-5 space-y-2 text-[0.95rem] leading-snug text-white/85">
-              <li className="flex gap-3">
-                <Icon name="pin" />
-                <Link to="/contact" hash="carte" className="transition-colors hover:text-white"><address className="not-italic">{a.line1}, {a.city}</address></Link>
-              </li>
-              <li className="flex gap-3">
-                <Icon name="phone" />
-                <span><span className="sr-only">{f.phone} : </span>{isPlaceholder(st.contact.phone) ? <Placeholder label={f.phone} /> : <Phones value={st.contact.phone} withWhatsApp />}</span>
-              </li>
-              {!isPlaceholder(st.contact.email) && (
-                <li className="flex gap-3">
-                  <Icon name="mail" />
-                  <span><span className="sr-only">{f.email} : </span><Value value={st.contact.email} href={`mailto:${st.contact.email}`} /></span>
-                </li>
-              )}
-            </ul>
-            {socials.length > 0 && (
-              <div className="mt-5">
-                <ul className="flex gap-3" aria-label={f.social}>
-                  {socials.map(([name, url]) => (
-                    <li key={name}>
-                      <a href={url} target="_blank" rel="noopener" aria-label={name} className="grid size-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-flame-500">
-                        <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden="true">{SOCIAL_ICONS[name]}</svg>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <ButtonLink to="/faire-un-don" variant="donate"><HeartIcon /> {nav.donate}</ButtonLink>
           </div>
-
-          {/* Découvrir */}
-          <nav aria-label={f.explore}>
-            <ColumnTitle>{f.explore}</ColumnTitle>
-            <ul className="mt-4 space-y-2.5">
-              {mainNav.map((i) => (
-                <li key={i.to}><Link to={i.to} className={linkCls}>{t.common.nav[i.key]}</Link></li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* S'engager */}
-          <nav aria-label={f.engage}>
-            <ColumnTitle>{f.engage}</ColumnTitle>
-            <ul className="mt-4 space-y-2.5">
-              <li><Link to="/faire-un-don" className={linkCls}>{t.common.nav.donate}</Link></li>
-              <li><Link to="/devenir-membre" className={linkCls}>{t.common.nav.joinLong}</Link></li>
-              <li><Link to="/contact" hash="partenariat" className={linkCls}>{t.common.cta.partner}</Link></li>
-            </ul>
-          </nav>
-
-          {/* Lettre d'information */}
-          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-            <ColumnTitle>{f.newsletter.title}</ColumnTitle>
-            <p className="mt-3 text-white/80">{f.newsletter.text}</p>
-            <Newsletter />
-          </div>
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h2 className="text-sm font-medium !text-white/60">{col.title}</h2>
+              <ul className="mt-5 space-y-3.5">
+                {col.items.map((i) => (
+                  <li key={i.label}>
+                    {i.href ? (
+                      <a href={i.href} target="_blank" rel="noopener" className={link}>{i.label}</a>
+                    ) : (
+                      <Link to={i.to!} hash={i.hash} className={link} rel={i.to === '/admin' ? 'nofollow' : undefined}>{i.label}</Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
         {/* Bas de page */}
-        <div className="container-page relative">
-          <div className="flex flex-col gap-4 border-t border-white/15 pt-5 pb-24 text-sm text-white/70 lg:flex-row lg:pb-5 lg:pr-20 lg:items-center lg:justify-between">
+        <div className="container-page">
+          <div className="flex flex-col gap-5 border-t border-white/15 pt-6 pb-24 text-sm text-white/75 sm:flex-row sm:items-center sm:justify-between lg:pb-8 lg:pr-20">
             <div className="space-y-1">
-              <p>© {year} {t.common.org.name}. {f.rights}</p>
+              <p>© {year} {t.common.org.name}</p>
               {!isPlaceholder(st.legal.registration) && <p>{f.registration} {st.legal.registration}</p>}
             </div>
-            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <li><Link to="/mentions-legales" className={linkCls}>{f.legal}</Link></li>
-              <li><Link to="/confidentialite" className={linkCls}>{f.privacy}</Link></li>
-              <li><Link to="/admin" className={linkCls} rel="nofollow">{f.admin}</Link></li>
+            <ul className="flex flex-wrap gap-3" aria-label={f.social}>
+              {firstWhatsApp && (
+                <li><a href={waLink(firstWhatsApp)} target="_blank" rel="noopener" aria-label={f.whatsapp} className={circle}><WhatsAppIcon size={18} /></a></li>
+              )}
+              {email && (
+                <li>
+                  <a href={`mailto:${email}`} aria-label={f.emailUs} className={circle}>
+                    <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></svg>
+                  </a>
+                </li>
+              )}
+              {socials.map(([name, url]) => (
+                <li key={name}>
+                  <a href={url} target="_blank" rel="noopener" aria-label={name} className={circle}>
+                    <svg viewBox="0 0 24 24" className="size-[18px]" fill="currentColor" aria-hidden="true">{SOCIAL_ICONS[name]}</svg>
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
