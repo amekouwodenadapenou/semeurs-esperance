@@ -166,7 +166,7 @@ function Intro() {
           </blockquote>
         </div>
         <div className="flex flex-col justify-end gap-6 sm:flex-row sm:items-end lg:flex-col lg:items-start xl:flex-row xl:items-end">
-          <SeedSignature className="size-32 shrink-0 sm:size-40" />
+          <SeedSignature className="size-40 shrink-0 sm:size-52" />
           <div data-reveal="right">
           <p className="text-lg text-fg-muted sm:text-xl">{i.text}</p>
           <Link to="/a-propos" className="mt-6 inline-flex items-center gap-2 font-semibold text-primary hover:underline">

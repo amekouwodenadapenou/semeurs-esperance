@@ -505,30 +505,6 @@
   .value-card { position: relative; z-index: 1; transition: transform 0.45s var(--ease-out), box-shadow 0.45s var(--ease-out), background-color 0.45s ease; }
   @media (hover: hover) { .value-card:hover { transform: translate3d(0, -5px, 0); box-shadow: var(--shadow-lift); } }
 
-  /* --- Animation signature : une graine d'espérance --- */
-  .seed-sig { overflow: visible; }
-  .seed-sig .s-glow { opacity: 0; transform-origin: 120px 92px; }
-  .seed-sig .s-ray { opacity: 0; }
-  .seed-sig .s-seed { transform: translate3d(0, -120px, 0); opacity: 0; }
-  .seed-sig .s-stem { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .seed-sig .s-leaf { transform: scale(0); }
-  .seed-sig .s-leaf-l { transform-origin: 120px 120px; }
-  .seed-sig .s-leaf-r { transform-origin: 120px 112px; }
-  .seed-sig .s-soil { transform-origin: 120px 196px; }
-  [data-reveal="seed"].is-in .s-seed { animation: seedFall 0.9s cubic-bezier(0.55, 0, 0.8, 0.4) forwards, seedSink 0.5s ease-in 0.95s forwards; }
-  [data-reveal="seed"].is-in .s-soil { animation: soilPulse 0.6s var(--ease-out) 0.9s; }
-  [data-reveal="seed"].is-in .s-stem { animation: stemGrow 1.2s var(--ease-out) 1.35s forwards; }
-  [data-reveal="seed"].is-in .s-leaf-l { animation: leafOpen 0.9s var(--ease-out) 2.25s forwards; }
-  [data-reveal="seed"].is-in .s-leaf-r { animation: leafOpen 0.9s var(--ease-out) 2.45s forwards; }
-  [data-reveal="seed"].is-in .s-glow { animation: glowIn 1.4s var(--ease-out) 2.7s forwards; }
-  [data-reveal="seed"].is-in .s-ray { animation: rayIn 1.2s var(--ease-out) forwards; animation-delay: calc(2.9s + var(--i, 0) * 90ms); }
-  /* sans animation : la plante est déjà poussée */
-  html:not(.reveal-on) .seed-sig .s-seed { opacity: 0; }
-  html:not(.reveal-on) .seed-sig .s-stem { stroke-dashoffset: 0; }
-  html:not(.reveal-on) .seed-sig .s-leaf { transform: none; }
-  html:not(.reveal-on) .seed-sig .s-glow { opacity: 1; }
-  html:not(.reveal-on) .seed-sig .s-ray { opacity: 0.8; }
-
   /* --- Visuel d'accueil : apparition du fond et profondeur au défilement --- */
   .hero .bd { animation: heroBgIn 1.4s var(--ease-out) both; }
   @supports (animation-timeline: scroll()) {
@@ -545,24 +521,12 @@
 
   @media (prefers-reduced-motion: reduce) {
     .card-hover, .btn-lift, .value-card { transform: none !important; }
-    .seed-sig .s-seed { opacity: 0 !important; }
-    .seed-sig .s-stem { stroke-dashoffset: 0 !important; }
-    .seed-sig .s-leaf { transform: none !important; }
-    .seed-sig .s-glow { opacity: 1 !important; }
-    .seed-sig .s-ray { opacity: 0.8 !important; }
     .mobile-menu li { opacity: 1 !important; transform: none !important; }
   }
 }
 
 @keyframes iconDraw { to { stroke-dashoffset: 0; } }
 @keyframes heartBeat { 0%, 100% { transform: scale(1); } 25% { transform: scale(1.18); } 45% { transform: scale(0.96); } 65% { transform: scale(1.08); } }
-@keyframes seedFall { 0% { opacity: 0; transform: translate3d(0, -120px, 0) rotate(-30deg); } 20% { opacity: 1; } 100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); } }
-@keyframes seedSink { to { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.6); } }
-@keyframes soilPulse { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(1.12); } }
-@keyframes stemGrow { to { stroke-dashoffset: 0; } }
-@keyframes leafOpen { 0% { transform: scale(0) rotate(-25deg); } 100% { transform: scale(1) rotate(0); } }
-@keyframes glowIn { 0% { opacity: 0; transform: scale(0.6); } 100% { opacity: 1; transform: scale(1); } }
-@keyframes rayIn { 0% { opacity: 0; } 100% { opacity: 0.85; } }
 @keyframes heroBgIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes heroDepth { to { transform: translate3d(0, 14%, 0) scale(1.08); } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -580,3 +544,32 @@
 }
 @keyframes africaIn { from { opacity: 0; scale: 0.94; } to { opacity: var(--africa-op, 0.2); scale: 1; } }
 @keyframes africaFloat { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -10px, 0); } }
+
+/* Animation signature : la pousse en photo */
+@layer components {
+  .seed-photo { position: relative; aspect-ratio: 1; border-radius: 9999px; padding: 5px;
+    background: conic-gradient(from 200deg, var(--color-flame-500), var(--color-flame-300), var(--color-forest-500), var(--color-forest-700), var(--color-flame-500));
+    box-shadow: 0 18px 40px -18px color-mix(in oklab, var(--color-forest-900) 55%, transparent); }
+  .seed-photo-in { position: relative; height: 100%; overflow: hidden; border-radius: 9999px; background: var(--color-forest-900); isolation: isolate; }
+  .seed-photo-in img { width: 100%; height: 100%; object-fit: cover; transform-origin: 47% 55%; }
+  .seed-light { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+    background: radial-gradient(circle at 42% 8%, color-mix(in oklab, var(--color-flame-300) 85%, white) 0%, transparent 45%); opacity: 0.35; }
+  .seed-mote { position: absolute; bottom: 30%; border-radius: 9999px; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle, #fff 0%, var(--color-flame-300) 60%, transparent 70%); }
+
+  /* lecture : émergence depuis la terre, puis vie lente */
+  .reveal-on [data-reveal="seed"]:not(.is-in) .seed-photo-in { clip-path: circle(0% at 50% 82%); }
+  .reveal-on [data-reveal="seed"]:not(.is-in) .seed-photo-in img { transform: scale(1.25); }
+  .reveal-on [data-reveal="seed"]:not(.is-in) { opacity: 1 !important; }
+  .reveal-on [data-reveal="seed"] .seed-photo-in { transition: clip-path 1.6s var(--ease-out); clip-path: circle(110% at 50% 82%); }
+  .reveal-on [data-reveal="seed"] .seed-photo-in img { transition: transform 2.2s var(--ease-out); }
+  [data-reveal="seed"].is-in .seed-photo-in img { animation: seedZoom 14s ease-in-out 2.2s infinite alternate; }
+  [data-reveal="seed"].is-in .seed-light { animation: seedBreath 5s ease-in-out 1.4s infinite; }
+  [data-reveal="seed"].is-in .seed-mote { animation-name: seedMote; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .seed-photo-in, .seed-photo-in img, .seed-light, .seed-mote { animation: none !important; transition: none !important; clip-path: none !important; transform: none !important; }
+  }
+}
+@keyframes seedZoom { from { transform: scale(1); } to { transform: scale(1.08) translate3d(0, -1.5%, 0); } }
+@keyframes seedBreath { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.7; } }
+@keyframes seedMote { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); } 25% { opacity: 0.95; } 100% { opacity: 0; transform: translate3d(8px, -90px, 0) scale(1); } }
